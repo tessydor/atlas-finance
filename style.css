@@ -50,12 +50,3 @@ section {
   text-align: center;
   color: #666666;
 }
-
-/* Bottom of the page */
-footer {
-  border-top: 1px solid #dddddd;
-  text-align: center;
-  padding: 10px;
-  color: #666666;
-  font-size: 14px;
-}
