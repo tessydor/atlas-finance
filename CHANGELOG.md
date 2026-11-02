@@ -9,3 +9,4 @@ Real changes to Atlas Finance, newest first.
 - Added `style.css`: Arial font, white page, dark-blue header bar, content in an 800px column in the middle of the page, dashed placeholder box.
 - Added `.gitignore` so Git skips the `.DS_Store` files that macOS creates.
 - Removed the footer.
+- Edited the intro text (removed "what if").
