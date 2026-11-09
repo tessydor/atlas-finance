@@ -10,6 +10,7 @@ Real changes to Atlas Finance, newest first.
 - Added a pie chart using Chart.js 4.5.1, loaded from cdnjs. If it cannot load, the page shows a note and the list of percentages still works.
 - Added the builder's styles to `style.css`. The chart moves under the controls on narrow screens.
 - Put back the closing `</p>` tag of the intro paragraph.
+- Added a local copy of Chart.js (`chart.umd.min.js`) so the chart works without an internet connection.
 
 ## Week 1 (2026-11-02): Homepage
 

@@ -64,7 +64,7 @@ function setRowOn(asset, isOn) {
 // Create the pie chart once. updatePortfolio() fills it in.
 let pieChart = null;
 if (typeof Chart === "undefined") {
-  // The Chart.js file did not load, for example because there is no internet
+  // The Chart.js file did not load, for example because it is missing
   chartCanvas.hidden = true;
   chartError.hidden = false;
 } else {
