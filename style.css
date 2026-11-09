@@ -43,10 +43,185 @@ section {
   margin-bottom: 40px;
 }
 
-/* Dashed empty box where the dashboard will go later */
+/* Dashed box, shown if the chart cannot load */
 .placeholder {
   border: 2px dashed #999999;
   padding: 40px 20px;
   text-align: center;
   color: #666666;
+}
+
+/* Main button: the link in the intro and the Reset button */
+.button {
+  display: inline-block;
+  background-color: #1f3a5f;
+  color: #ffffff;
+  border: none;
+  padding: 12px 20px;
+  font-family: inherit;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #2f5588;
+}
+
+/* Note that says the data is made up */
+.sample-note {
+  background-color: #eef2f7;
+  border-left: 4px solid #1f3a5f;
+  padding: 10px 15px;
+}
+
+/* Portfolio Builder: controls on the left, chart on the right.
+   flex-wrap moves the chart underneath when there is not enough room. */
+.builder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.builder-controls {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.builder-chart {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.builder-chart h3 {
+  margin-top: 0;
+}
+
+fieldset {
+  border: 1px solid #dddddd;
+  padding: 15px;
+  margin: 0 0 15px 0;
+  min-width: 0;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 5px;
+}
+
+.hint {
+  color: #666666;
+  font-size: 14px;
+  margin: 0 0 10px 0;
+}
+
+/* One row for each sample asset */
+.asset-row {
+  border-top: 1px solid #eeeeee;
+  padding: 10px 0;
+}
+
+.asset-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.asset-title input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+.asset-title label {
+  font-weight: bold;
+}
+
+.asset-description {
+  color: #666666;
+  font-size: 14px;
+  margin: 0 0 5px 0;
+}
+
+.asset-amount {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.asset-amount input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  accent-color: #1f3a5f;
+}
+
+.asset-amount input[type="number"] {
+  width: 70px;
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid #767676;
+}
+
+/* Greyed-out look for an asset that is not chosen */
+.asset-off .asset-description,
+.asset-off .asset-amount {
+  opacity: 0.5;
+}
+
+/* Total and validation message */
+.total {
+  font-size: 20px;
+  margin: 0 0 5px 0;
+}
+
+.message {
+  border-left: 4px solid;
+  padding: 10px 15px;
+  margin: 0 0 15px 0;
+}
+
+.message-ok {
+  background-color: #e6f4ea;
+  border-color: #2e7d32;
+}
+
+.message-warning {
+  background-color: #fdecea;
+  border-color: #b3261e;
+}
+
+/* Pie chart and the list under it */
+.chart-box {
+  position: relative;
+  max-width: 240px;
+  margin: 0 auto 15px auto;
+}
+
+.chart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chart-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.list-percent {
+  margin-left: auto;
+  font-weight: bold;
+}
+
+/* Small color square that matches the pie chart */
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
 }

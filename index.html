@@ -13,14 +13,14 @@
     <h1>Atlas Finance</h1>
     <nav>
       <a href="index.html">Home</a>
-      <a href="#dashboard">Dashboard</a>
+      <a href="#builder">Portfolio Builder</a>
       <a href="#about">About</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- Intro -->
+
     <section>
       <h2>Welcome to Atlas Finance</h2>
       <p>
@@ -28,30 +28,79 @@
         You will be able to put virtual money into stocks, bonds and gold,
         see how your portfolio is divided, and try market scenarios.
       </p>
+      <a href="#builder" class="button">Build a sample portfolio</a>
     </section>
 
-    <!-- Empty box for now. The portfolio calculator will go here in Week 2. -->
-    <section id="dashboard">
-      <h2>Portfolio Dashboard</h2>
-      <div class="placeholder">
-        <p>Coming soon: your portfolio will appear here.</p>
+   
+    <section id="builder">
+      <h2>Portfolio Builder</h2>
+
+      <p class="sample-note">
+        <strong>Sample data only.</strong> The assets below are made up for learning.
+        This page shows no real prices or investment results, and nothing here is financial advice.
+      </p>
+
+      <h3>What is portfolio allocation?</h3>
+      <p>
+        A portfolio is the set of investments someone holds. Allocation is how the
+        money is divided between them, written as percentages that add up to 100%.
+        For example, 50% stocks, 30% bonds and 20% gold means that out of every $100,
+        $50 is in stocks, $30 in bonds and $20 in gold.
+      </p>
+
+      <div class="builder">
+
+        <!-- Left side: choose assets and set percentages -->
+        <div class="builder-controls">
+          <fieldset>
+            <legend>Choose assets and set percentages</legend>
+            <p class="hint">
+              Use whole numbers from 0 to 100. The starting split is only an example,
+              not a recommendation.
+            </p>
+            <!-- script.js adds one row here for each sample asset -->
+            <div id="asset-rows"></div>
+          </fieldset>
+
+          <p class="total">Total allocation: <strong id="total"></strong></p>
+          <p id="message" class="message" role="status"></p>
+          <button type="button" id="reset-button" class="button">Reset portfolio</button>
+        </div>
+
+        <!-- Right side: the pie chart, and the same numbers as a list -->
+        <div class="builder-chart">
+          <h3>Allocation chart (sample)</h3>
+          <div class="chart-box">
+            <canvas id="allocation-chart" role="img"
+                    aria-label="Pie chart of your sample allocation. The same numbers are listed below it."></canvas>
+          </div>
+          <p id="chart-error" class="placeholder" hidden>
+            The pie chart could not load because it needs an internet connection.
+            Your percentages are still listed below.
+          </p>
+          <p id="chart-note" hidden>
+            Your total is over 100%, so the slices only show relative sizes for now.
+          </p>
+          <ul id="chart-list" class="chart-list"></ul>
+        </div>
+
       </div>
     </section>
 
-    <!-- About the project -->
+
     <section id="about">
       <h2>About</h2>
       <p>
         Atlas Finance is my student project for Advanced Lab: Open Project
-        at NYU Shanghai (Fall 2026). I am building it step by step over seven weeks.
-      </p>
-      <p>
-        It is for learning only: there is no real money, no real trading and
-        no live market data. Nothing on this site is financial advice.
+        at NYU Shanghai (Fall 2026).
       </p>
     </section>
 
   </main>
+
+  <!-- Chart.js draws the pie chart. script.js is the code for the Portfolio Builder. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
+  <script src="script.js"></script>
 
 </body>
 </html>
