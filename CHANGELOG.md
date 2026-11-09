@@ -11,6 +11,7 @@ Real changes to Atlas Finance, newest first.
 - Added the builder's styles to `style.css`. The chart moves under the controls on narrow screens.
 - Put back the closing `</p>` tag of the intro paragraph.
 - Added a local copy of Chart.js (`chart.umd.min.js`) so the chart works without an internet connection.
+- Removed the About section and its menu link.
 
 ## Week 1 (2026-11-02): Homepage
 
