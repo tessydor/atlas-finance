@@ -1,5 +1,10 @@
 /* Atlas Finance - styles for the homepage */
 
+/* Anything with the hidden attribute stays hidden, even if another rule sets display */
+[hidden] {
+  display: none !important;
+}
+
 /* Whole page */
 body {
   margin: 0;
@@ -51,7 +56,7 @@ section {
   color: #666666;
 }
 
-/* Main button: the link in the intro and the Reset button */
+/* Main button: the link in the intro and the game buttons */
 .button {
   display: inline-block;
   background-color: #1f3a5f;
@@ -68,11 +73,66 @@ section {
   background-color: #2f5588;
 }
 
-/* Note that says the data is made up */
+/* Grey look while a button cannot be pressed, for example when the total is not 100% */
+.button:disabled {
+  background-color: #b8c0c9;
+  color: #3d4752;
+  cursor: not-allowed;
+}
+
+/* Note that says the scenario is fictional */
 .sample-note {
   background-color: #eef2f7;
   border-left: 4px solid #1f3a5f;
   padding: 10px 15px;
+}
+
+/* Game rules */
+.rules {
+  padding-left: 20px;
+}
+
+/* Year, money and next step at the top of the game */
+.game-status {
+  background-color: #1f3a5f;
+  color: #ffffff;
+  padding: 10px 15px;
+  margin: 25px 0;
+}
+
+.game-status p {
+  margin: 0;
+}
+
+/* Headings that the game moves the keyboard focus to don't need a focus outline */
+h3[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* News cards: as many columns as fit, one column on phones */
+.news-cards {
+  list-style: none;
+  margin: 0 0 25px 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.news-card {
+  border: 1px solid #dddddd;
+  border-top: 4px solid #1f3a5f;
+  padding: 10px 15px;
+}
+
+.news-card h4 {
+  margin: 0 0 5px 0;
+}
+
+.news-card p {
+  margin: 0;
+  color: #444444;
+  font-size: 14px;
 }
 
 /* Portfolio Builder: controls on the left, chart on the right.
@@ -115,7 +175,13 @@ legend {
   margin: 0 0 10px 0;
 }
 
-/* One row for each sample asset */
+/* Game example in Year 1, proposed allocation after that */
+.allocation-note {
+  font-size: 14px;
+  margin: 0 0 10px 0;
+}
+
+/* One row for each asset */
 .asset-row {
   border-top: 1px solid #eeeeee;
   padding: 10px 0;
@@ -224,4 +290,62 @@ legend {
   width: 14px;
   height: 14px;
   border-radius: 3px;
+}
+
+/* A year's results and the final result */
+.results {
+  border-top: 4px solid #1f3a5f;
+  margin-top: 30px;
+  padding-top: 5px;
+}
+
+.result-summary {
+  margin: 0 0 15px 0;
+}
+
+.result-summary div {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #eeeeee;
+  padding: 4px 0;
+}
+
+.result-summary dt {
+  font-weight: bold;
+}
+
+.result-summary dd {
+  margin: 0;
+}
+
+.final-value {
+  font-size: 20px;
+}
+
+/* Tables scroll sideways inside their own box on narrow screens */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 15px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #dddddd;
+  padding: 6px 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+thead th {
+  background-color: #eef2f7;
+}
+
+th:first-child {
+  text-align: left;
 }

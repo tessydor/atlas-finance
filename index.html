@@ -13,7 +13,7 @@
     <h1>Atlas Finance</h1>
     <nav>
       <a href="index.html">Home</a>
-      <a href="#builder">Portfolio Builder</a>
+      <a href="#game">Play</a>
     </nav>
   </header>
 
@@ -23,55 +23,73 @@
     <section>
       <h2>Welcome to Atlas Finance</h2>
       <p>
-        Atlas Finance is a simple investment portfolio simulator for beginners.
-        You will be able to put virtual money into stocks, bonds and gold,
-        see how your portfolio is divided, and try market scenarios.
+        Atlas Finance is a five-year investment learning game for beginners.
+        You start with $100,000 of pretend money, read fictional news each year,
+        decide how to split your money between four assets, and see what happens.
       </p>
-      <a href="#builder" class="button">Build a sample portfolio</a>
+      <a href="#game" class="button">Start the game</a>
     </section>
 
-   
-    <section id="builder">
-      <h2>Portfolio Builder</h2>
+
+    <section id="game">
+      <h2>Five-Year Investment Game</h2>
 
       <p class="sample-note">
-        <strong>Sample data only.</strong> The assets below are made up for learning.
-        This page shows no real prices or investment results, and nothing here is financial advice.
+        <strong>Fictional educational scenario.</strong> The news stories, companies and returns in this game
+        are invented. They are not historical data or predictions, and nothing here is financial advice.
       </p>
+
+      <h3>How to play</h3>
+      <ul class="rules">
+        <li>You start with $100,000 of pretend money and play five fictional years.</li>
+        <li>Each year: read five news stories, choose an allocation that adds up to exactly 100%, confirm it, then see the result.</li>
+        <li>Your money carries over: each year starts from the balance the last year ended with.</li>
+        <li>Goal: finish above $100,000 without ending any year below $90,000. The balance is checked only at the end of each year, and you can keep playing even if you fall below.</li>
+        <li>There are no deposits, withdrawals, taxes or fees in this game.</li>
+      </ul>
 
       <h3>What is portfolio allocation?</h3>
       <p>
-        A portfolio is the set of investments someone holds. Allocation is how the
-        money is divided between them, written as percentages that add up to 100%.
-        For example, 50% stocks, 30% bonds and 20% gold means that out of every $100,
-        $50 is in stocks, $30 in bonds and $20 in gold.
+        Allocation is how your money is divided between investments, written as percentages that add up to 100%.
+        For example, 60% in bonds and 40% in gold means that out of every $100, $60 goes into bonds and $40 into gold.
+        When prices move during a year, these shares drift: an asset that rises becomes a bigger part of your portfolio.
       </p>
 
-      <div class="builder">
+      <!-- Where the player is in the game. script.js keeps it up to date. -->
+      <div class="game-status">
+        <p><strong id="status-year"></strong> &middot; Portfolio value: <strong id="status-value"></strong></p>
+        <p id="status-next"></p>
+      </div>
+
+      <!-- This year's five news cards -->
+      <div id="news">
+        <h3 id="news-heading" tabindex="-1"></h3>
+        <ul id="news-cards" class="news-cards"></ul>
+      </div>
+
+      <div class="builder" id="builder">
 
         <!-- Left side: choose assets and set percentages -->
         <div class="builder-controls">
-          <fieldset>
-            <legend>Choose assets and set percentages</legend>
-            <p class="hint">
-              Use whole numbers from 0 to 100. The starting split is only an example,
-              not a recommendation.
-            </p>
-            <!-- script.js adds one row here for each sample asset -->
+          <fieldset id="allocation">
+            <legend id="allocation-legend"></legend>
+            <p id="allocation-note" class="allocation-note"></p>
+            <p class="hint">Use whole numbers from 0 to 100. Unticked assets count as 0%.</p>
+            <!-- script.js adds one row here for each asset -->
             <div id="asset-rows"></div>
           </fieldset>
 
           <p class="total">Total allocation: <strong id="total"></strong></p>
           <p id="message" class="message" role="status"></p>
-          <button type="button" id="reset-button" class="button">Reset portfolio</button>
+          <button type="button" id="confirm-button" class="button"></button>
         </div>
 
         <!-- Right side: the pie chart, and the same numbers as a list -->
         <div class="builder-chart">
-          <h3>Allocation chart (sample)</h3>
+          <h3>Allocation chart</h3>
           <div class="chart-box">
             <canvas id="allocation-chart" role="img"
-                    aria-label="Pie chart of your sample allocation. The same numbers are listed below it."></canvas>
+                    aria-label="Pie chart of your allocation. The same numbers are listed below it."></canvas>
           </div>
           <p id="chart-error" class="placeholder" hidden>
             The pie chart could not load. Your percentages are still listed below.
@@ -83,12 +101,27 @@
         </div>
 
       </div>
+
+      <!-- The result of the year that was just confirmed -->
+      <div id="results" class="results" hidden>
+        <h3 id="results-heading" tabindex="-1"></h3>
+        <div id="results-details"></div>
+        <button type="button" id="continue-button" class="button"></button>
+      </div>
+
+      <!-- The end of the game -->
+      <div id="final" class="results" hidden>
+        <h3 id="final-heading" tabindex="-1"></h3>
+        <div id="final-details"></div>
+        <button type="button" id="play-again-button" class="button">Play again</button>
+      </div>
     </section>
 
   </main>
 
-  <!-- Chart.js 4.5.1 (local copy) draws the pie chart. script.js is the code for the Portfolio Builder. -->
+  <!-- Chart.js 4.5.1 (local copy) draws the pie chart. scenario.js holds the fictional years. script.js runs the game. -->
   <script src="chart.umd.min.js"></script>
+  <script src="scenario.js"></script>
   <script src="script.js"></script>
 
 </body>

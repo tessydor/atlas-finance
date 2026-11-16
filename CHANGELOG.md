@@ -2,6 +2,24 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Five-year game, Week 1 (2026-11-16)
+
+- Replaced Three Storms with a five-year investment learning game. The player starts with $100,000 and plays five fictional years, and the balance carries over from year to year.
+- Each year: five fictional news cards, an allocation that must total exactly 100%, a confirm step that locks the allocation, the year's result, and a Continue button.
+- Four simulated assets: S&P 500, government bonds, gold and Bitcoin. The Year 1 game example (40/30/20/10) is labeled as not a recommendation.
+- Added `scenario.js` with the five fictional years: one fixed return per asset per year, and five news cards per year with hint, relevance and explanation fields for Week 2.
+- Results show each asset's invested amount, simulated return, ending value and share after the year. The next year's proposed allocation rounds those shares to whole numbers that add up to 100.
+- The game tracks whether any year ends below $90,000 and shows one of four outcomes after Year 5, with a five-year history and a Play again button.
+- A double-click can no longer apply a year twice, or click a control that has scrolled under the pointer.
+- Updated the welcome text and removed the Three Storms wording.
+
+## Three Storms game (2026-11-09)
+
+- Turned the project into a small learning game: build one portfolio that loses no more than 10% in each of three made-up storms.
+- Added three sample storms, a "Test my portfolio" button, storm cards that stay hidden until the first test, survived or sank results for each storm, and a win message.
+- The test only runs when the total is exactly 100%, and changing the portfolio clears the old results.
+- Renamed the Reset button to "Start over" (it also hides the storms again) and the front-page button to "Play Three Storms".
+
 ## Week 2 (2026-11-09): Portfolio Builder
 
 - Added a "Build a sample portfolio" button to the intro that jumps to the builder, and renamed the "Dashboard" menu link to "Portfolio Builder".
