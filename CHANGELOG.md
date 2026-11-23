@@ -2,6 +2,16 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Five-year game, Week 2 (2026-11-23)
+
+- News is now a mystery: before confirming, players mark each of the five stories as "likely matters" or "probably noise", with an optional hint for each. Confirm stays off until every story is marked.
+- Every story shows what was expected and what actually happened, because prices react to surprises. The returns of the four original assets did not change.
+- After each year the balance counts up or down, the assets that helped and hurt most are named in dollars, and the table has a "Gain or loss" column. A reveal shows which stories mattered and why, and how many the player read correctly. Background stories are marked "No assigned effect in this scenario".
+- A note explains when keeping a drifted mix changed the result, for example a bigger Bitcoin share after a good year.
+- A personal goal (Grow, Protect or Comeback) is chosen before Year 1 and judged on the final screen, along with the news-reading score.
+- From Year 2, "Keep the drifted mix" and "Rebalance to last year's split" buttons.
+- New assets: Bank deposit and Cash. All amounts are now in today's money (after inflation), so cash loses the inflation rate each year and the deposit earns its interest rate minus inflation.
+
 ## Five-year game, Week 1 (2026-11-16)
 
 - Replaced Three Storms with a five-year investment learning game. The player starts with $100,000 and plays five fictional years, and the balance carries over from year to year.

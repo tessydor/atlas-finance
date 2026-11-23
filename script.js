@@ -1,20 +1,26 @@
 // Atlas Finance - Five-Year Investment Game
 // The fictional news and returns are in scenario.js. This file has the game rules,
 // the calculations and the page logic.
+// All amounts are in today's money: every return is after inflation.
 
-// The four assets. Each year's returns for them are in scenario.js.
+// The six assets. Each year's returns for them are in scenario.js.
 // exampleStart is the Year 1 game example, not a recommendation.
 const gameAssets = [
   { id: "sp500", name: "S&P 500", description: "Simulated exposure to an index fund tracking large US companies.", color: "#2a6fc4", exampleStart: 40 },
   { id: "bonds", name: "Government bonds", description: "Simulated intermediate-term US government bonds.", color: "#1a9e8f", exampleStart: 30 },
   { id: "gold", name: "Gold", description: "A simulated investment in gold.", color: "#d9a404", exampleStart: 20 },
-  { id: "bitcoin", name: "Bitcoin", description: "A simulated investment in Bitcoin, a digital currency.", color: "#d0522d", exampleStart: 10 }
+  { id: "bitcoin", name: "Bitcoin", description: "A simulated investment in Bitcoin, a digital currency.", color: "#d0522d", exampleStart: 10 },
+  { id: "deposit", name: "Bank deposit", description: "Savings that earn the bank's interest rate. Safe, but the interest may not keep up with rising prices.", color: "#a51d61", exampleStart: 0 },
+  { id: "cash", name: "Cash", description: "Money kept as cash. It earns nothing, so it loses buying power whenever prices rise.", color: "#5025d0", exampleStart: 0 }
 ];
 
 // Game rules
 const startingValue = 100000;                  // every game starts with $100,000 of pretend money
 const safetyLine = 90000;                      // goal: never end a year below this
 const totalYears = gameScenario.years.length;  // 5 years
+
+// The personal goals a player can choose before Year 1
+const goalNames = { grow: "Grow", protect: "Protect", comeback: "Comeback" };
 
 // Parts of the page that this code changes
 const assetRows = document.getElementById("asset-rows");
@@ -26,14 +32,21 @@ const chartNote = document.getElementById("chart-note");
 const chartList = document.getElementById("chart-list");
 const statusYear = document.getElementById("status-year");
 const statusValue = document.getElementById("status-value");
+const statusGoal = document.getElementById("status-goal");
 const statusNext = document.getElementById("status-next");
+const goalPicker = document.getElementById("goal-picker");
 const newsBox = document.getElementById("news");
 const newsHeading = document.getElementById("news-heading");
+const newsCount = document.getElementById("news-count");
 const newsCards = document.getElementById("news-cards");
 const builderBox = document.getElementById("builder");
 const allocationFieldset = document.getElementById("allocation");
 const allocationLegend = document.getElementById("allocation-legend");
 const allocationNote = document.getElementById("allocation-note");
+const mixButtons = document.getElementById("mix-buttons");
+const holdButton = document.getElementById("hold-button");
+const rebalanceButton = document.getElementById("rebalance-button");
+const confirmHelp = document.getElementById("confirm-help");
 const confirmButton = document.getElementById("confirm-button");
 const resultsBox = document.getElementById("results");
 const resultsHeading = document.getElementById("results-heading");
@@ -89,6 +102,16 @@ function setRowOn(asset, isOn) {
   control(asset, "slider").disabled = !isOn;
   control(asset, "number").disabled = !isOn;
   control(asset, "row").classList.toggle("asset-off", !isOn);
+}
+
+// Puts an allocation into the controls. ticked says which assets are ticked.
+function setAllocation(percents, ticked) {
+  for (const asset of gameAssets) {
+    control(asset, "check").checked = ticked[asset.id];
+    control(asset, "slider").value = percents[asset.id];
+    control(asset, "number").value = percents[asset.id];
+    setRowOn(asset, ticked[asset.id]);
+  }
 }
 
 // Create the pie chart once. updatePortfolio() fills it in.
@@ -196,9 +219,11 @@ function readPortfolio() {
   let total = 0;
   const chosen = [];
   const percents = {};
+  const ticked = {};
 
   for (const asset of gameAssets) {
-    if (control(asset, "check").checked) {
+    ticked[asset.id] = control(asset, "check").checked;
+    if (ticked[asset.id]) {
       const percent = Number(control(asset, "slider").value);
       total = total + percent;
       chosen.push({ id: asset.id, name: asset.name, color: asset.color, percent: percent });
@@ -208,7 +233,7 @@ function readPortfolio() {
     }
   }
 
-  return { total: total, chosen: chosen, percents: percents };
+  return { total: total, chosen: chosen, percents: percents, ticked: ticked };
 }
 
 // Refreshes the total, the message, the list, the chart and the confirm button
@@ -216,9 +241,7 @@ function updatePortfolio(note) {
   const portfolio = readPortfolio();
   showTotal(portfolio.total, portfolio.chosen.length, note);
   showChart(portfolio.total, portfolio.chosen);
-
-  // Confirming only works while choosing, and only at exactly 100%
-  confirmButton.disabled = game.phase !== "choose" || portfolio.total !== 100;
+  updateConfirmState();
 }
 
 // Adds a plus sign to positive numbers, for example +6%
@@ -356,67 +379,268 @@ function finalOutcome(finalValue, fellBelow) {
   return { title: "Capital-preservation goal missed", text: "You finished below $90,000, so the goal of protecting your starting money was missed." };
 }
 
+// Judges the personal goal the player chose before Year 1
+function goalResult(goal, history, finalValue, fellBelow) {
+  if (goal === "grow") {
+    if (toCents(finalValue) > startingValue) {
+      return { achieved: true, text: "You finished above $100,000." };
+    }
+    return { achieved: false, text: "You finished at " + formatMoney(finalValue) + ", which is not above $100,000." };
+  }
+
+  if (goal === "protect") {
+    if (!fellBelow) {
+      return { achieved: true, text: "No year ended below $90,000." };
+    }
+    return { achieved: false, text: "At least one year ended below $90,000." };
+  }
+
+  // Comeback: find the worst year, the one with the biggest percentage loss
+  let worst = history[0];
+  for (const result of history) {
+    if (result.endValue / result.startValue < worst.endValue / worst.startValue) {
+      worst = result;
+    }
+  }
+  if (toCents(worst.endValue) >= toCents(worst.startValue)) {
+    return { achieved: true, text: "No year lost money, so there was nothing to recover from." };
+  }
+  if (worst.year === totalYears) {
+    return { achieved: false, text: "Your worst year was the last one, so there was no time left to recover." };
+  }
+  if (toCents(finalValue) > toCents(worst.startValue)) {
+    return { achieved: true, text: "Your worst year was Year " + worst.year + ". You started it with " + formatMoney(worst.startValue) + " and finished the game higher, at " + formatMoney(finalValue) + "." };
+  }
+  return { achieved: false, text: "Your worst year was Year " + worst.year + ". You started it with " + formatMoney(worst.startValue) + " but finished the game at " + formatMoney(finalValue) + "." };
+}
+
+// Last year's big winner can leave you more exposed this year. If an asset's share grew
+// through drift and the player kept it, this works out what that extra share did.
+function consequenceNote(result, percents) {
+  if (game.lastAllocation === null || game.proposal === null) {
+    return "";
+  }
+
+  let biggest = null;
+  for (const item of result.assets) {
+    const before = game.lastAllocation.percents[item.id];
+    const kept = game.proposal[item.id];
+    if (percents[item.id] === kept && kept > before) {
+      const extra = result.startValue * (kept - before) / 100 * item.returnPercent / 100;
+      if (biggest === null || Math.abs(extra) > Math.abs(biggest.extra)) {
+        biggest = { name: item.name, before: before, kept: kept, extra: extra };
+      }
+    }
+  }
+
+  if (biggest === null || Math.abs(biggest.extra) < 50) {
+    return "";
+  }
+  return "You kept the drifted mix for " + biggest.name + ": " + biggest.kept + "% of your portfolio instead of the " +
+    biggest.before + "% you chose last year. That extra share changed this year's result by " + formatSignedMoney(biggest.extra) + ".";
+}
+
+// ---------- News and goal ----------
+
+// Shows this year's five stories, each with a "likely matters / probably noise" choice and a hint
+function showNews(year) {
+  newsCards.innerHTML = "";
+  for (let i = 0; i < year.news.length; i++) {
+    const card = year.news[i];
+    newsCards.innerHTML += `
+      <li class="news-card">
+        <h4 id="news-${i}-title">${card.headline}</h4>
+        <p>${card.detail}</p>
+        <p class="expectation">Expected: <strong>${card.expected}</strong> &middot; Actual: <strong>${card.actual}</strong></p>
+        <div class="tag-choice" role="radiogroup" aria-labelledby="news-${i}-title">
+          <label><input type="radio" name="tag-${i}" value="matters"> Likely matters</label>
+          <label><input type="radio" name="tag-${i}" value="noise"> Probably noise</label>
+        </div>
+        <details class="hint-box">
+          <summary>Need a hint?</summary>
+          <p>${card.hint}</p>
+        </details>
+      </li>`;
+  }
+}
+
+// Reads how the player marked each story: "matters", "noise", or null if not marked yet
+function readTags() {
+  const tags = [];
+  const count = gameScenario.years[game.year - 1].news.length;
+  for (let i = 0; i < count; i++) {
+    const picked = document.querySelector('input[name="tag-' + i + '"]:checked');
+    if (picked === null) {
+      tags.push(null);
+    } else {
+      tags.push(picked.value);
+    }
+  }
+  return tags;
+}
+
+// Reads the personal goal: "grow", "protect", "comeback", or null if none is chosen yet
+function readGoal() {
+  const picked = document.querySelector('input[name="goal"]:checked');
+  if (picked === null) {
+    return null;
+  }
+  return picked.value;
+}
+
+// Locks or unlocks everything the player can choose: goal, news marks and allocation
+function setChoicesLocked(isLocked) {
+  allocationFieldset.disabled = isLocked;
+  goalPicker.disabled = isLocked;
+  for (const radio of newsCards.querySelectorAll("input")) {
+    radio.disabled = isLocked;
+  }
+}
+
+// Decides whether Confirm can be pressed, and says what is still missing
+function updateConfirmState() {
+  const missing = [];
+
+  if (game.year === 1 && readGoal() === null) {
+    missing.push("choose your personal goal");
+  }
+
+  const tags = readTags();
+  let unmarked = 0;
+  for (const tag of tags) {
+    if (tag === null) {
+      unmarked = unmarked + 1;
+    }
+  }
+  newsCount.textContent = "Marked " + (tags.length - unmarked) + " of " + tags.length;
+  if (unmarked === 1) {
+    missing.push("mark 1 more news story");
+  } else if (unmarked > 1) {
+    missing.push("mark " + unmarked + " more news stories");
+  }
+
+  if (readPortfolio().total !== 100) {
+    missing.push("make your allocation add up to exactly 100%");
+  }
+
+  confirmButton.disabled = game.phase !== "choose" || missing.length > 0;
+  if (missing.length > 0) {
+    confirmHelp.textContent = "Before you confirm: " + missing.join(", ") + ".";
+  } else {
+    confirmHelp.textContent = "Ready. Press Confirm when you are happy with your choices.";
+  }
+}
+
 // ---------- Showing the game ----------
 
-// Updates the bar at the top of the game: year, money and what to do next
+// Updates the bar at the top of the game: year, money, goal and what to do next
 function updateStatus(yearText, nextStep) {
   statusYear.textContent = yearText;
   statusValue.textContent = formatMoney(game.value);
+  if (game.goal === null) {
+    statusGoal.textContent = "not chosen yet";
+  } else {
+    statusGoal.textContent = goalNames[game.goal];
+  }
   statusNext.textContent = nextStep;
 }
 
-// Shows this year's news and unlocks the allocation
+// Counts the big number from the old balance to the new one in about a second.
+// Players who ask their device for less motion see the final number straight away.
+function animateMoney(element, from, to) {
+  const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (lessMotion) {
+    element.textContent = formatMoney(to);
+    return;
+  }
+
+  const startTime = performance.now();
+  function step(now) {
+    const progress = Math.min((now - startTime) / 1000, 1);
+    element.textContent = formatMoney(from + (to - from) * progress);
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+// Shows this year's news and unlocks the choices
 function showYear() {
   const year = gameScenario.years[game.year - 1];
 
   newsHeading.textContent = "Year " + game.year + " news (fictional)";
-  newsCards.innerHTML = "";
-  for (const card of year.news) {
-    newsCards.innerHTML += `
-      <li class="news-card">
-        <h4>${card.headline}</h4>
-        <p>${card.detail}</p>
-      </li>`;
-  }
+  showNews(year);
 
   allocationLegend.textContent = "Choose your Year " + game.year + " allocation";
   if (game.year === 1) {
     allocationNote.textContent = "Game example, not a recommendation: 40% S&P 500, 30% government bonds, 20% gold and 10% Bitcoin. Change it however you like.";
   } else {
     allocationNote.textContent = "Proposed Year " + game.year + " allocation: what you held at the end of Year " + (game.year - 1) +
-      " after prices moved, rounded to whole percentages. Keep it, or change it to rebalance. Nothing is applied until you confirm.";
+      " after prices moved, rounded to whole percentages. Keep this drifted mix, rebalance to last year's split, or set your own. Nothing is applied until you confirm.";
   }
-  confirmButton.textContent = "Confirm Year " + game.year + " allocation";
+  confirmButton.textContent = "Confirm Year " + game.year + " choices";
 
+  goalPicker.hidden = game.year !== 1;
+  mixButtons.hidden = game.year === 1;
   newsBox.hidden = false;
   builderBox.hidden = false;
   resultsBox.hidden = true;
   finalBox.hidden = true;
   confirmButton.hidden = false;
-  allocationFieldset.disabled = false;
+  confirmHelp.hidden = false;
+  setChoicesLocked(false);
 
-  updateStatus("Year " + game.year + " of " + totalYears, "Next step: read the five news stories, then choose your allocation and confirm it.");
+  updateStatus("Year " + game.year + " of " + totalYears, "Next step: read and mark the five news stories, then choose your allocation and confirm.");
   updatePortfolio();
 }
 
-// Shows what happened in the year that was just confirmed
+// Shows what happened in the year that was just confirmed: the money first, then why
 function showResult(result) {
   const year = gameScenario.years[result.year - 1];
   const change = result.endValue - result.startValue;
   const changePercent = change / result.startValue * 100;
 
+  // One table row per asset, and which assets helped and hurt the most in dollars
   let rows = "";
+  let helped = null;
+  let hurt = null;
   for (const item of result.assets) {
+    const gain = item.ending - item.invested;
+    if (toCents(gain) > 0 && (helped === null || gain > helped.gain)) {
+      helped = { name: item.name, gain: gain };
+    }
+    if (toCents(gain) < 0 && (hurt === null || gain < hurt.gain)) {
+      hurt = { name: item.name, gain: gain };
+    }
     rows += `
       <tr>
         <th scope="row">${item.name}</th>
         <td>${item.percent}%</td>
         <td>${formatMoney(item.invested)}</td>
         <td>${signedPercent(item.returnPercent)}</td>
+        <td>${formatSignedMoney(gain)}</td>
         <td>${formatMoney(item.ending)}</td>
         <td>${item.heldPercent.toFixed(1)}%</td>
       </tr>`;
   }
+
+  let helpedText = "No asset gained money this year.";
+  if (helped !== null) {
+    helpedText = "Helped most: " + helped.name + ", " + formatSignedMoney(helped.gain) + ".";
+  }
+  let hurtText = "No asset lost money this year.";
+  if (hurt !== null) {
+    hurtText = "Hurt most: " + hurt.name + ", " + formatSignedMoney(hurt.gain) + ".";
+  }
+
+  let consequence = "";
+  if (result.consequence !== "") {
+    consequence = `<p class="sample-note">${result.consequence}</p>`;
+  }
+
+  const inflationNote = "Prices rose " + year.inflation + "% this year (fictional). Cash lost that much buying power, and the bank deposit paid " +
+    year.depositRate + "% interest, so after inflation it returned " + signedPercent(year.returns.deposit) + ".";
 
   let driftNote = "";
   if (result.year < totalYears) {
@@ -430,14 +654,43 @@ function showResult(result) {
     checkClass = "message message-warning";
   }
 
+  // The reveal: each story, whether it had an effect, what the player said, and why
+  let reveal = "";
+  for (let i = 0; i < year.news.length; i++) {
+    const card = year.news[i];
+    let badge = `<span class="badge badge-noise">No assigned effect in this scenario</span>`;
+    if (card.relevant) {
+      badge = `<span class="badge badge-matters">Mattered in this scenario</span>`;
+    }
+    let said = "Probably noise";
+    if (result.tags[i] === "matters") {
+      said = "Likely matters";
+    }
+    let verdict = "Not this time.";
+    if (result.tagRight[i]) {
+      verdict = "Correct.";
+    }
+    reveal += `
+      <li class="reveal-item">
+        <p><strong>${card.headline}</strong></p>
+        <p>${badge}</p>
+        <p class="hint">Expected: ${card.expected} &middot; Actual: ${card.actual}</p>
+        <p>You said: ${said}. ${verdict}</p>
+        <p>${card.explanation}</p>
+      </li>`;
+  }
+
   resultsHeading.textContent = "Year " + result.year + " results";
   resultsDetails.innerHTML = `
-    <p class="hint">The fictional story of Year ${result.year}: ${year.theme}.</p>
+    <p class="big-change" aria-hidden="true">${formatMoney(result.startValue)} &rarr; <strong id="count-up">${formatMoney(result.startValue)}</strong></p>
     <dl class="result-summary">
       <div><dt>Starting value</dt><dd>${formatMoney(result.startValue)}</dd></div>
       <div><dt>Ending value</dt><dd>${formatMoney(result.endValue)}</dd></div>
       <div><dt>Gain or loss</dt><dd>${formatSignedMoney(change)} (${formatSignedPercent(changePercent)})</dd></div>
     </dl>
+    <p>${helpedText} ${hurtText}</p>
+    ${consequence}
+    <p class="hint">${inflationNote}</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Year ${result.year} results for each asset">
       <table>
         <thead>
@@ -445,7 +698,8 @@ function showResult(result) {
             <th scope="col">Asset</th>
             <th scope="col">Your allocation</th>
             <th scope="col">Invested</th>
-            <th scope="col">Simulated return</th>
+            <th scope="col">Return after inflation</th>
+            <th scope="col">Gain or loss</th>
             <th scope="col">Ending value</th>
             <th scope="col">Share after the year</th>
           </tr>
@@ -454,12 +708,17 @@ function showResult(result) {
       </table>
     </div>
     ${driftNote}
-    <p class="${checkClass}">${check}</p>`;
+    <p class="${checkClass}">${check}</p>
+    <details class="why">
+      <summary>Reveal what mattered this year (you read ${result.newsCorrect} of ${year.news.length} stories correctly)</summary>
+      <p class="hint">The fictional story of Year ${result.year}: ${year.theme}.</p>
+      <ul class="reveal-list">${reveal}</ul>
+    </details>`;
 
-  let nextStep = "Next step: review your results, then continue to Year " + (result.year + 1) + ".";
+  let nextStep = "Next step: review your results and reveal what mattered, then continue to Year " + (result.year + 1) + ".";
   continueButton.textContent = "Continue to Year " + (result.year + 1);
   if (result.year === totalYears) {
-    nextStep = "Next step: review your results, then see your final result.";
+    nextStep = "Next step: review your results and reveal what mattered, then see your final result.";
     continueButton.textContent = "See your final result";
   }
 
@@ -467,15 +726,21 @@ function showResult(result) {
   updateStatus("Year " + result.year + " of " + totalYears, nextStep);
   resultsBox.scrollIntoView();
   resultsHeading.focus({ preventScroll: true });
+  animateMoney(document.getElementById("count-up"), result.startValue, result.endValue);
 }
 
-// Shows the end-of-game result and the five-year history
+// Shows the end-of-game result, the personal goal and the five-year history
 function showFinal() {
   const outcome = finalOutcome(game.value, game.fellBelow);
+  const goal = goalResult(game.goal, game.history, game.value, game.fellBelow);
 
   let rows = "";
+  let newsRight = 0;
+  let newsTotal = 0;
   for (const result of game.history) {
     const changePercent = (result.endValue - result.startValue) / result.startValue * 100;
+    newsRight = newsRight + result.newsCorrect;
+    newsTotal = newsTotal + result.tags.length;
     let below = "No";
     if (result.belowLine) {
       below = "Yes";
@@ -487,13 +752,23 @@ function showFinal() {
         <td>${formatMoney(result.endValue)}</td>
         <td>${formatSignedPercent(changePercent)}</td>
         <td>${below}</td>
+        <td>${result.newsCorrect} of ${result.tags.length}</td>
       </tr>`;
+  }
+
+  let goalText = "not achieved";
+  let goalClass = "message message-warning";
+  if (goal.achieved) {
+    goalText = "achieved";
+    goalClass = "message message-ok";
   }
 
   finalHeading.textContent = "Final result: " + outcome.title;
   finalDetails.innerHTML = `
-    <p class="final-value">Final value: <strong>${formatMoney(game.value)}</strong> (you started with ${formatMoney(startingValue)})</p>
+    <p class="final-value">Final value: <strong>${formatMoney(game.value)}</strong> in today's money (you started with ${formatMoney(startingValue)})</p>
     <p>${outcome.text}</p>
+    <p class="${goalClass}"><strong>Your goal, ${goalNames[game.goal]}: ${goalText}.</strong> ${goal.text}</p>
+    <p>News reading: you read <strong>${newsRight} of ${newsTotal}</strong> stories correctly.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Five-year results history">
       <table>
         <thead>
@@ -503,6 +778,7 @@ function showFinal() {
             <th scope="col">End</th>
             <th scope="col">Change</th>
             <th scope="col">Ended below $90,000?</th>
+            <th scope="col">News read correctly</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -510,6 +786,7 @@ function showFinal() {
     </div>
     <p class="hint">This was a fictional scenario made up for learning. It does not show how real investments will perform.</p>`;
 
+  goalPicker.hidden = true;
   newsBox.hidden = true;
   builderBox.hidden = true;
   resultsBox.hidden = true;
@@ -521,23 +798,30 @@ function showFinal() {
 
 // ---------- Playing the game ----------
 
-// Starts a fresh game and clears all balances, decisions, results and risk flags
+// Starts a fresh game and clears all balances, decisions, results, goals and risk flags
 function startNewGame() {
   game = {
     year: 1,                 // the year being played, from 1 to 5
     value: startingValue,    // current portfolio value, kept at full precision
     phase: "choose",         // "choose" an allocation, see a "result", or "finished"
     history: [],             // one saved result for each completed year
-    fellBelow: false         // becomes true if any year ends below $90,000
+    fellBelow: false,        // becomes true if any year ends below $90,000
+    goal: null,              // the personal goal, fixed when Year 1 is confirmed
+    lastAllocation: null,    // the split confirmed last year, for the rebalance button
+    proposal: null           // this year's drifted mix, for the hold button
   };
 
-  // Year 1 starts from the game example
-  for (const asset of gameAssets) {
-    control(asset, "check").checked = true;
-    control(asset, "slider").value = asset.exampleStart;
-    control(asset, "number").value = asset.exampleStart;
-    setRowOn(asset, true);
+  // Clear the goal choice and start from the game example
+  for (const radio of goalPicker.querySelectorAll("input")) {
+    radio.checked = false;
   }
+  const example = {};
+  const allTicked = {};
+  for (const asset of gameAssets) {
+    example[asset.id] = asset.exampleStart;
+    allTicked[asset.id] = true;
+  }
+  setAllocation(example, allTicked);
 
   resultsDetails.innerHTML = "";
   finalDetails.innerHTML = "";
@@ -551,27 +835,49 @@ function confirmYear() {
     return;
   }
 
+  // Check everything again here, even though the button is greyed out when something is missing
   const portfolio = readPortfolio();
-  if (portfolio.total !== 100) {
-    message.textContent = "Your allocation must add up to exactly 100% before you can confirm it.";
-    message.className = "message message-warning";
+  const tags = readTags();
+  const goal = readGoal();
+  if (portfolio.total !== 100 || tags.includes(null) || (game.year === 1 && goal === null)) {
+    updateConfirmState();
     return;
   }
 
-  game.phase = "result";               // changed first, so nothing below can run twice
-  allocationFieldset.disabled = true;  // lock the allocation for this year
+  game.phase = "result";       // changed first, so nothing below can run twice
+  if (game.year === 1) {
+    game.goal = goal;          // the personal goal is fixed once Year 1 is confirmed
+  }
+  setChoicesLocked(true);
   confirmButton.hidden = true;
+  confirmHelp.hidden = true;
 
   const year = gameScenario.years[game.year - 1];
   const result = calculateYear(game.value, portfolio.percents, year.returns);
   result.year = game.year;
   result.belowLine = endsBelowSafetyLine(result.endValue);
 
+  // Score the news reading: "likely matters" is right for relevant stories, "probably noise" for the others
+  result.tags = tags;
+  result.tagRight = [];
+  result.newsCorrect = 0;
+  for (let i = 0; i < tags.length; i++) {
+    const saidMatters = tags[i] === "matters";
+    const right = saidMatters === year.news[i].relevant;
+    result.tagRight.push(right);
+    if (right) {
+      result.newsCorrect = result.newsCorrect + 1;
+    }
+  }
+
+  result.consequence = consequenceNote(result, portfolio.percents);
+
   game.history.push(result);
   game.value = result.endValue;        // next year starts from the new balance
   if (result.belowLine) {
     game.fellBelow = true;
   }
+  game.lastAllocation = { percents: portfolio.percents, ticked: portfolio.ticked };
 
   showResult(result);
 }
@@ -588,17 +894,14 @@ function continueGame() {
     return;
   }
 
-  // Propose next year's allocation from what the player holds now
+  // Propose next year's allocation from what the player holds now (the drifted mix)
   const lastResult = game.history[game.history.length - 1];
   const exactShares = {};
   for (const item of lastResult.assets) {
     exactShares[item.id] = item.heldPercent;
   }
-  const proposal = wholePercents(exactShares);
-  for (const asset of gameAssets) {
-    control(asset, "slider").value = proposal[asset.id];
-    control(asset, "number").value = proposal[asset.id];
-  }
+  game.proposal = wholePercents(exactShares);
+  setAllocation(game.proposal, game.lastAllocation.ticked);
 
   game.year = game.year + 1;
   game.phase = "choose";
@@ -646,13 +949,32 @@ for (const asset of gameAssets) {
   });
 }
 
+// Marking a news story or picking a goal can make Confirm ready
+newsCards.addEventListener("change", updateConfirmState);
+goalPicker.addEventListener("change", function () {
+  statusGoal.textContent = goalNames[readGoal()];
+  updateConfirmState();
+});
+
+// Hold: go back to the drifted mix that was proposed for this year
+holdButton.addEventListener("click", function () {
+  setAllocation(game.proposal, game.lastAllocation.ticked);
+  updatePortfolio("Using the drifted mix (holding).");
+});
+
+// Rebalance: go back to the split confirmed last year
+rebalanceButton.addEventListener("click", function () {
+  setAllocation(game.lastAllocation.percents, game.lastAllocation.ticked);
+  updatePortfolio("Rebalanced to last year's split.");
+});
+
 // A double-click sends two clicks. After the first one the page scrolls to the next step,
-// so the second click could land on a different button, checkbox or slider.
+// so the second click could land on a different button, checkbox, slider or reveal.
 // event.detail is 2 for that second click, so it is ignored on every control in the game.
 // "true" means this check runs before the control itself hears the click.
 const gameSection = document.getElementById("game");
 function ignoreSecondClick(event) {
-  if (event.detail > 1 && event.target.closest("input, label, button")) {
+  if (event.detail > 1 && event.target.closest("input, label, button, summary")) {
     event.preventDefault();
     event.stopPropagation();
   }

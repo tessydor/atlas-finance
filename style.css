@@ -344,8 +344,156 @@ td {
 
 thead th {
   background-color: #eef2f7;
+  white-space: normal;
+  vertical-align: bottom;
 }
 
 th:first-child {
   text-align: left;
+}
+
+/* Personal goal, chosen before Year 1 */
+.goal-picker {
+  margin: 0 0 25px 0;
+}
+
+.goal-picker label {
+  display: block;
+  padding: 6px 0;
+}
+
+/* News heading with the "Marked 3 of 5" counter beside it */
+.news-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.news-count {
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Expected and actual numbers on a news card */
+.news-card p.expectation {
+  margin-top: 8px;
+  color: #222222;
+}
+
+/* "Likely matters / Probably noise" choice on each news card */
+.tag-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  margin-top: 10px;
+}
+
+.tag-choice label {
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.tag-choice input,
+.goal-picker input {
+  width: 18px;
+  height: 18px;
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+  accent-color: #1f3a5f;
+}
+
+.hint-box {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.hint-box summary,
+.why summary {
+  cursor: pointer;
+  color: #1f3a5f;
+  font-weight: bold;
+}
+
+/* Hold and rebalance buttons above the sliders */
+.mix-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px 0;
+}
+
+.button-small {
+  background-color: #ffffff;
+  color: #1f3a5f;
+  border: 1px solid #1f3a5f;
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.button-small:hover {
+  background-color: #eef2f7;
+}
+
+.button-small:disabled {
+  color: #767676;
+  border-color: #bbbbbb;
+  cursor: not-allowed;
+}
+
+/* What is still missing before Confirm */
+.confirm-help {
+  font-size: 14px;
+  margin: 0 0 10px 0;
+}
+
+/* A year's results: the counting balance and the reveal of what mattered */
+.big-change {
+  font-size: 24px;
+  margin: 5px 0 15px 0;
+}
+
+.why {
+  border: 1px solid #dddddd;
+  padding: 10px 15px;
+  margin: 0 0 20px 0;
+}
+
+.reveal-list {
+  list-style: none;
+  margin: 10px 0 0 0;
+  padding: 0;
+}
+
+.reveal-item {
+  border-top: 1px solid #eeeeee;
+  padding: 10px 0;
+}
+
+.reveal-item p {
+  margin: 0 0 5px 0;
+}
+
+/* Labels in the reveal: a story that mattered, or one with no assigned effect */
+.badge {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border: 1px solid;
+}
+
+.badge-matters {
+  color: #1f3a5f;
+  border-color: #1f3a5f;
+  background-color: #eef2f7;
+}
+
+.badge-noise {
+  color: #555555;
+  border-color: #999999;
+  background-color: #f5f5f5;
 }

@@ -4,224 +4,290 @@
 // is invented for the game. It is not historical data and not a prediction.
 //
 // This file only holds content. The game rules and calculations are in script.js.
+// All returns are AFTER INFLATION ("today's money"), so they show what money can really buy.
 //
 // Each year has:
-//   theme   - the story of the year, shown after the player confirms
-//   returns - one fixed annual return for each asset, in percent. They are set before the
-//             player decides and are the same on every replay, whatever the player chooses.
-//   news    - five cards in a fixed order. Three are relevant to this year's returns and two are
-//             background stories with no price effect. The relevant ones are mixed in on purpose.
+//   theme       - the story of the year, shown after the player confirms
+//   inflation   - how much prices rose this year, in percent
+//   depositRate - the interest the bank deposit paid this year, in percent
+//   returns     - one fixed annual return for each asset, in percent, after inflation.
+//                 They are the same on every replay, whatever the player chooses.
+//                 cash = minus inflation (it earns nothing while prices rise)
+//                 deposit = deposit rate minus inflation
+//   news        - five cards in a fixed order: three relevant to this year's returns and
+//                 two background stories with no assigned effect, mixed in on purpose.
 //
 // Each news card has:
-//   headline, detail - shown to the player now
-//   relevant         - true if the story is connected to this year's returns
-//   hint             - a question to help the player think (for Week 2, not shown yet)
-//   explanation      - what the story meant, shown after the year (for Week 2, not shown yet)
+//   headline, detail  - the story
+//   expected, actual  - what people expected and what happened (prices react to surprises)
+//   relevant          - true if the story is connected to this year's returns
+//   hint              - a question to help the player think
+//   explanation       - why it mattered (or didn't), shown after the year
 
 const gameScenario = {
   years: [
     {
       theme: "Economic growth",
-      returns: { sp500: 18, bonds: 1, gold: -8, bitcoin: 45 },
+      inflation: 2.1,
+      depositRate: 1.5,
+      returns: { sp500: 18, bonds: 1, gold: -8, bitcoin: 45, deposit: -0.6, cash: -2.1 },
       news: [
         {
           headline: "Central bank names a new head of communications",
           detail: "The new director will run press briefings and the bank's public website.",
+          expected: "A six-month search",
+          actual: "Hired in two months",
           relevant: false,
           hint: "Does this change how much companies earn, or what interest rates will be?",
-          explanation: "Background story. A new spokesperson does not change the economy, so it had no effect on prices in this scenario."
+          explanation: "The hire came sooner than expected, but a new spokesperson does not change the economy or any of the game's assets."
         },
         {
           headline: "Two large companies raise their profit forecasts",
-          detail: "Velorra Semiconductors and Ostrand Freight now expect higher earnings this year, citing strong orders from customers.",
+          detail: "Velorra Semiconductors and Ostrand Freight now expect much higher earnings this year, citing strong orders from customers.",
+          expected: "Profits up 4%",
+          actual: "Profits up 9%",
           relevant: true,
-          hint: "Company profits are what share prices are built on.",
-          explanation: "Higher profit forecasts across large companies pushed the simulated S&P 500 fund up 18%."
+          hint: "Company profits are what share prices are built on. Was this better or worse than expected?",
+          explanation: "Profits grew much faster than investors expected, so the simulated S&P 500 fund rose 18%."
         },
         {
           headline: "Crypto exchange reports two million new accounts in three months",
           detail: "Arclight Exchange says sign-ups were the highest in its history as more people tried buying digital currencies.",
+          expected: "About 800,000 sign-ups",
+          actual: "2 million sign-ups",
           relevant: true,
-          hint: "What can happen to a price when many new buyers arrive at once?",
-          explanation: "A wave of new buyers drove the simulated Bitcoin price up 45%. Prices that rise this fast can also fall fast."
+          hint: "What can happen to a price when far more new buyers arrive than expected?",
+          explanation: "More than twice as many new buyers arrived as expected, and the simulated Bitcoin price jumped 45%. Prices that rise this fast can also fall fast."
         },
         {
           headline: "Rail operator unveils redesigned passenger seats",
-          detail: "The new seats will be fitted on 300 trains over the next two years.",
+          detail: "The new seats will be fitted on trains over the next two years.",
+          expected: "250 trains",
+          actual: "300 trains",
           relevant: false,
           hint: "Is this big enough to matter for the whole economy?",
-          explanation: "Background story with no effect on prices in this scenario."
+          explanation: "A small surprise that does not change any of the game's assets."
         },
         {
           headline: "Inflation holds steady at 2.1%",
           detail: "Consumer prices rose at the same pace as last year, close to the central bank's 2% target.",
+          expected: "2.6%",
+          actual: "2.1%",
           relevant: true,
-          hint: "Gold is often bought for protection against rising prices. What does calm inflation suggest?",
-          explanation: "With inflation calm and the economy strong, fewer investors wanted the protection of gold, which fell 8%. Government bonds returned a small 1%."
+          hint: "Gold is often bought for protection against rising prices. What does lower-than-expected inflation suggest?",
+          explanation: "Inflation came in lower than expected, so fewer investors wanted gold for protection, and it lost 8% after inflation. Cash lost 2.1% of its buying power, and the deposit's 1.5% interest stayed just behind inflation."
         }
       ]
     },
     {
       theme: "Inflation and rising interest rates",
-      returns: { sp500: -12, bonds: -10, gold: 16, bitcoin: -45 },
+      inflation: 6.4,
+      depositRate: 3.0,
+      returns: { sp500: -12, bonds: -10, gold: 16, bitcoin: -45, deposit: -3.4, cash: -6.4 },
       news: [
         {
           headline: "Inflation jumps to 6.4%, the highest in 15 years",
           detail: "Food and energy prices led the increase, and rents rose 7% from a year earlier.",
+          expected: "5.5%",
+          actual: "6.4%",
           relevant: true,
-          hint: "When prices rise quickly, what might people buy to protect their savings?",
-          explanation: "High inflation sent investors looking for protection, and the simulated gold price rose 16%."
+          hint: "When prices rise faster than expected, what might people buy to protect their savings? What happens to cash?",
+          explanation: "Inflation came in well above what economists expected. Investors bought gold for protection (+16% after inflation), and cash lost 6.4% of its buying power."
         },
         {
           headline: "New passport design enters circulation",
           detail: "The updated passport adds a plastic data page and new artwork.",
+          expected: "Ready in March",
+          actual: "Ready in June",
           relevant: false,
-          hint: "Does this affect company profits, interest rates, or demand for any of the four assets?",
-          explanation: "Background story with no effect on prices in this scenario."
+          hint: "Does this affect company profits, interest rates, or demand for any of the assets?",
+          explanation: "A delay, but not one that changes any of the game's assets."
         },
         {
           headline: "Central bank raises interest rates for the fourth time this year",
           detail: "The policy rate is now 4.75%, up from 1.5% in January, as officials try to slow inflation.",
+          expected: "Rates stop at 4.0%",
+          actual: "4.75%, with more possible",
           relevant: true,
-          hint: "If new bonds pay more interest, what happens to the value of older bonds that pay less?",
-          explanation: "Higher rates made existing bonds less valuable, so government bonds returned -10%. Higher borrowing costs also weighed on companies, and the S&P 500 fund fell 12%."
+          hint: "If new bonds pay more interest than expected, what happens to older bonds that pay less?",
+          explanation: "Rates rose further than investors expected, so existing bonds lost value (-10% after inflation), and higher borrowing costs weighed on companies (S&P 500 fund -12%). The deposit's interest rose too, but its 3% average still trailed 6.4% inflation."
         },
         {
           headline: "Crypto lender freezes customer withdrawals",
           detail: "Pellmark Digital, which lends out customers' digital currencies, says it needs time to review its finances.",
+          expected: "Withdrawals as normal",
+          actual: "Withdrawals frozen",
           relevant: true,
-          hint: "How might other crypto owners react to this news?",
-          explanation: "Fear spread through the crypto market, and the simulated Bitcoin price fell 45%."
+          hint: "A week earlier the lender said everything was fine. How might other crypto owners react to this surprise?",
+          explanation: "Nobody expected the freeze, and fear spread through the crypto market. The simulated Bitcoin price fell 45%."
         },
         {
-          headline: "Record 52,000 runners finish the national marathon",
+          headline: "Record crowd finishes the national marathon",
           detail: "Organizers say the race raised $8 million for local charities.",
+          expected: "45,000 runners",
+          actual: "52,000 runners",
           relevant: false,
-          hint: "Not every headline is about money. Does this one change any of the four assets?",
-          explanation: "Background story with no effect on prices in this scenario."
+          hint: "Not every headline is about money. Does this one change any of the assets?",
+          explanation: "A record, but it does not change any of the game's assets."
         }
       ]
     },
     {
       theme: "Economic slowdown",
-      returns: { sp500: -15, bonds: 7, gold: 4, bitcoin: -20 },
+      inflation: 3.0,
+      depositRate: 4.5,
+      returns: { sp500: -15, bonds: 7, gold: 4, bitcoin: -20, deposit: 1.5, cash: -3.0 },
       news: [
         {
           headline: "Unemployment rises to 5.8% as hiring slows",
           detail: "Employers added the fewest jobs in four years, and job openings fell for the sixth month in a row.",
+          expected: "5.2%",
+          actual: "5.8%",
           relevant: true,
-          hint: "When fewer people have jobs, what happens to spending and company sales?",
-          explanation: "A weaker job market meant less spending. Investors also sold riskier assets, and the simulated Bitcoin price fell 20%."
+          hint: "When more people than expected lose their jobs, what happens to spending and to risky investments?",
+          explanation: "The job market was weaker than expected, so people spent less and investors sold riskier assets. The simulated Bitcoin price fell 20%."
         },
         {
           headline: "Halvard Machines and Brenmoor Retail cut their profit forecasts",
           detail: "Both companies say customers are delaying orders and buying less.",
+          expected: "Profits up 3%",
+          actual: "Profits down 6%",
           relevant: true,
-          hint: "What happens to share prices when companies expect to earn less?",
-          explanation: "Falling profit forecasts pulled the simulated S&P 500 fund down 15%."
+          hint: "What happens to share prices when companies expect to earn less than investors hoped?",
+          explanation: "Profits fell instead of growing, which pulled the simulated S&P 500 fund down 15%."
         },
         {
           headline: "Water utility finishes a 10-year pipe replacement project",
           detail: "The company replaced 1,200 miles of old pipes across three states.",
+          expected: "Finished next year",
+          actual: "Finished a year early",
           relevant: false,
           hint: "Is this a local project or a change for the whole economy?",
-          explanation: "Background story with no effect on prices in this scenario."
+          explanation: "Good news for that utility's customers, but it does not change any of the game's assets."
         },
         {
           headline: "Central bank signals it may cut interest rates soon",
           detail: "Officials say inflation has cooled to 3.0% and the economy may need support.",
+          expected: "No cuts this year",
+          actual: "Cuts signaled",
           relevant: true,
-          hint: "If interest rates are expected to fall, what happens to bonds that already pay higher interest?",
-          explanation: "Expected rate cuts made existing bonds more valuable, and government bonds returned 7%. Gold rose 4% as investors looked for safer places."
+          hint: "If interest rates may fall sooner than expected, what happens to bonds that already pay higher interest?",
+          explanation: "Rate cuts came into view sooner than expected, so existing bonds gained value (+7% after inflation), and gold rose 4% as investors looked for safety. The deposit still paid 4.5%, which beat 3.0% inflation."
         },
         {
           headline: "New science museum opens in the capital",
           detail: "The museum's first exhibit is about the history of flight.",
+          expected: "300,000 visitors in year one",
+          actual: "410,000 tickets booked",
           relevant: false,
-          hint: "Does this change profits, interest rates or demand for any of the four assets?",
-          explanation: "Background story with no effect on prices in this scenario."
+          hint: "Does this change profits, interest rates or demand for any of the assets?",
+          explanation: "Popular, but it does not change any of the game's assets."
         }
       ]
     },
     {
       theme: "Recovery",
-      returns: { sp500: 24, bonds: 1, gold: -12, bitcoin: 70 },
+      inflation: 2.4,
+      depositRate: 3.5,
+      returns: { sp500: 24, bonds: 1, gold: -12, bitcoin: 70, deposit: 1.1, cash: -2.4 },
       news: [
         {
           headline: "Retail sales rise for the fifth month in a row",
-          detail: "Shoppers spent 7% more than a year earlier, led by cars and home goods.",
+          detail: "Shoppers spent more than a year earlier, led by cars and home goods.",
+          expected: "Up 3%",
+          actual: "Up 7%",
           relevant: true,
-          hint: "What does more spending mean for company profits?",
-          explanation: "Stronger spending lifted company profits, and the simulated S&P 500 fund rose 24%."
+          hint: "What does much stronger spending than expected mean for company profits?",
+          explanation: "Spending beat expectations by a wide margin, lifting company profits. The simulated S&P 500 fund rose 24%."
         },
         {
           headline: "Weather service forecasts an average hurricane season",
-          detail: "Forecasters expect 14 named storms, close to the long-term average.",
+          detail: "Forecasters say the season should be close to the long-term average.",
+          expected: "15 named storms",
+          actual: "14 named storms",
           relevant: false,
-          hint: "Is this unusual news, or what people already expected?",
-          explanation: "Background story with no effect on prices in this scenario."
+          hint: "Is this unusual news, or close to what people already expected?",
+          explanation: "Close to expectations, and it does not change any of the game's assets."
         },
         {
           headline: "Inflation falls back to 2.4%",
           detail: "Price rises slowed for the eighth month in a row, close to the central bank's target.",
+          expected: "2.9%",
+          actual: "2.4%",
           relevant: true,
-          hint: "If inflation is under control again, do people still need as much protection from rising prices?",
-          explanation: "With inflation under control, fewer investors wanted gold for protection, and it fell 12%. Interest rates stayed about the same, so government bonds returned 1%."
+          hint: "If inflation falls faster than expected, do people still need as much protection from rising prices?",
+          explanation: "Inflation fell faster than expected, so fewer investors wanted gold (-12% after inflation). Interest rates barely moved: bonds returned 1% after inflation, and the deposit's 3.5% beat 2.4% inflation."
         },
         {
           headline: "Streaming series finale sets a viewing record",
-          detail: "The last episode of a fantasy drama was watched in 40 million homes in its first week.",
+          detail: "The last episode of a fantasy drama was watched in record numbers in its first week.",
+          expected: "30 million homes",
+          actual: "40 million homes",
           relevant: false,
-          hint: "Popular is not the same as important for the economy. Does this story change any of the four assets?",
-          explanation: "Background story with no effect on prices in this scenario."
+          hint: "Popular is not the same as important for the economy. Does this story change any of the assets?",
+          explanation: "A big audience, but it does not change any of the game's assets."
         },
         {
           headline: "Two large pension funds start buying Bitcoin",
-          detail: "The funds say they will put up to 1% of their money into digital currencies.",
+          detail: "The funds say they will put part of their money into digital currencies.",
+          expected: "No pension funds this year",
+          actual: "Two funds, up to 1% each",
           relevant: true,
-          hint: "What can happen when very large buyers enter a small market?",
-          explanation: "New, very large buyers helped the simulated Bitcoin price jump 70%."
+          hint: "What can happen when very large buyers enter a small market sooner than expected?",
+          explanation: "Very large buyers arrived much sooner than expected, and the simulated Bitcoin price jumped 70%."
         }
       ]
     },
     {
       theme: "Mixed signals and uncertainty",
-      returns: { sp500: 6, bonds: 1, gold: 2, bitcoin: -25 },
+      inflation: 3.1,
+      depositRate: 3.0,
+      returns: { sp500: 6, bonds: 1, gold: 2, bitcoin: -25, deposit: -0.1, cash: -3.1 },
       news: [
         {
           headline: "Election campaigns begin, with polls showing a close race",
           detail: "Both main candidates promise tax cuts for families.",
+          expected: "One candidate 8 points ahead",
+          actual: "Race tied",
           relevant: false,
-          hint: "Big headlines do not always move prices. Does this clearly change profits or interest rates this year?",
-          explanation: "A big headline, but in this scenario it had no direct effect on prices."
+          hint: "Big surprises do not always move prices. Does this clearly change profits or interest rates this year?",
+          explanation: "A big surprise in the headlines, but in this scenario it did not move prices."
         },
         {
           headline: "Company profits grow 5%, slower than last year",
           detail: "Results are mixed: technology and health companies beat forecasts, while retailers fall short.",
+          expected: "Profits up 5%",
+          actual: "Profits up 5%",
           relevant: true,
-          hint: "Profits are still growing, but more slowly. What might that mean for share prices?",
-          explanation: "Profits still grew, so the simulated S&P 500 fund rose 6%, a smaller gain than in strong years."
+          hint: "When results match expectations exactly, is there much of a surprise for prices to react to?",
+          explanation: "Profits grew exactly as expected, so there was little surprise. The simulated S&P 500 fund rose a modest 6%."
         },
         {
           headline: "Inflation edges up to 3.1% while job growth cools",
           detail: "Economists disagree about whether the central bank will raise or cut interest rates next.",
+          expected: "3.0%",
+          actual: "3.1%",
           relevant: true,
-          hint: "When experts disagree about interest rates, do bonds and gold have a clear direction?",
-          explanation: "With mixed signals, interest rates barely moved. Government bonds returned 1% and gold 2%."
+          hint: "When the numbers land close to expectations and experts disagree, do bonds and gold have a clear direction?",
+          explanation: "Inflation came in almost exactly as expected, so bonds (+1%) and gold (+2%) barely moved after inflation. The deposit's 3.0% interest roughly matched 3.1% inflation, and cash lost 3.1%."
         },
         {
           headline: "Lawmakers propose strict new rules for crypto exchanges",
           detail: "The plan would require exchanges such as Arclight to hold more cash in reserve and report trades every day.",
+          expected: "Light-touch guidance",
+          actual: "Strict reserve rules",
           relevant: true,
-          hint: "How might stricter rules affect people who buy and sell digital currencies?",
-          explanation: "Worries about the new rules pushed the simulated Bitcoin price down 25%."
+          hint: "How might rules that are stricter than expected affect people who trade digital currencies?",
+          explanation: "The rules were far stricter than expected, and the simulated Bitcoin price fell 25%."
         },
         {
-          headline: "National airline adds 12 new routes",
+          headline: "National airline adds new routes",
           detail: "The routes connect smaller cities and start next spring.",
+          expected: "6 new routes",
+          actual: "12 new routes",
           relevant: false,
           hint: "Does one airline's new routes change the economy as a whole?",
-          explanation: "Background story with no effect on prices in this scenario."
+          explanation: "A pleasant surprise for travelers, but it does not change any of the game's assets."
         }
       ]
     }

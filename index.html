@@ -25,7 +25,7 @@
       <p>
         Atlas Finance is a five-year investment learning game for beginners.
         You start with $100,000 of pretend money, read fictional news each year,
-        decide how to split your money between four assets, and see what happens.
+        decide how to split your money between six options, and see what happens and why.
       </p>
       <a href="#game" class="button">Start the game</a>
     </section>
@@ -42,10 +42,12 @@
       <h3>How to play</h3>
       <ul class="rules">
         <li>You start with $100,000 of pretend money and play five fictional years.</li>
-        <li>Each year: read five news stories, choose an allocation that adds up to exactly 100%, confirm it, then see the result.</li>
+        <li>Before Year 1, choose a personal goal. The game judges it at the end.</li>
+        <li>Each year: read five news stories and mark each one as "likely matters" or "probably noise" (two of them are noise). Then choose an allocation that adds up to exactly 100%, confirm, and see what happened and why.</li>
+        <li>All amounts are in today's money: every return is after inflation, so it shows what your money can really buy. That is why cash loses value when prices rise.</li>
         <li>Your money carries over: each year starts from the balance the last year ended with.</li>
-        <li>Goal: finish above $100,000 without ending any year below $90,000. The balance is checked only at the end of each year, and you can keep playing even if you fall below.</li>
-        <li>There are no deposits, withdrawals, taxes or fees in this game.</li>
+        <li>The main goal: finish above $100,000 without ending any year below $90,000. The balance is checked only at the end of each year, and you can keep playing even if you fall below.</li>
+        <li>You can't add or take out money, and there are no taxes or fees.</li>
       </ul>
 
       <h3>What is portfolio allocation?</h3>
@@ -53,17 +55,30 @@
         Allocation is how your money is divided between investments, written as percentages that add up to 100%.
         For example, 60% in bonds and 40% in gold means that out of every $100, $60 goes into bonds and $40 into gold.
         When prices move during a year, these shares drift: an asset that rises becomes a bigger part of your portfolio.
+        Keeping the drifted shares is called holding. Moving back to the percentages you chose is called rebalancing.
       </p>
 
       <!-- Where the player is in the game. script.js keeps it up to date. -->
       <div class="game-status">
-        <p><strong id="status-year"></strong> &middot; Portfolio value: <strong id="status-value"></strong></p>
+        <p><strong id="status-year"></strong> &middot; Portfolio value: <strong id="status-value"></strong> &middot; Goal: <strong id="status-goal"></strong></p>
         <p id="status-next"></p>
       </div>
 
+      <!-- Year 1 only: the personal goal -->
+      <fieldset id="goal-picker" class="goal-picker">
+        <legend>Choose your personal goal</legend>
+        <label><input type="radio" name="goal" value="grow"> <strong>Grow:</strong> finish above $100,000.</label>
+        <label><input type="radio" name="goal" value="protect"> <strong>Protect:</strong> never end a year below $90,000.</label>
+        <label><input type="radio" name="goal" value="comeback"> <strong>Comeback:</strong> after your worst year, finish higher than you were before it started.</label>
+      </fieldset>
+
       <!-- This year's five news cards -->
       <div id="news">
-        <h3 id="news-heading" tabindex="-1"></h3>
+        <div class="news-top">
+          <h3 id="news-heading" tabindex="-1"></h3>
+          <p id="news-count" class="news-count"></p>
+        </div>
+        <p class="hint">Prices react to surprises, so compare what people expected with what actually happened. Mark each story before you confirm.</p>
         <ul id="news-cards" class="news-cards"></ul>
       </div>
 
@@ -74,6 +89,10 @@
           <fieldset id="allocation">
             <legend id="allocation-legend"></legend>
             <p id="allocation-note" class="allocation-note"></p>
+            <div id="mix-buttons" class="mix-buttons" hidden>
+              <button type="button" id="hold-button" class="button-small">Keep the drifted mix</button>
+              <button type="button" id="rebalance-button" class="button-small">Rebalance to last year's split</button>
+            </div>
             <p class="hint">Use whole numbers from 0 to 100. Unticked assets count as 0%.</p>
             <!-- script.js adds one row here for each asset -->
             <div id="asset-rows"></div>
@@ -81,6 +100,7 @@
 
           <p class="total">Total allocation: <strong id="total"></strong></p>
           <p id="message" class="message" role="status"></p>
+          <p id="confirm-help" class="confirm-help" aria-live="polite"></p>
           <button type="button" id="confirm-button" class="button"></button>
         </div>
 
