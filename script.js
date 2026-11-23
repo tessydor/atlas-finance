@@ -1,17 +1,24 @@
 // Atlas Finance - Five-Year Investment Game
-// The fictional news and returns are in scenario.js. This file has the game rules,
+// The fictional news, returns and lessons are in scenario.js. This file has the game rules,
 // the calculations and the page logic.
 // All amounts are in today's money: every return is after inflation.
 
 // The six assets. Each year's returns for them are in scenario.js.
 // exampleStart is the Year 1 game example, not a recommendation.
+// tip is shown in Learn and play.
 const gameAssets = [
-  { id: "sp500", name: "S&P 500", description: "Simulated exposure to an index fund tracking large US companies.", color: "#2a6fc4", exampleStart: 40 },
-  { id: "bonds", name: "Government bonds", description: "Simulated intermediate-term US government bonds.", color: "#1a9e8f", exampleStart: 30 },
-  { id: "gold", name: "Gold", description: "A simulated investment in gold.", color: "#d9a404", exampleStart: 20 },
-  { id: "bitcoin", name: "Bitcoin", description: "A simulated investment in Bitcoin, a digital currency.", color: "#d0522d", exampleStart: 10 },
-  { id: "deposit", name: "Bank deposit", description: "Savings that earn the bank's interest rate. Safe, but the interest may not keep up with rising prices.", color: "#a51d61", exampleStart: 0 },
-  { id: "cash", name: "Cash", description: "Money kept as cash. It earns nothing, so it loses buying power whenever prices rise.", color: "#5025d0", exampleStart: 0 }
+  { id: "sp500", name: "S&P 500", description: "Simulated exposure to an index fund tracking large US companies.", color: "#2a6fc4", exampleStart: 40,
+    tip: "Often does well when company profits beat expectations, and badly in slowdowns." },
+  { id: "bonds", name: "Government bonds", description: "Simulated intermediate-term US government bonds.", color: "#1a9e8f", exampleStart: 30,
+    tip: "Usually gain when interest rates fall, and lose when rates rise faster than expected." },
+  { id: "gold", name: "Gold", description: "A simulated investment in gold.", color: "#d9a404", exampleStart: 20,
+    tip: "Often bought for protection when inflation surprises upward, and less wanted when inflation cools." },
+  { id: "bitcoin", name: "Bitcoin", description: "A simulated investment in Bitcoin, a digital currency.", color: "#d0522d", exampleStart: 10,
+    tip: "Moves the most of all: big gains when new buyers rush in, big falls on bad crypto news." },
+  { id: "deposit", name: "Bank deposit", description: "Savings that earn the bank's interest rate. Safe, but the interest may not keep up with rising prices.", color: "#a51d61", exampleStart: 0,
+    tip: "Steady: it earns its interest rate, which may not keep up when inflation is high." },
+  { id: "cash", name: "Cash", description: "Money kept as cash. It earns nothing, so it loses buying power whenever prices rise.", color: "#5025d0", exampleStart: 0,
+    tip: "Never changes in dollars, so it loses buying power by the inflation rate every year." }
 ];
 
 // Game rules
@@ -22,7 +29,19 @@ const totalYears = gameScenario.years.length;  // 5 years
 // The personal goals a player can choose before Year 1
 const goalNames = { grow: "Grow", protect: "Protect", comeback: "Comeback" };
 
+// The three ways to play. Each one switches some help on or off.
+//   hints: "open" (shown), "button" (shown when asked) or "none"
+//   tradingCost: percent of the money moved that is paid as a fee
+const gameModes = {
+  learn: { name: "Learn and play", hints: "open", surpriseLabels: true, assetTips: true, tellNoise: true, lessons: true, tradingCost: 0 },
+  play: { name: "Just play", hints: "button", surpriseLabels: false, assetTips: false, tellNoise: true, lessons: false, tradingCost: 0 },
+  expert: { name: "Expert challenge", hints: "none", surpriseLabels: false, assetTips: false, tellNoise: false, lessons: false, tradingCost: 0.5 }
+};
+
 // Parts of the page that this code changes
+const modePicker = document.getElementById("mode-picker");
+const modeHeading = document.getElementById("mode-heading");
+const gameStatus = document.getElementById("game-status");
 const assetRows = document.getElementById("asset-rows");
 const totalText = document.getElementById("total");
 const message = document.getElementById("message");
@@ -33,11 +52,13 @@ const chartList = document.getElementById("chart-list");
 const statusYear = document.getElementById("status-year");
 const statusValue = document.getElementById("status-value");
 const statusGoal = document.getElementById("status-goal");
+const statusMode = document.getElementById("status-mode");
 const statusNext = document.getElementById("status-next");
 const goalPicker = document.getElementById("goal-picker");
 const newsBox = document.getElementById("news");
 const newsHeading = document.getElementById("news-heading");
 const newsCount = document.getElementById("news-count");
+const newsNote = document.getElementById("news-note");
 const newsCards = document.getElementById("news-cards");
 const builderBox = document.getElementById("builder");
 const allocationFieldset = document.getElementById("allocation");
@@ -51,6 +72,7 @@ const confirmButton = document.getElementById("confirm-button");
 const resultsBox = document.getElementById("results");
 const resultsHeading = document.getElementById("results-heading");
 const resultsDetails = document.getElementById("results-details");
+const continueHelp = document.getElementById("continue-help");
 const continueButton = document.getElementById("continue-button");
 const finalBox = document.getElementById("final");
 const finalHeading = document.getElementById("final-heading");
@@ -70,6 +92,7 @@ for (const asset of gameAssets) {
         <span class="swatch" style="background-color: ${asset.color}"></span>
       </div>
       <p class="asset-description">${asset.description}</p>
+      <p class="asset-tip" id="${asset.id}-tip" hidden>Tip: ${asset.tip}</p>
       <div class="asset-amount">
         <input type="range" id="${asset.id}-slider" min="0" max="100" step="1"
                value="${asset.exampleStart}" aria-label="${asset.name} percent slider">
@@ -293,15 +316,17 @@ function formatSignedPercent(value) {
 // ---------- Calculations ----------
 
 // Works out one year, using the formulas from the game rules:
-//   amount invested in an asset = portfolio value x allocation % / 100
+//   amount invested in an asset = (portfolio value - trading cost) x allocation % / 100
 //   asset ending value          = amount invested x (1 + annual return % / 100)
 // The new portfolio value is all the ending values added up.
-function calculateYear(startValue, percents, returns) {
+// The trading cost is only used in Expert challenge; it is 0 everywhere else.
+function calculateYear(startValue, percents, returns, fee = 0) {
+  const investable = startValue - fee;
   const assets = [];
   let endValue = 0;
 
   for (const asset of gameAssets) {
-    const invested = startValue * percents[asset.id] / 100;
+    const invested = investable * percents[asset.id] / 100;
     const ending = invested * (1 + returns[asset.id] / 100);
     endValue = endValue + ending;
     assets.push({
@@ -319,7 +344,19 @@ function calculateYear(startValue, percents, returns) {
     item.heldPercent = item.ending / endValue * 100;
   }
 
-  return { startValue: startValue, endValue: endValue, assets: assets };
+  return { startValue: startValue, fee: fee, endValue: endValue, assets: assets };
+}
+
+// Expert challenge: moving money costs a percentage of the amount moved.
+// The amount moved is half of all the percentage changes added up, because every dollar
+// that is sold is also bought somewhere else. Keeping the proposed drifted mix moves nothing.
+function tradingCost(value, percents, proposal, costPercent) {
+  let changed = 0;
+  for (const asset of gameAssets) {
+    changed = changed + Math.abs(percents[asset.id] - proposal[asset.id]);
+  }
+  const moved = value * (changed / 2) / 100;
+  return moved * costPercent / 100;
 }
 
 // True if a year-end value is below $90,000. Exactly $90,000 is not below.
@@ -426,7 +463,7 @@ function consequenceNote(result, percents) {
     const before = game.lastAllocation.percents[item.id];
     const kept = game.proposal[item.id];
     if (percents[item.id] === kept && kept > before) {
-      const extra = result.startValue * (kept - before) / 100 * item.returnPercent / 100;
+      const extra = (result.startValue - result.fee) * (kept - before) / 100 * item.returnPercent / 100;
       if (biggest === null || Math.abs(extra) > Math.abs(biggest.extra)) {
         biggest = { name: item.name, before: before, kept: kept, extra: extra };
       }
@@ -440,26 +477,80 @@ function consequenceNote(result, percents) {
     biggest.before + "% you chose last year. That extra share changed this year's result by " + formatSignedMoney(biggest.extra) + ".";
 }
 
+// What if the player had held or rebalanced instead? Only from Year 2, when both choices exist.
+function whatIfNote(result) {
+  if (game.proposal === null) {
+    return "";
+  }
+
+  const mode = gameModes[game.mode];
+  const returns = gameScenario.years[result.year - 1].returns;
+  const held = calculateYear(result.startValue, game.proposal, returns, 0);
+  let rebalanceFee = 0;
+  if (mode.tradingCost > 0) {
+    rebalanceFee = tradingCost(result.startValue, game.lastAllocation.percents, game.proposal, mode.tradingCost);
+  }
+  const rebalanced = calculateYear(result.startValue, game.lastAllocation.percents, returns, rebalanceFee);
+
+  return "What if? Keeping the drifted mix would have ended the year at " + formatMoney(held.endValue) +
+    ". Rebalancing to last year's split would have ended it at " + formatMoney(rebalanced.endValue) +
+    ". Your choice ended it at " + formatMoney(result.endValue) + ".";
+}
+
+// "How was this calculated?" lines: one for each asset the player owned
+function mathLines(result) {
+  const investable = result.startValue - result.fee;
+  let lines = "";
+  if (result.fee > 0) {
+    lines += `<li>Trading cost for the money you moved: ${formatMoney(result.fee)}, so ${formatMoney(investable)} was invested.</li>`;
+  }
+  for (const item of result.assets) {
+    if (item.percent > 0) {
+      let growth = "(1 + " + item.returnPercent + "%)";
+      if (item.returnPercent < 0) {
+        growth = "(1 - " + (-item.returnPercent) + "%)";
+      }
+      lines += `<li>${item.name}: ${item.percent}% of ${formatMoney(investable)} = ${formatMoney(item.invested)}, then &times; ${growth} = ${formatMoney(item.ending)}</li>`;
+    }
+  }
+  lines += `<li>Add up the ending values: ${formatMoney(result.endValue)}</li>`;
+  return lines;
+}
+
 // ---------- News and goal ----------
 
-// Shows this year's five stories, each with a "likely matters / probably noise" choice and a hint
+// Shows this year's five stories, each with a "likely matters / probably noise" choice.
+// How much help each story gets depends on the mode.
 function showNews(year) {
+  const mode = gameModes[game.mode];
   newsCards.innerHTML = "";
+
   for (let i = 0; i < year.news.length; i++) {
     const card = year.news[i];
+
+    let surprise = "";
+    if (mode.surpriseLabels) {
+      surprise = `<p class="surprise">${card.surprise}</p>`;
+    }
+
+    let hint = "";
+    if (mode.hints === "open") {
+      hint = `<details class="hint-box" open><summary>Hint</summary><p>${card.hint}</p></details>`;
+    } else if (mode.hints === "button") {
+      hint = `<details class="hint-box"><summary>Need a hint?</summary><p>${card.hint}</p></details>`;
+    }
+
     newsCards.innerHTML += `
       <li class="news-card">
         <h4 id="news-${i}-title">${card.headline}</h4>
         <p>${card.detail}</p>
         <p class="expectation">Expected: <strong>${card.expected}</strong> &middot; Actual: <strong>${card.actual}</strong></p>
+        ${surprise}
         <div class="tag-choice" role="radiogroup" aria-labelledby="news-${i}-title">
           <label><input type="radio" name="tag-${i}" value="matters"> Likely matters</label>
           <label><input type="radio" name="tag-${i}" value="noise"> Probably noise</label>
         </div>
-        <details class="hint-box">
-          <summary>Need a hint?</summary>
-          <p>${card.hint}</p>
-        </details>
+        ${hint}
       </li>`;
   }
 }
@@ -499,6 +590,10 @@ function setChoicesLocked(isLocked) {
 
 // Decides whether Confirm can be pressed, and says what is still missing
 function updateConfirmState() {
+  if (game === null || game.phase === "setup") {
+    return;
+  }
+
   const missing = [];
 
   if (game.year === 1 && readGoal() === null) {
@@ -533,7 +628,7 @@ function updateConfirmState() {
 
 // ---------- Showing the game ----------
 
-// Updates the bar at the top of the game: year, money, goal and what to do next
+// Updates the bar at the top of the game: year, money, goal, mode and what to do next
 function updateStatus(yearText, nextStep) {
   statusYear.textContent = yearText;
   statusValue.textContent = formatMoney(game.value);
@@ -542,6 +637,7 @@ function updateStatus(yearText, nextStep) {
   } else {
     statusGoal.textContent = goalNames[game.goal];
   }
+  statusMode.textContent = gameModes[game.mode].name;
   statusNext.textContent = nextStep;
 }
 
@@ -565,12 +661,34 @@ function animateMoney(element, from, to) {
   requestAnimationFrame(step);
 }
 
+// Shows the "How do you want to play?" choice and hides the rest of the game
+function showSetup() {
+  game = { phase: "setup" };
+  modePicker.hidden = false;
+  gameStatus.hidden = true;
+  goalPicker.hidden = true;
+  newsBox.hidden = true;
+  builderBox.hidden = true;
+  resultsBox.hidden = true;
+  finalBox.hidden = true;
+}
+
 // Shows this year's news and unlocks the choices
 function showYear() {
   const year = gameScenario.years[game.year - 1];
+  const mode = gameModes[game.mode];
 
   newsHeading.textContent = "Year " + game.year + " news (fictional)";
+  if (mode.tellNoise) {
+    newsNote.textContent = "Prices react to surprises, so compare what people expected with what actually happened. Two of the five stories are noise. Mark each one before you confirm.";
+  } else {
+    newsNote.textContent = "Prices react to surprises. Some stories are noise, but you are not told how many. Mark each one before you confirm.";
+  }
   showNews(year);
+
+  for (const asset of gameAssets) {
+    control(asset, "tip").hidden = !mode.assetTips;
+  }
 
   allocationLegend.textContent = "Choose your Year " + game.year + " allocation";
   if (game.year === 1) {
@@ -578,9 +696,14 @@ function showYear() {
   } else {
     allocationNote.textContent = "Proposed Year " + game.year + " allocation: what you held at the end of Year " + (game.year - 1) +
       " after prices moved, rounded to whole percentages. Keep this drifted mix, rebalance to last year's split, or set your own. Nothing is applied until you confirm.";
+    if (mode.tradingCost > 0) {
+      allocationNote.textContent = allocationNote.textContent + " Moving money away from the drifted mix costs " + mode.tradingCost + "% of the amount moved.";
+    }
   }
   confirmButton.textContent = "Confirm Year " + game.year + " choices";
 
+  modePicker.hidden = true;
+  gameStatus.hidden = false;
   goalPicker.hidden = game.year !== 1;
   mixButtons.hidden = game.year === 1;
   newsBox.hidden = false;
@@ -591,13 +714,18 @@ function showYear() {
   confirmHelp.hidden = false;
   setChoicesLocked(false);
 
-  updateStatus("Year " + game.year + " of " + totalYears, "Next step: read and mark the five news stories, then choose your allocation and confirm.");
+  let nextStep = "Next step: read and mark the five news stories, then choose your allocation and confirm.";
+  if (game.year === 1) {
+    nextStep = "Next step: choose your personal goal, read and mark the five news stories, then choose your allocation and confirm.";
+  }
+  updateStatus("Year " + game.year + " of " + totalYears, nextStep);
   updatePortfolio();
 }
 
 // Shows what happened in the year that was just confirmed: the money first, then why
 function showResult(result) {
   const year = gameScenario.years[result.year - 1];
+  const mode = gameModes[game.mode];
   const change = result.endValue - result.startValue;
   const changePercent = change / result.startValue * 100;
 
@@ -634,9 +762,19 @@ function showResult(result) {
     hurtText = "Hurt most: " + hurt.name + ", " + formatSignedMoney(hurt.gain) + ".";
   }
 
+  let feeRow = "";
+  if (result.fee > 0) {
+    feeRow = `<div><dt>Trading cost</dt><dd>-${formatMoney(result.fee)}</dd></div>`;
+  }
+
   let consequence = "";
   if (result.consequence !== "") {
     consequence = `<p class="sample-note">${result.consequence}</p>`;
+  }
+
+  let whatIf = "";
+  if (result.whatIf !== "") {
+    whatIf = `<p class="what-if">${result.whatIf}</p>`;
   }
 
   const inflationNote = "Prices rose " + year.inflation + "% this year (fictional). Cash lost that much buying power, and the bank deposit paid " +
@@ -680,16 +818,38 @@ function showResult(result) {
       </li>`;
   }
 
+  // Learn and play: the idea of the year and one check question
+  let lesson = "";
+  if (mode.lessons) {
+    let options = "";
+    for (let i = 0; i < year.lesson.options.length; i++) {
+      options += `<label><input type="radio" name="check" value="${i}"> ${year.lesson.options[i]}</label>`;
+    }
+    lesson = `
+      <div class="lesson">
+        <h4>This year's idea: ${year.lesson.idea}</h4>
+        <p>${year.lesson.text}</p>
+        <fieldset class="check-question" id="check-question">
+          <legend>Check yourself: ${year.lesson.question}</legend>
+          ${options}
+          <button type="button" id="check-button" class="button-small">Check my answer</button>
+        </fieldset>
+        <p id="check-feedback" class="check-feedback" role="status"></p>
+      </div>`;
+  }
+
   resultsHeading.textContent = "Year " + result.year + " results";
   resultsDetails.innerHTML = `
     <p class="big-change" aria-hidden="true">${formatMoney(result.startValue)} &rarr; <strong id="count-up">${formatMoney(result.startValue)}</strong></p>
     <dl class="result-summary">
       <div><dt>Starting value</dt><dd>${formatMoney(result.startValue)}</dd></div>
+      ${feeRow}
       <div><dt>Ending value</dt><dd>${formatMoney(result.endValue)}</dd></div>
       <div><dt>Gain or loss</dt><dd>${formatSignedMoney(change)} (${formatSignedPercent(changePercent)})</dd></div>
     </dl>
     <p>${helpedText} ${hurtText}</p>
     ${consequence}
+    ${whatIf}
     <p class="hint">${inflationNote}</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Year ${result.year} results for each asset">
       <table>
@@ -707,19 +867,31 @@ function showResult(result) {
         <tbody>${rows}</tbody>
       </table>
     </div>
+    <details class="why math">
+      <summary>How was this calculated?</summary>
+      <ul class="math-lines">${mathLines(result)}</ul>
+    </details>
     ${driftNote}
     <p class="${checkClass}">${check}</p>
     <details class="why">
       <summary>Reveal what mattered this year (you read ${result.newsCorrect} of ${year.news.length} stories correctly)</summary>
       <p class="hint">The fictional story of Year ${result.year}: ${year.theme}.</p>
       <ul class="reveal-list">${reveal}</ul>
-    </details>`;
+    </details>
+    ${lesson}`;
 
   let nextStep = "Next step: review your results and reveal what mattered, then continue to Year " + (result.year + 1) + ".";
   continueButton.textContent = "Continue to Year " + (result.year + 1);
   if (result.year === totalYears) {
     nextStep = "Next step: review your results and reveal what mattered, then see your final result.";
     continueButton.textContent = "See your final result";
+  }
+
+  // In Learn and play, Continue waits until the check question is answered
+  continueButton.disabled = mode.lessons;
+  continueHelp.hidden = !mode.lessons;
+  if (mode.lessons) {
+    nextStep = "Next step: review your results, then answer the check question to continue.";
   }
 
   resultsBox.hidden = false;
@@ -729,14 +901,49 @@ function showResult(result) {
   animateMoney(document.getElementById("count-up"), result.startValue, result.endValue);
 }
 
+// Learn and play: checks the answer to this year's question, explains it and unlocks Continue
+function checkAnswer() {
+  const result = game.history[game.history.length - 1];
+  if (game.phase !== "result" || result.quizAnswered) {
+    return;
+  }
+
+  const feedback = document.getElementById("check-feedback");
+  const picked = document.querySelector('input[name="check"]:checked');
+  if (picked === null) {
+    feedback.textContent = "Pick an answer first.";
+    feedback.className = "check-feedback";
+    return;
+  }
+
+  const lesson = gameScenario.years[result.year - 1].lesson;
+  result.quizAnswered = true;
+  result.quizRight = Number(picked.value) === lesson.answer;
+  if (result.quizRight) {
+    feedback.textContent = "Correct. " + lesson.why;
+    feedback.className = "check-feedback message message-ok";
+  } else {
+    feedback.textContent = "Not quite. The answer is: " + lesson.options[lesson.answer] + ". " + lesson.why;
+    feedback.className = "check-feedback message message-warning";
+  }
+
+  document.getElementById("check-question").disabled = true;
+  continueButton.disabled = false;
+  continueHelp.hidden = true;
+  updateStatus("Year " + result.year + " of " + totalYears, "Next step: continue when you are ready.");
+}
+
 // Shows the end-of-game result, the personal goal and the five-year history
 function showFinal() {
+  const mode = gameModes[game.mode];
   const outcome = finalOutcome(game.value, game.fellBelow);
   const goal = goalResult(game.goal, game.history, game.value, game.fellBelow);
 
   let rows = "";
   let newsRight = 0;
   let newsTotal = 0;
+  let quizRight = 0;
+  let ideas = "";
   for (const result of game.history) {
     const changePercent = (result.endValue - result.startValue) / result.startValue * 100;
     newsRight = newsRight + result.newsCorrect;
@@ -754,6 +961,15 @@ function showFinal() {
         <td>${below}</td>
         <td>${result.newsCorrect} of ${result.tags.length}</td>
       </tr>`;
+
+    if (mode.lessons) {
+      let mark = "To review";
+      if (result.quizRight) {
+        mark = "Correct";
+        quizRight = quizRight + 1;
+      }
+      ideas += `<li><strong>${mark}:</strong> ${gameScenario.years[result.year - 1].lesson.idea}</li>`;
+    }
   }
 
   let goalText = "not achieved";
@@ -763,12 +979,22 @@ function showFinal() {
     goalClass = "message message-ok";
   }
 
+  let learning = "";
+  if (mode.lessons) {
+    learning = `
+      <h4>What you learned</h4>
+      <p>You answered <strong>${quizRight} of ${game.history.length}</strong> check questions correctly.</p>
+      <ul class="ideas-list">${ideas}</ul>`;
+  }
+
   finalHeading.textContent = "Final result: " + outcome.title;
   finalDetails.innerHTML = `
     <p class="final-value">Final value: <strong>${formatMoney(game.value)}</strong> in today's money (you started with ${formatMoney(startingValue)})</p>
+    <p>Mode: ${mode.name}</p>
     <p>${outcome.text}</p>
     <p class="${goalClass}"><strong>Your goal, ${goalNames[game.goal]}: ${goalText}.</strong> ${goal.text}</p>
     <p>News reading: you read <strong>${newsRight} of ${newsTotal}</strong> stories correctly.</p>
+    ${learning}
     <div class="table-wrap" tabindex="0" role="region" aria-label="Five-year results history">
       <table>
         <thead>
@@ -791,16 +1017,17 @@ function showFinal() {
   builderBox.hidden = true;
   resultsBox.hidden = true;
   finalBox.hidden = false;
-  updateStatus("All " + totalYears + " years played", "Next step: read your final result, then press Play again to start over.");
+  updateStatus("All " + totalYears + " years played", "Next step: read your final result, then press Play again to choose a mode and start over.");
   finalBox.scrollIntoView();
   finalHeading.focus({ preventScroll: true });
 }
 
 // ---------- Playing the game ----------
 
-// Starts a fresh game and clears all balances, decisions, results, goals and risk flags
-function startNewGame() {
+// Starts a fresh game in the chosen mode and clears all balances, decisions, results, goals and risk flags
+function startNewGame(modeName) {
   game = {
+    mode: modeName,          // "learn", "play" or "expert"
     year: 1,                 // the year being played, from 1 to 5
     value: startingValue,    // current portfolio value, kept at full precision
     phase: "choose",         // "choose" an allocation, see a "result", or "finished"
@@ -852,8 +1079,15 @@ function confirmYear() {
   confirmButton.hidden = true;
   confirmHelp.hidden = true;
 
+  // Expert challenge: moving money away from the drifted mix costs a small fee (Year 1 is free)
+  const mode = gameModes[game.mode];
+  let fee = 0;
+  if (mode.tradingCost > 0 && game.proposal !== null) {
+    fee = tradingCost(game.value, portfolio.percents, game.proposal, mode.tradingCost);
+  }
+
   const year = gameScenario.years[game.year - 1];
-  const result = calculateYear(game.value, portfolio.percents, year.returns);
+  const result = calculateYear(game.value, portfolio.percents, year.returns, fee);
   result.year = game.year;
   result.belowLine = endsBelowSafetyLine(result.endValue);
 
@@ -870,7 +1104,11 @@ function confirmYear() {
     }
   }
 
+  // Learning notes that compare with last year's choices (worked out before they are replaced)
   result.consequence = consequenceNote(result, portfolio.percents);
+  result.whatIf = whatIfNote(result);
+  result.quizAnswered = false;
+  result.quizRight = false;
 
   game.history.push(result);
   game.value = result.endValue;        // next year starts from the new balance
@@ -888,6 +1126,12 @@ function continueGame() {
     return;
   }
 
+  // In Learn and play, the check question has to be answered first
+  const lastResult = game.history[game.history.length - 1];
+  if (gameModes[game.mode].lessons && !lastResult.quizAnswered) {
+    return;
+  }
+
   if (game.year === totalYears) {
     game.phase = "finished";
     showFinal();
@@ -895,7 +1139,6 @@ function continueGame() {
   }
 
   // Propose next year's allocation from what the player holds now (the drifted mix)
-  const lastResult = game.history[game.history.length - 1];
   const exactShares = {};
   for (const item of lastResult.assets) {
     exactShares[item.id] = item.heldPercent;
@@ -949,6 +1192,17 @@ for (const asset of gameAssets) {
   });
 }
 
+// Choosing a mode starts the game
+modePicker.addEventListener("click", function (event) {
+  const card = event.target.closest("button[data-mode]");
+  if (card === null) {
+    return;
+  }
+  startNewGame(card.dataset.mode);
+  gameStatus.scrollIntoView();
+  gameStatus.focus({ preventScroll: true });
+});
+
 // Marking a news story or picking a goal can make Confirm ready
 newsCards.addEventListener("change", updateConfirmState);
 goalPicker.addEventListener("change", function () {
@@ -968,6 +1222,13 @@ rebalanceButton.addEventListener("click", function () {
   updatePortfolio("Rebalanced to last year's split.");
 });
 
+// The check question's button is created with the results, so listen on the results box
+resultsDetails.addEventListener("click", function (event) {
+  if (event.target.id === "check-button") {
+    checkAnswer();
+  }
+});
+
 // A double-click sends two clicks. After the first one the page scrolls to the next step,
 // so the second click could land on a different button, checkbox, slider or reveal.
 // event.detail is 2 for that second click, so it is ignored on every control in the game.
@@ -985,11 +1246,12 @@ gameSection.addEventListener("click", ignoreSecondClick, true);
 confirmButton.addEventListener("click", confirmYear);
 continueButton.addEventListener("click", continueGame);
 
+// Play again goes back to the mode choice
 playAgainButton.addEventListener("click", function () {
-  startNewGame();
-  gameSection.scrollIntoView();
-  newsHeading.focus({ preventScroll: true });
+  showSetup();
+  modePicker.scrollIntoView();
+  modeHeading.focus({ preventScroll: true });
 });
 
-// Start the first game when the page opens
-startNewGame();
+// When the page opens, ask how the player wants to play
+showSetup();

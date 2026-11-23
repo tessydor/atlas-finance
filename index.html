@@ -23,9 +23,10 @@
     <section>
       <h2>Welcome to Atlas Finance</h2>
       <p>
-        Atlas Finance is a five-year investment learning game for beginners.
+        Atlas Finance is a five-year investment learning game.
         You start with $100,000 of pretend money, read fictional news each year,
         decide how to split your money between six options, and see what happens and why.
+        New to investing? Learn as you play. Know the basics? Just play, or take the expert challenge.
       </p>
       <a href="#game" class="button">Start the game</a>
     </section>
@@ -43,11 +44,11 @@
       <ul class="rules">
         <li>You start with $100,000 of pretend money and play five fictional years.</li>
         <li>Before Year 1, choose a personal goal. The game judges it at the end.</li>
-        <li>Each year: read five news stories and mark each one as "likely matters" or "probably noise" (two of them are noise). Then choose an allocation that adds up to exactly 100%, confirm, and see what happened and why.</li>
+        <li>Each year: read five news stories and mark each one as "likely matters" or "probably noise". Then choose an allocation that adds up to exactly 100%, confirm, and see what happened and why.</li>
         <li>All amounts are in today's money: every return is after inflation, so it shows what your money can really buy. That is why cash loses value when prices rise.</li>
         <li>Your money carries over: each year starts from the balance the last year ended with.</li>
         <li>The main goal: finish above $100,000 without ending any year below $90,000. The balance is checked only at the end of each year, and you can keep playing even if you fall below.</li>
-        <li>You can't add or take out money, and there are no taxes or fees.</li>
+        <li>You can't add or take out money, and there are no taxes. Fees apply only in the Expert challenge.</li>
       </ul>
 
       <h3>What is portfolio allocation?</h3>
@@ -58,14 +59,33 @@
         Keeping the drifted shares is called holding. Moving back to the percentages you chose is called rebalancing.
       </p>
 
+      <!-- How do you want to play? Shown before every game. -->
+      <div id="mode-picker" class="mode-picker">
+        <h3 id="mode-heading" tabindex="-1">How do you want to play?</h3>
+        <div class="mode-options">
+          <button type="button" class="mode-card" data-mode="learn">
+            <strong>Learn and play</strong>
+            <span>New to investing? Hints are open, every surprise is labeled, each asset has a tip, and each year ends with a short lesson and a check question.</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="play">
+            <strong>Just play</strong>
+            <span>Know the basics? No lessons. Hints only if you ask for them.</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="expert">
+            <strong>Expert challenge</strong>
+            <span>No hints, you are not told how many stories are noise, and moving money between assets costs 0.5% of the amount moved.</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Where the player is in the game. script.js keeps it up to date. -->
-      <div class="game-status">
-        <p><strong id="status-year"></strong> &middot; Portfolio value: <strong id="status-value"></strong> &middot; Goal: <strong id="status-goal"></strong></p>
+      <div id="game-status" class="game-status" tabindex="-1" hidden>
+        <p><strong id="status-year"></strong> &middot; Portfolio value: <strong id="status-value"></strong> &middot; Goal: <strong id="status-goal"></strong> &middot; Mode: <strong id="status-mode"></strong></p>
         <p id="status-next"></p>
       </div>
 
       <!-- Year 1 only: the personal goal -->
-      <fieldset id="goal-picker" class="goal-picker">
+      <fieldset id="goal-picker" class="goal-picker" hidden>
         <legend>Choose your personal goal</legend>
         <label><input type="radio" name="goal" value="grow"> <strong>Grow:</strong> finish above $100,000.</label>
         <label><input type="radio" name="goal" value="protect"> <strong>Protect:</strong> never end a year below $90,000.</label>
@@ -73,16 +93,16 @@
       </fieldset>
 
       <!-- This year's five news cards -->
-      <div id="news">
+      <div id="news" hidden>
         <div class="news-top">
           <h3 id="news-heading" tabindex="-1"></h3>
           <p id="news-count" class="news-count"></p>
         </div>
-        <p class="hint">Prices react to surprises, so compare what people expected with what actually happened. Mark each story before you confirm.</p>
+        <p id="news-note" class="hint"></p>
         <ul id="news-cards" class="news-cards"></ul>
       </div>
 
-      <div class="builder" id="builder">
+      <div class="builder" id="builder" hidden>
 
         <!-- Left side: choose assets and set percentages -->
         <div class="builder-controls">
@@ -126,6 +146,7 @@
       <div id="results" class="results" hidden>
         <h3 id="results-heading" tabindex="-1"></h3>
         <div id="results-details"></div>
+        <p id="continue-help" class="confirm-help" hidden>Answer the check question above to continue.</p>
         <button type="button" id="continue-button" class="button"></button>
       </div>
 

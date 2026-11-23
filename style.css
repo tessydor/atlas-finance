@@ -104,8 +104,8 @@ section {
   margin: 0;
 }
 
-/* Headings that the game moves the keyboard focus to don't need a focus outline */
-h3[tabindex="-1"]:focus {
+/* Places the game moves the keyboard focus to (headings, the status bar) don't need a focus outline */
+[tabindex="-1"]:focus {
   outline: none;
 }
 
@@ -496,4 +496,114 @@ th:first-child {
   color: #555555;
   border-color: #999999;
   background-color: #f5f5f5;
+}
+
+/* "How do you want to play?": three big buttons, side by side when there is room */
+.mode-picker {
+  margin: 30px 0;
+}
+
+.mode-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+  background-color: #ffffff;
+  color: #222222;
+  border: 2px solid #1f3a5f;
+  padding: 15px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.mode-card:hover {
+  background-color: #eef2f7;
+}
+
+.mode-card strong {
+  display: block;
+  font-size: 18px;
+  color: #1f3a5f;
+  margin-bottom: 5px;
+}
+
+/* Learn and play: a tip under each asset and a surprise label on each story */
+.asset-tip {
+  font-size: 14px;
+  color: #1f3a5f;
+  margin: 0 0 5px 0;
+}
+
+.surprise {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: bold;
+  color: #1f3a5f;
+  background-color: #eef2f7;
+  padding: 2px 8px;
+  margin-top: 8px;
+}
+
+/* "What if?" comparison and "How was this calculated?" */
+.what-if {
+  border-left: 4px solid #1f3a5f;
+  padding: 5px 15px;
+}
+
+.math-lines {
+  margin: 10px 0 0 0;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+/* Learn and play: the idea of the year and its check question */
+.lesson {
+  border: 2px solid #1f3a5f;
+  padding: 10px 15px;
+  margin: 0 0 20px 0;
+}
+
+.lesson h4 {
+  margin: 5px 0;
+}
+
+.check-question {
+  border: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+}
+
+.check-question legend {
+  font-weight: bold;
+  padding: 0;
+  margin-bottom: 5px;
+}
+
+.check-question label {
+  display: block;
+  padding: 5px 0;
+}
+
+.check-question input {
+  width: 18px;
+  height: 18px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  accent-color: #1f3a5f;
+}
+
+.check-feedback {
+  margin: 10px 0 0 0;
+}
+
+.ideas-list {
+  padding-left: 20px;
 }

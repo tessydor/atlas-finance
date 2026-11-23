@@ -2,6 +2,15 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Game modes and learning (2026-11-23)
+
+- The game now starts with "How do you want to play?": Learn and play, Just play, or Expert challenge. Every mode plays the same five fictional years.
+- Learn and play: hints are open, each story has a surprise label (for example "Higher than expected"), each asset has a tip, and each year ends with the idea of the year and a check question. Continue waits until the question is answered, and the final screen lists which ideas were answered correctly.
+- Just play: no lessons, and hints only on request.
+- Expert challenge: no hints, the number of noise stories is not given, and moving money away from the drifted mix costs 0.5% of the amount moved (Year 1 is free).
+- In every mode: a "What if?" line comparing holding and rebalancing (from Year 2), and a "How was this calculated?" box that shows each asset's sum.
+- Play again returns to the mode choice.
+
 ## Five-year game, Week 2 (2026-11-23)
 
 - News is now a mystery: before confirming, players mark each of the five stories as "likely matters" or "probably noise", with an optional hint for each. Confirm stays off until every story is marked.
