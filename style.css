@@ -607,3 +607,575 @@ th:first-child {
 .ideas-list {
   padding-left: 20px;
 }
+
+/* ===================================================================
+   Game look (2026-11-29)
+   These rules come last, so they restyle the plain rules above.
+   Colors: ink #0e1a2b for dark areas, lime #c6f16d for the main
+   buttons, a light grey page #f3f5f8 and white cards.
+   =================================================================== */
+
+body {
+  background-color: #f3f5f8;
+  color: #1b2433;
+  font-family: "Avenir Next", "Segoe UI", system-ui, Arial, sans-serif;
+}
+
+h2,
+h3 {
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 34px;
+}
+
+/* Numbers line up in columns, like on a trading screen */
+.big-change,
+.final-value strong,
+.hero-facts dd,
+.hero-card-value,
+.status-grid dd,
+.total strong,
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Header ---------- */
+
+header {
+  background-color: #0e1a2b;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 14px 20px;
+  text-align: left;
+}
+
+.header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+}
+
+/* The logo: a lime square with a dark ring inside, drawn with CSS */
+.logo-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background-color: #c6f16d;
+  box-shadow: inset 0 0 0 5px #c6f16d, inset 0 0 0 8px #0e1a2b;
+  margin-right: 10px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 8px 14px;
+  margin: 0 0 0 4px;
+  border-radius: 999px;
+  color: #ffffff;
+}
+
+nav a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+/* ---------- First screen ---------- */
+
+/* A dark screen with a faint grid, like graph paper */
+.hero {
+  background-color: #0e1a2b;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: #ffffff;
+  min-height: calc(100vh - 62px);
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 50px 20px;
+  box-sizing: border-box;
+}
+
+.hero-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-text {
+  flex: 1 1 420px;
+}
+
+.hero-text > .eyebrow {
+  color: #c6f16d;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 15px 0;
+}
+
+.hero h2 {
+  font-size: 56px;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  margin: 0 0 20px 0;
+}
+
+.hero-text > p {
+  color: #c3cad6;
+  font-size: 18px;
+  max-width: 540px;
+  margin: 0 0 30px 0;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 40px 0 0 0;
+  padding-top: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.hero-facts dt {
+  color: #a3adbd;
+  font-size: 13px;
+}
+
+.hero-facts dd {
+  margin: 0;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+/* The example card on the right */
+.hero-card {
+  flex: 1 1 300px;
+  max-width: 420px;
+  background-color: #16263d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hero-card-title {
+  color: #a3adbd;
+  font-size: 14px;
+  margin: 0;
+}
+
+.hero-card-value {
+  font-size: 34px;
+  font-weight: bold;
+  margin: 0 0 20px 0;
+}
+
+.mix-bar {
+  display: flex;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  gap: 2px;
+  margin-bottom: 20px;
+}
+
+.mix-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mix-list li {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 15px;
+}
+
+.mix-list .swatch {
+  margin-right: 10px;
+}
+
+.mix-list strong {
+  margin-left: auto;
+}
+
+.hero-card-note {
+  color: #a3adbd;
+  font-size: 13px;
+  margin: 15px 0 0 0;
+}
+
+/* The first screen slides in once when the page opens */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text,
+  .hero-card {
+    animation: rise 0.7s ease-out both;
+  }
+
+  .hero-card {
+    animation-delay: 0.15s;
+  }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- The game area ---------- */
+
+main {
+  max-width: 1000px;
+  padding: 60px 20px;
+}
+
+#game > p,
+.rules {
+  max-width: 720px;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Main button: lime with dark text, round, steps up on hover and presses on click */
+.button {
+  background-color: #c6f16d;
+  color: #0e1a2b;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-weight: bold;
+}
+
+.button:hover {
+  background-color: #b4e64c;
+}
+
+.button:disabled {
+  background-color: #d5dae2;
+  color: #4a5568;
+}
+
+.button-small {
+  border-radius: 999px;
+  padding: 8px 16px;
+  border-color: #0e1a2b;
+  color: #0e1a2b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button,
+  .button-small,
+  .mode-card {
+    transition: transform 0.12s, background-color 0.12s, box-shadow 0.12s;
+  }
+
+  .button:hover:not(:disabled),
+  .mode-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .button:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+/* ---------- Cards and boxes: white, thin border, 12px corners ---------- */
+
+.news-card,
+.mode-card,
+.results,
+fieldset,
+.builder-chart,
+.lesson,
+.why,
+.table-wrap {
+  border-radius: 12px;
+}
+
+.sample-note,
+.message,
+.what-if,
+.placeholder {
+  border-radius: 8px;
+}
+
+.badge,
+.surprise {
+  border-radius: 999px;
+}
+
+/* Mode cards: difficulty bars, the level, the name and what it means */
+.mode-card {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  box-shadow: 0 1px 2px rgba(14, 26, 43, 0.06);
+  padding: 20px;
+}
+
+.mode-card:hover {
+  background-color: #ffffff;
+  border-color: #0e1a2b;
+  box-shadow: 0 10px 24px rgba(14, 26, 43, 0.12);
+}
+
+.mode-card strong {
+  color: #0e1a2b;
+  font-size: 20px;
+}
+
+.mode-level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5b6678;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.level-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.level-bars span {
+  width: 6px;
+  background-color: #d5dae2;
+  border-radius: 2px;
+}
+
+.level-bars span:nth-child(1) { height: 8px; }
+.level-bars span:nth-child(2) { height: 12px; }
+.level-bars span:nth-child(3) { height: 16px; }
+
+.level-bars span.on {
+  background-color: #0e1a2b;
+}
+
+/* ---------- Status panel ---------- */
+
+.game-status {
+  background-color: #0e1a2b;
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+
+.year-dots {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin: 0 0 18px 0;
+  padding: 0;
+}
+
+.step {
+  flex: 1;
+  border-top: 5px solid rgba(255, 255, 255, 0.18);
+  padding-top: 6px;
+  font-size: 12px;
+  color: #a3adbd;
+}
+
+.step-done {
+  border-top-color: #c6f16d;
+  color: #ffffff;
+}
+
+.step-now {
+  border-top-color: #ffffff;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin: 0 0 15px 0;
+}
+
+.status-grid dt {
+  color: #a3adbd;
+  font-size: 13px;
+}
+
+.status-grid dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.game-status p.status-next {
+  color: #c3cad6;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ---------- News cards ---------- */
+
+.news-card {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-top: 4px solid #2f6fdb;
+  box-shadow: 0 1px 2px rgba(14, 26, 43, 0.06);
+}
+
+/* Each year has its own color on top of its news cards */
+#game[data-year="2"] .news-card { border-top-color: #e8590c; }
+#game[data-year="3"] .news-card { border-top-color: #0b7285; }
+#game[data-year="4"] .news-card { border-top-color: #2b8a3e; }
+#game[data-year="5"] .news-card { border-top-color: #c2255c; }
+
+/* ---------- Builder ---------- */
+
+#allocation,
+.builder-chart {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+}
+
+.builder-chart {
+  padding: 15px;
+}
+
+.builder-chart h3 {
+  margin-top: 0;
+}
+
+/* ---------- Results ---------- */
+
+.results {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-top: none;
+  padding: 10px 24px 24px 24px;
+  box-shadow: 0 10px 30px rgba(14, 26, 43, 0.08);
+}
+
+.big-change {
+  font-size: 40px;
+  font-weight: bold;
+  letter-spacing: -0.02em;
+  margin: 10px 0;
+}
+
+/* Gain or loss as a colored label with words */
+.cheer {
+  display: inline-block;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin: 0 0 20px 0;
+}
+
+.cheer-good {
+  background-color: #e3f6e5;
+  color: #1b5e20;
+}
+
+.cheer-bad {
+  background-color: #fdecea;
+  color: #9b1c1c;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cheer-good {
+    animation: pop 0.5s ease-out;
+  }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+.final-value strong {
+  display: block;
+  font-size: 44px;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  .hero h2 {
+    font-size: 40px;
+  }
+
+  .hero-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .big-change {
+    font-size: 28px;
+  }
+
+  .final-value strong {
+    font-size: 34px;
+  }
+}
+
+.goal-picker {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+}
+
+/* ---------- How to play: numbered cards ---------- */
+
+.rules {
+  max-width: none;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  counter-reset: rule;
+}
+
+.rules li {
+  counter-increment: rule;
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 15px 18px;
+  font-size: 15px;
+}
+
+/* The number in front of each rule: 01, 02, 03 ... */
+.rules li::before {
+  content: counter(rule, decimal-leading-zero);
+  display: block;
+  color: #5b6678;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}

@@ -10,26 +10,57 @@
 
   <!-- Top bar: site name and menu -->
   <header>
-    <h1>Atlas Finance</h1>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="#game">Play</a>
-    </nav>
+    <div class="header-inner">
+      <h1><span class="logo-mark" aria-hidden="true"></span>Atlas Finance</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="#game">Play</a>
+      </nav>
+    </div>
   </header>
 
+  <!-- First screen: what the game is, and an example of the mix you will build -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">A five-year investment learning game</p>
+        <h2>Five years. $100,000. Every call is yours.</h2>
+        <p>
+          You start with $100,000 of pretend money, read fictional news each year,
+          decide how to split your money between six options, and see what happens and why.
+          New to investing? Learn as you play. Know the basics? Just play, or take the expert challenge.
+        </p>
+        <a href="#game" class="button">Start the game</a>
+        <dl class="hero-facts">
+          <div><dt>Pretend money</dt><dd>$100,000</dd></div>
+          <div><dt>Fictional years</dt><dd>5</dd></div>
+          <div><dt>Assets</dt><dd>6</dd></div>
+          <div><dt>News stories</dt><dd>25</dd></div>
+        </dl>
+      </div>
+
+      <!-- A small picture of the game: the Year 1 example mix as one bar -->
+      <div class="hero-card">
+        <p class="hero-card-title">Year 1 example mix</p>
+        <p class="hero-card-value">$100,000.00</p>
+        <div class="mix-bar" aria-hidden="true">
+          <span style="width: 40%; background-color: #2a6fc4;"></span>
+          <span style="width: 30%; background-color: #1a9e8f;"></span>
+          <span style="width: 20%; background-color: #d9a404;"></span>
+          <span style="width: 10%; background-color: #d0522d;"></span>
+        </div>
+        <ul class="mix-list">
+          <li><span class="swatch" style="background-color: #2a6fc4;"></span>S&amp;P 500 <strong>40%</strong></li>
+          <li><span class="swatch" style="background-color: #1a9e8f;"></span>Government bonds <strong>30%</strong></li>
+          <li><span class="swatch" style="background-color: #d9a404;"></span>Gold <strong>20%</strong></li>
+          <li><span class="swatch" style="background-color: #d0522d;"></span>Bitcoin <strong>10%</strong></li>
+        </ul>
+        <p class="hero-card-note">Game example, not a recommendation.</p>
+      </div>
+    </div>
+  </section>
+
   <main>
-
-
-    <section>
-      <h2>Welcome to Atlas Finance</h2>
-      <p>
-        Atlas Finance is a five-year investment learning game.
-        You start with $100,000 of pretend money, read fictional news each year,
-        decide how to split your money between six options, and see what happens and why.
-        New to investing? Learn as you play. Know the basics? Just play, or take the expert challenge.
-      </p>
-      <a href="#game" class="button">Start the game</a>
-    </section>
 
 
     <section id="game">
@@ -64,14 +95,17 @@
         <h3 id="mode-heading" tabindex="-1">How do you want to play?</h3>
         <div class="mode-options">
           <button type="button" class="mode-card" data-mode="learn">
+            <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span></span><span></span></span>Beginner</span>
             <strong>Learn and play</strong>
             <span>New to investing? Hints are open, every surprise is labeled, each asset has a tip, and each year ends with a short lesson and a check question.</span>
           </button>
           <button type="button" class="mode-card" data-mode="play">
+            <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></span>Standard</span>
             <strong>Just play</strong>
             <span>Know the basics? No lessons. Hints only if you ask for them.</span>
           </button>
           <button type="button" class="mode-card" data-mode="expert">
+            <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></span>Hard</span>
             <strong>Expert challenge</strong>
             <span>No hints, you are not told how many stories are noise, and moving money between assets costs 0.5% of the amount moved.</span>
           </button>
@@ -80,8 +114,14 @@
 
       <!-- Where the player is in the game. script.js keeps it up to date. -->
       <div id="game-status" class="game-status" tabindex="-1" hidden>
-        <p><strong id="status-year"></strong> &middot; Portfolio value: <strong id="status-value"></strong> &middot; Goal: <strong id="status-goal"></strong> &middot; Mode: <strong id="status-mode"></strong></p>
-        <p id="status-next"></p>
+        <ol id="year-dots" class="year-dots" aria-hidden="true"></ol>
+        <dl class="status-grid">
+          <div><dt>Progress</dt><dd id="status-year"></dd></div>
+          <div><dt>Portfolio value</dt><dd id="status-value"></dd></div>
+          <div><dt>Goal</dt><dd id="status-goal"></dd></div>
+          <div><dt>Mode</dt><dd id="status-mode"></dd></div>
+        </dl>
+        <p id="status-next" class="status-next"></p>
       </div>
 
       <!-- Year 1 only: the personal goal -->

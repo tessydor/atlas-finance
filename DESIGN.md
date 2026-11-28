@@ -1,30 +1,34 @@
 ---
 version: alpha
 name: Atlas Finance
-description: The design language of Atlas Finance, a five-year investment learning game made as a student project. Deliberately plain, as if a student built it from scratch - one navy color, Arial, a white page, thin grey lines and square corners. Every value below is taken from style.css and script.js.
+description: The design language of Atlas Finance, a five-year investment learning game made as a student project. A clean fintech look - a dark ink first screen with a faint grid, one lime accent for the main buttons, a light grey page with white cards, numbers set like a trading screen, and no emojis. Every value below is taken from style.css and index.html.
 
 colors:
+  ink: "#0e1a2b"
+  ink-card: "#16263d"
+  lime: "#c6f16d"
+  lime-hover: "#b4e64c"
+  page: "#f3f5f8"
+  card: "#ffffff"
+  card-border: "#e1e6ee"
+  text: "#1b2433"
+  text-muted: "#5b6678"
+  on-ink: "#ffffff"
+  on-ink-soft: "#c3cad6"
+  on-ink-label: "#a3adbd"
+  disabled-fill: "#d5dae2"
+  disabled-text: "#4a5568"
+  gain: "#1b5e20"
+  gain-fill: "#e3f6e5"
+  loss: "#9b1c1c"
+  loss-fill: "#fdecea"
   navy: "#1f3a5f"
-  navy-hover: "#2f5588"
-  on-navy: "#ffffff"
-  canvas: "#ffffff"
   tint: "#eef2f7"
-  neutral-tint: "#f5f5f5"
-  ink: "#222222"
-  text-secondary: "#444444"
-  text-muted: "#666666"
-  text-badge-noise: "#555555"
-  hairline: "#dddddd"
-  hairline-soft: "#eeeeee"
-  input-border: "#767676"
-  dashed-border: "#999999"
-  disabled-fill: "#b8c0c9"
-  disabled-text: "#3d4752"
-  disabled-border: "#bbbbbb"
-  ok: "#2e7d32"
-  ok-fill: "#e6f4ea"
-  warning: "#b3261e"
-  warning-fill: "#fdecea"
+  year-1: "#2f6fdb"
+  year-2: "#e8590c"
+  year-3: "#0b7285"
+  year-4: "#2b8a3e"
+  year-5: "#c2255c"
   chart-sp500: "#2a6fc4"
   chart-bonds: "#1a9e8f"
   chart-gold: "#d9a404"
@@ -35,77 +39,109 @@ colors:
 
 typography:
   body:
-    fontFamily: Arial, Helvetica, sans-serif
+    fontFamily: '"Avenir Next", "Segoe UI", system-ui, Arial, sans-serif'
     fontSize: 16px
     lineHeight: 1.5
-  site-title:
-    element: h1 (browser default, about 32px, bold)
+  hero-heading:
+    fontSize: 56px (40px on phones)
+    letterSpacing: -0.035em
+    lineHeight: 1.05
   section-heading:
-    element: h2 (browser default, about 24px, bold)
-  sub-heading:
-    element: h3 (browser default, about 19px, bold)
-  card-heading:
-    element: h4 (browser default, 16px, bold)
-  big-number:
-    fontSize: 24px
-  total-and-final-value:
-    fontSize: 20px
-  mode-card-title:
-    fontSize: 18px
-    fontWeight: bold
-  small-text:
+    fontSize: 34px
+    letterSpacing: -0.02em
+  eyebrow:
     fontSize: 14px
-  label-chip:
-    fontSize: 13px
     fontWeight: bold
+    letterSpacing: 0.08em
+    textTransform: uppercase
+  big-number:
+    fontSize: 40px (28px on phones)
+    fontVariantNumeric: tabular-nums
+  final-value:
+    fontSize: 44px (34px on phones)
+  small-label:
+    fontSize: 13px
 ---
 
 # Atlas Finance design
 
 ## Overview
 
-Atlas Finance should look like a careful student made it by hand, not like a company landing page.
-That was the owner's rule from Week 1 ("don't make it fancy, make it like a student would scratch"),
-and it still applies. The page is a white column with one navy color for structure, Arial for
-everything, thin grey lines to separate things, and no shadows, gradients, photos or icons.
+Atlas Finance should look like a real, well-made product, not a template and not a toy. History:
+- **Week 1:** the owner asked for a plain look ("don't make it fancy, make it like a student would
+  scratch").
+- **2026-11-29, first try:** the owner said the plain look was "too plain" and picked a
+  "Friendly game" look. That version used emojis and a blue-violet gradient.
+- **2026-11-29, second try:** the owner said it still looked plain and that the emojis cheapened
+  the project. They pointed to Taste Skill (tasteskill.dev), so this version follows its main
+  rules, applied by hand without installing the skill:
+  - The first screen holds the opening alone and shows the real product.
+  - Use one design system: one button pair, one card style and one radius scale.
+  - No violet gradients and no emoji icons.
+  - Hover feedback on everything you can click, and one entrance animation on load.
+  - Every animation stops when the device asks for reduced motion.
 
-Clarity matters more than decoration because this is a learning game: every number is labeled,
-color never carries meaning on its own, and the page works offline at the IMA Show.
+Clarity still matters more than decoration because this is a learning game: every number is
+labeled, color never carries meaning on its own, and the page works offline at the IMA Show.
 
 ## Colors
 
-### Brand
-- **Navy `#1f3a5f`** is the only brand color. It is used for the header bar, the game status bar,
-  primary buttons, the accent bars on cards and results, the slider and radio buttons
-  (`accent-color`), and headings inside cards.
-- **Navy hover `#2f5588`** is the primary button's hover color.
-- **White `#ffffff`** is the text color on navy.
+### Dark areas (header, first screen, status panel)
+- **Ink `#0e1a2b`** is the background of the header, the first screen and the game's status
+  panel. It is also the text color on lime buttons, the border of outline buttons, and the filled
+  bars of the difficulty meters.
+- **Ink card `#16263d`** is the example-mix card on the first screen.
+- **White** is the main text on ink. **`#c3cad6`** is the softer paragraph and next-step text
+  (10.6:1). **`#a3adbd`** is the small labels (7.7:1 on ink, 6.7:1 on the ink card).
+- The first screen has a faint grid: 1px white lines at 5% strength, every 48px.
 
-### Surfaces
-- **Canvas `#ffffff`** is the page background.
-- **Tint `#eef2f7`** is a pale navy wash. It is used for the "fictional scenario" note, table
-  headers, the "Mattered" badge, surprise labels, and the hover state of outline buttons and mode cards.
-- **Neutral tint `#f5f5f5`** is the background of the "No assigned effect" badge.
+### Accent
+- **Lime `#c6f16d`** is the only accent. It is used for the main buttons (with ink text, 13.5:1),
+  the logo square, the small uppercase label on the first screen, and the finished-year bars in
+  the status panel. Hover is **`#b4e64c`**.
 
-### Text
-- **Ink `#222222`** is the main text color.
-- **Secondary `#444444`** is the body text of news cards.
-- **Muted `#666666`** is for hints, asset descriptions and the chart's fallback box.
-- **`#555555`** is the text of the "No assigned effect" badge.
+### Light areas (the game)
+- **Page `#f3f5f8`** is the light grey page background.
+- **Card `#ffffff`** with a **`#e1e6ee`** 1px border is every card: rules, mode cards, the goal
+  box, news cards, the allocation box, the chart box and results.
+- **Text `#1b2433`** is the main text. **Muted `#5b6678`** is for small labels such as the rule
+  numbers and the difficulty level (5.3:1 on the page).
 
-### Lines
-- **Hairline `#dddddd`** is the border of cards, fieldsets, the reveal boxes and table rows.
-- **Soft hairline `#eeeeee`** separates rows inside a box (asset rows, result lines, reveal items).
-- **Input border `#767676`** is the number box border. It is dark enough to meet the 3:1 contrast
-  rule for form controls; `#999999` was too faint.
-- **Dashed `#999999`** is only used for the "chart could not load" box.
+### Gain and loss
+- **Gain:** dark green `#1b5e20` text on `#e3f6e5` ("Good year: +$10,400.00").
+- **Loss:** dark red `#9b1c1c` text on `#fdecea` ("Tough year: -$12,132.96 ...").
+- Both always include the words and the amount, so the color is never the only signal.
 
-### Semantic
-- **OK:** a green `#2e7d32` left bar on `#e6f4ea` (for example "adds up to exactly 100%").
-- **Warning:** a red `#b3261e` left bar on `#fdecea` (for example a year that ended below $90,000).
-- **Disabled:** grey fill `#b8c0c9` with text `#3d4752` for the main button. Outline buttons use
-  `#767676` text with a `#bbbbbb` border.
-- Green and red mean OK and warning only. Never use them as decoration or as a chart color.
+### Older plain-style colors still in use
+`style.css` keeps the original plain rules first and restyles them at the end, so some of the old
+colors still show in small places:
+- **Navy `#1f3a5f`:** headings inside cards, the left bar of the fictional note and the
+  lesson box, the radio buttons and sliders (`accent-color`), badges and surprise labels.
+- **Tint `#eef2f7`:** a pale wash behind the fictional note, table headers, badges and the
+  outline-button hover.
+- **OK messages:** green `#2e7d32` on `#e6f4ea`.
+- **Warning messages:** red `#b3261e` on `#fdecea`.
+- **Hairlines:** `#dddddd` and `#eeeeee`.
+- **Text greys:** `#222222`, `#444444`, `#555555` and `#666666`, and `#f5f5f5` behind the "No assigned effect" badge.
+- **Number box border:** `#767676`.
+- **Dashed fallback box:** `#999999`.
+- **Overridden, still in the file:** `#2f5588`, `#b8c0c9`, `#3d4752` and `#bbbbbb` are old
+  button colors that the newer rules replace.
+
+### Year colors
+Each year's news cards get a 4px top line, set by `data-year` on `#game`:
+| Year | Color |
+|---|---|
+| 1 | blue `#2f6fdb` |
+| 2 | orange `#e8590c` |
+| 3 | deep teal `#0b7285` |
+| 4 | green `#2b8a3e` |
+| 5 | raspberry `#c2255c` |
+
+These are decoration only. The year is always written in the heading ("Year 2 news").
+
+### Disabled
+The main button turns `#d5dae2` with `#4a5568` text (5.4:1).
 
 ### Chart colors (fixed order, never reused for anything else)
 | Asset | Color |
@@ -118,150 +154,151 @@ color never carries meaning on its own, and the page works offline at the IMA Sh
 | Cash | `#5025d0` |
 | Not allocated yet | `#d9d9d9` |
 
-Each color belongs to its asset, so it stays the same when other slices are 0%. The set passed a
-colorblind check for the slices most likely to sit next to each other. With six colors not every
-pair can pass, so the list beside the pie always names each slice with its percentage.
-Gold (`#d9a404`) is pale on white (2.27:1), which is another reason the list is required.
+The example-mix card on the first screen uses the same colors for the same assets. The list beside
+every bar or pie names each slice with its percentage, because six colors cannot all pass a
+colorblind check against each other.
 
 ## Typography
 
 ### Font family
-Arial, Helvetica, sans-serif for everything, including buttons (`font-family: inherit`). No web
-fonts: the game must work without internet.
+"Avenir Next" (Mac), "Segoe UI" (Windows), then `system-ui` and Arial. These fonts are already on
+the computer, so nothing downloads and the game works offline.
 
 ### Hierarchy
 | Use | Size |
 |---|---|
-| Site title (h1, in the header) | browser default, about 32px |
-| Section heading (h2) | browser default, about 24px |
-| Sub-heading (h3) | browser default, about 19px |
-| Card heading (h4) | 16px bold |
-| Body text | 16px, line height 1.5 |
-| Counting balance in the results | 24px |
-| Total allocation and final value | 20px |
-| Mode card title | 18px bold, navy |
-| Hints, descriptions, tables, card text, small buttons | 14px |
-| Badges and surprise labels | 13px bold |
+| First-screen heading | 56px bold, -0.035em letter spacing, 40px on phones |
+| Section heading (h2) | 34px, -0.02em |
+| Site name in the header | 20px |
+| Small uppercase label (eyebrow) | 14px bold, 0.08em spacing, lime |
+| First-screen facts and example value | 26px and 34px bold |
+| Counting balance in the results | 40px bold, 28px on phones |
+| Final value | 44px bold, 34px on phones |
+| Status panel values | 18px bold |
+| Mode card title | 20px bold |
+| Gain or loss label | 18px bold |
+| Small labels (status, facts, rule numbers, difficulty) | 13px |
 
 ### Principles
-- Bold is for headings, labels, totals and the key number in a sentence. No italics, no uppercase
-  styling, no letter-spacing tricks.
+- Money and percentages use `tabular-nums`, so digits line up like on a trading screen.
+- Uppercase with letter spacing is only for small labels (eyebrow, difficulty level, rule numbers).
 - Inputs use 16px so phones do not zoom in when they are tapped.
+- No emojis anywhere.
 
 ## Layout
 
-### Spacing
-The spacing values used are 4, 5, 6, 8, 10, 12, 15, 20, 25, 30 and 40px. The common ones are:
-- 10px and 15px for padding inside boxes
-- 15px for gaps between cards
-- 20px for page padding
-- 30px between the two builder columns
-- 40px between sections
+### Header
+A dark ink bar with the logo square and "Atlas Finance" on the left and the menu on the right,
+inside a 1040px row.
 
-### Container
-- `main` is one centered column, `max-width: 800px` with 20px padding.
-- The builder is two columns with `flex-wrap`: controls (`flex: 1 1 340px`) and chart
-  (`flex: 1 1 240px`). It wraps into one column when there is not enough room.
+### First screen
+- At least the height of the screen (minus the header), so it stands alone.
+- Two columns in a 1040px row. On the left: the label, heading, paragraph, the "Start the game"
+  button, and four facts ($100,000, 5 years, 6 assets, 25 news stories). On the right: the
+  "Year 1 example mix" card with a stacked bar and the four slices.
+- The columns wrap into one on narrow screens. On phones the four facts form a 2-by-2 grid.
+
+### Game area
+- `main` is centered, `max-width: 1000px`, with 60px padding on top and bottom.
+- Paragraphs and the fictional note stay at most 720px wide so lines are easy to read.
+- The rules are a grid of numbered cards (`minmax(280px, 1fr)`, 12px gap), numbered 01 to 07 with a
+  CSS counter.
 - News cards and mode cards use a grid, `repeat(auto-fill, minmax(220px, 1fr))` with a 15px gap.
+- The builder is two wrapping columns: controls and chart.
 
 ### Responsive behavior
-- There are no media queries. Wrapping flex and grid layouts handle every width.
-- The page never scrolls sideways. Wide tables scroll inside their own box (`.table-wrap`), and
-  their column headings wrap.
-- Touch targets are at least 24px: checkboxes are 24px, radio buttons 18px inside larger labels,
-  and the slider is 32px tall.
-- It should work from 320px phones up to desktops. Check new screens at 375, 768 and 1024 pixels
-  wide or more.
+- One media query for phones (600px and narrower) shrinks the big numbers and the heading.
+- The page never scrolls sideways. Wide tables scroll inside their own box (`.table-wrap`).
+- Check new screens at 375, 768 and 1024 pixels wide or more.
 
 ## Elevation and depth
-Flat. There are no shadows anywhere. Boxes are separated by hairlines, the pale tint, and navy
-accent bars:
-- a **4px navy top bar** on news cards and results
-- a **4px left bar** on the fictional note, messages and the "What if?" line
-- a **2px navy border** for things you can choose or must answer (mode cards, the lesson box)
+- Cards: a 1px `#e1e6ee` border and a very light shadow, `0 1px 2px rgba(14, 26, 43, 0.06)`.
+- Mode cards on hover: the border turns ink and the shadow grows to
+  `0 10px 24px rgba(14, 26, 43, 0.12)`.
+- Results box: `0 10px 30px rgba(14, 26, 43, 0.08)`.
+- Example-mix card on the first screen: `0 30px 60px rgba(0, 0, 0, 0.35)`.
 
 ## Shapes
-Square corners everywhere. The one exception is the 14px color swatch next to each asset name and
-chart label, which has a 3px radius.
+One radius scale:
+| Radius | Used on |
+|---|---|
+| fully round (`999px`) | buttons, outline buttons, menu links, badges, surprise labels, gain or loss label, the mix bar |
+| 16px | status panel, example-mix card |
+| 12px | cards: rules, mode cards, news cards, fieldsets, chart box, results, lesson, "Why" box, table box |
+| 8px | fictional note, messages, "What if?" line, chart fallback box |
+| 6px | the logo square |
+| 3px and 2px | color swatches and difficulty bars |
 
 ## Components
 
 ### Buttons
-- **Primary (`.button`):** navy fill, white 16px text, 12px by 20px padding, no border, square.
-  Hover `#2f5588`. Disabled is grey (see Colors). Used for Start the game, Confirm, Continue and
-  Play again.
-- **Outline (`.button-small`):** white with a 1px navy border, navy 14px text, 8px by 12px padding,
-  tint on hover. Used for Keep the drifted mix, Rebalance and Check my answer.
-- **Mode card (`.mode-card`):** a whole card is a button, with a 2px navy border, 15px padding,
-  an 18px navy title and a 14px description, and a tint on hover.
+- **Main (`.button`):** lime with ink text, bold, 14px by 28px padding, fully round. Used for
+  Start the game, Confirm, Continue and Play again.
+- **Outline (`.button-small`):** white with a 1px ink border and ink text, fully round, pale tint
+  on hover. Used for Keep the drifted mix, Rebalance and Check my answer.
+
+### Mode cards
+Each mode is a white card button with:
+- a **difficulty meter** of three small rising bars: 1 filled for Beginner, 2 for Standard, 3 for
+  Hard (hidden from screen readers)
+- the level in small uppercase
+- the mode name at 20px
+- a short description
+
+### Status panel
+An ink panel with 16px corners:
+- **Top:** a five-step progress bar ("Year 1" to "Year 5"). Finished years have a lime bar, the
+  current year a white bar and bold label, and years still to come a dim bar. It is hidden from
+  screen readers because the text below says the same thing.
+- **Below the bar:** four labeled values: Progress ("Year 2 of 5"), Portfolio value, Goal and
+  Mode.
+- **Bottom:** the next step, under a thin line.
 
 ### Cards and boxes
-- **News card:** 1px hairline border with a 4px navy top bar, 10px by 15px padding, an h4
-  headline, 14px secondary text, the expected and actual line in ink, and the two choices.
-- **Results and final box:** a 4px navy top bar and no other border.
-- **Reveal and "How was this calculated?" boxes:** native `details` and `summary`, a 1px hairline
-  border, and a bold navy summary.
-- **Lesson box (Learn and play):** a 2px navy border around the idea of the year and the check
-  question.
-
-### Status and messages
-- **Game status bar:** a navy bar with white text showing year, portfolio value, goal and mode,
-  with the next step on the second line.
-- **Messages:** a 4px left bar on a pale fill (OK or warning), 10px by 15px padding.
-- **Badges:** 13px bold with a 1px border and square corners: navy on tint for "Mattered in this
-  scenario", grey on neutral tint for "No assigned effect in this scenario".
-- **Surprise label (Learn and play):** 13px bold navy text on tint, no border.
-
-### Inputs
-- Each asset row has a 24px checkbox, its name in bold, a 14px muted description, a slider
-  (`accent-color` navy, 32px tall) and a 70px number box (16px text, `#767676` border).
-- Radio choices use 18px buttons with `accent-color` navy.
-- Unticked rows fade to 50% opacity. A locked allocation uses a disabled fieldset.
-
-### Chart
-- A Chart.js pie, at most 240px wide, with a 2px white line between slices and no line when one
-  slice fills the circle. There are no animations and no legend inside the chart.
-- The list under it shows a 14px swatch, the name and the bold percentage for every slice.
-
-### Data tables
-- 14px text, collapsed borders, 1px hairline row lines, numbers right-aligned, first column
-  left-aligned, and a header row on tint.
+- **News card:** white, 1px border, a 4px top line in the year's color.
+- **Results box:** white card with a large shadow. It shows the balance counting from the old
+  value to the new one at 40px, then the gain or loss label.
+- **Final screen:** the final value on its own line at 44px.
 
 ### Motion
-- The only animation is the balance counting up or down after a year, which takes about one
-  second. It is skipped when the device asks for reduced motion.
-- No other transitions, hover movement or effects.
+- On load, the first screen's text and card slide up and fade in once (0.7s; the card starts
+  0.15s later).
+- Buttons and mode cards rise 2px on hover, and buttons press down 1px when clicked (0.12s).
+- The balance counts up or down in about one second.
+- The "Good year" label pops in once (0.5s).
+- All of this is skipped when the device asks for reduced motion.
 
 ### Focus
-- Browser-default focus outlines on every control. Only places the game moves focus to on its own
-  (headings and the status bar, which have `tabindex="-1"`) hide the outline.
+Browser-default focus outlines on every control. Only places the game moves focus to on its own
+(headings and the status panel, which have `tabindex="-1"`) hide the outline.
 
 ## Do's and Don'ts
 
 ### Do
-- Keep it plain: navy, Arial, white, hairlines, square corners.
+- Keep one system: lime main buttons, ink outline buttons, white 12px cards with a 1px border.
+- Use ink for dark areas and lime only as the accent.
 - Label every story, return and result as fictional, and every number with what it is.
-- Pair every color with text, such as a name, a percentage or a word like "Correct".
-- Reuse the existing classes (`.button`, `.button-small`, `.message`, `.sample-note`, `.hint`,
-  `.results`) before adding new ones.
-- Run new chart colors through a colorblind check before using them.
-- Check new screens at phone, tablet and desktop widths, and with the keyboard.
+- Pair every color with words, such as a name, a percentage, a year or "Good year".
+- Check new screens at phone, tablet and desktop widths, with the keyboard, and with reduced motion.
 
 ### Don't
-- Don't add web fonts, photos, icon libraries, shadows, gradients, rounded cards or new animations.
-- Don't add a second brand color. Green and red are only for OK and warning.
+- Don't use emojis.
+- Don't use violet or blue-to-purple gradients.
+- Don't add web fonts, photos or icon libraries. The game must work without internet.
+- Don't add a new color without a reason and a contrast check.
 - Don't use a chart color for anything other than its asset.
-- Don't copy another company's look. The design should read as the student's own.
-- Don't add anything that needs the internet. Chart.js is a local file.
+- Don't add animations that play more than once or ignore reduced motion.
+- Don't copy another company's look.
 
 ## Agent prompt guide
 
-**Quick reference:** navy `#1f3a5f`, hover `#2f5588`, tint `#eef2f7`, ink `#222222`, muted
-`#666666`, hairline `#dddddd`; Arial; 800px column; square corners; no shadows.
+**Quick reference:** ink `#0e1a2b`, lime `#c6f16d`, page `#f3f5f8`, card white with `#e1e6ee`
+border, text `#1b2433`, muted `#5b6678`; system fonts; 12px cards; round buttons; tabular numbers;
+no emojis.
 
 **Example prompts**
-- "Add a box under the results that explains volatility. Use `.results` styling: a navy top bar,
-  14px hint text, no new colors."
+- "Add a box under the results that explains volatility. Use a white card with the `#e1e6ee`
+  border and 12px corners, 14px muted text, no new colors."
 - "Add a Reset button next to Continue. Use `.button-small`."
-- "Show a new warning when the allocation is all cash. Use `.message message-warning` with words,
-  not just color."
+- "Show a warning when the allocation is all cash. Use `.message message-warning` with words, not
+  just color."

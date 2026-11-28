@@ -42,6 +42,7 @@ const gameModes = {
 const modePicker = document.getElementById("mode-picker");
 const modeHeading = document.getElementById("mode-heading");
 const gameStatus = document.getElementById("game-status");
+const yearDots = document.getElementById("year-dots");
 const assetRows = document.getElementById("asset-rows");
 const totalText = document.getElementById("total");
 const message = document.getElementById("message");
@@ -639,6 +640,23 @@ function updateStatus(yearText, nextStep) {
   }
   statusMode.textContent = gameModes[game.mode].name;
   statusNext.textContent = nextStep;
+
+  // Five steps of a progress bar: filled for finished years, outlined for this year, dim for the years to come.
+  // "Year 2 of 5" in the status text says the same thing in words.
+  let steps = "";
+  for (let number = 1; number <= totalYears; number++) {
+    let stepClass = "step";
+    if (number <= game.history.length) {
+      stepClass = "step step-done";
+    } else if (number === game.year) {
+      stepClass = "step step-now";
+    }
+    steps += `<li class="${stepClass}">Year ${number}</li>`;
+  }
+  yearDots.innerHTML = steps;
+
+  // Lets style.css give each year's news cards their own color
+  document.getElementById("game").dataset.year = game.year;
 }
 
 // Counts the big number from the old balance to the new one in about a second.
@@ -720,6 +738,18 @@ function showYear() {
   }
   updateStatus("Year " + game.year + " of " + totalYears, nextStep);
   updatePortfolio();
+}
+
+// A short, friendly line under the big number. It always says the amount in words too.
+function cheerLine(change) {
+  const cents = toCents(change);
+  if (cents > 0) {
+    return `<p class="cheer cheer-good">Good year: ${formatSignedMoney(change)}</p>`;
+  }
+  if (cents < 0) {
+    return `<p class="cheer cheer-bad">Tough year: ${formatSignedMoney(change)}. Every investor has these. Here is why.</p>`;
+  }
+  return `<p class="cheer">No change this year.</p>`;
 }
 
 // Shows what happened in the year that was just confirmed: the money first, then why
@@ -841,6 +871,7 @@ function showResult(result) {
   resultsHeading.textContent = "Year " + result.year + " results";
   resultsDetails.innerHTML = `
     <p class="big-change" aria-hidden="true">${formatMoney(result.startValue)} &rarr; <strong id="count-up">${formatMoney(result.startValue)}</strong></p>
+    ${cheerLine(change)}
     <dl class="result-summary">
       <div><dt>Starting value</dt><dd>${formatMoney(result.startValue)}</dd></div>
       ${feeRow}

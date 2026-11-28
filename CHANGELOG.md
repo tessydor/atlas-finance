@@ -2,6 +2,20 @@
 
 Real changes to Atlas Finance, newest first.
 
+## New look (2026-11-29)
+
+- The plain design looked too plain, so the page got a new look. A first, playful try with emojis and a blue-purple gradient was replaced the same day, before any commit, because it still looked plain and the emojis cheapened the project. The new styles sit at the end of `style.css` and restyle the plain ones above them.
+- The rules follow Taste Skill (tasteskill.dev), applied by hand; the skill itself was not installed. The first screen stands alone, the page has one button pair, one card style and one radius scale, and it has no emojis or violet gradients.
+- New first screen: a dark screen with a faint grid, a large heading ("Five years. $100,000. Every call is yours."), the "Start the game" button, four facts (pretend money, years, assets, news stories), and a card that shows the Year 1 example mix as a colored bar.
+- New header with a small CSS logo. Lime main buttons with dark text, outline buttons, white cards with thin borders on a light grey page.
+- The game rules are now numbered cards (01 to 07).
+- Mode cards show a difficulty meter and a level: Beginner, Standard, Hard.
+- The status bar is a dark panel with a five-step progress bar (Year 1 to Year 5) and labeled values for progress, portfolio value, goal and mode.
+- Each year's news cards have their own color line on top.
+- Results show a bigger balance and a "Good year: +$10,400.00" or "Tough year: ..." label in green or red, always with the words and amount. The final value is shown large.
+- Movement (the first screen sliding in, buttons lifting, the "Good year" label popping in once) is skipped on devices set to reduce motion. The game's calculations did not change.
+- Rewrote `DESIGN.md` to describe the new look.
+
 ## Design notes (2026-11-29)
 
 - Added `DESIGN.md`: a description of the game's look in the DESIGN.md format (colors and their roles, fonts, spacing, components, and do's and don'ts), so later changes stay in the same plain style. No code changed.
