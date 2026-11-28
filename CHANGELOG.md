@@ -2,6 +2,10 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Design notes (2026-11-29)
+
+- Added `DESIGN.md`: a description of the game's look in the DESIGN.md format (colors and their roles, fonts, spacing, components, and do's and don'ts), so later changes stay in the same plain style. No code changed.
+
 ## Game modes and learning (2026-11-23)
 
 - The game now starts with "How do you want to play?": Learn and play, Just play, or Expert challenge. Every mode plays the same five fictional years.
