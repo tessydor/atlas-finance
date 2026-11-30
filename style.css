@@ -1179,3 +1179,94 @@ fieldset,
   letter-spacing: 0.06em;
   margin-bottom: 4px;
 }
+
+/* ---------- Separate pages (2026-11-30) ---------- */
+
+/* The menu link of the page you are on */
+nav a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.12);
+  font-weight: bold;
+}
+
+/* Small label above a page heading, like "Before you start" */
+.page-eyebrow {
+  color: #5b6678;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 5px 0;
+}
+
+main h2 {
+  margin-top: 0;
+}
+
+.page-intro > p {
+  max-width: 720px;
+}
+
+/* Home: the main button and a quieter "How to play" link side by side */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+}
+
+.hero-link {
+  color: #ffffff;
+  font-weight: bold;
+  text-underline-offset: 4px;
+}
+
+.hero-link:hover {
+  color: #c6f16d;
+}
+
+/* Back on the left, Next or Confirm on the right */
+.step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px 15px;
+  margin-top: 20px;
+}
+
+.step-nav .button-small {
+  margin-right: auto;
+}
+
+.step-nav .confirm-help {
+  margin: 0;
+}
+
+/* The steps of this year in the status panel: Goal, News, Allocation, Results */
+.step-trail {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+.step-trail li {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 3px 12px;
+  color: #a3adbd;
+}
+
+.step-trail li.trail-done {
+  color: #ffffff;
+}
+
+.step-trail li.trail-now {
+  background-color: #c6f16d;
+  border-color: #c6f16d;
+  color: #0e1a2b;
+  font-weight: bold;
+}

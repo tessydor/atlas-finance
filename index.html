@@ -8,13 +8,14 @@
 </head>
 <body>
 
-  <!-- Top bar: site name and menu -->
+  <!-- Top bar: site name and menu (the same on every page) -->
   <header>
     <div class="header-inner">
       <h1><span class="logo-mark" aria-hidden="true"></span>Atlas Finance</h1>
       <nav>
-        <a href="index.html">Home</a>
-        <a href="#game">Play</a>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="how-to-play.html">How to play</a>
+        <a href="play.html">Play</a>
       </nav>
     </div>
   </header>
@@ -30,7 +31,10 @@
           decide how to split your money between six options, and see what happens and why.
           New to investing? Learn as you play. Know the basics? Just play, or take the expert challenge.
         </p>
-        <a href="#game" class="button">Start the game</a>
+        <div class="hero-actions">
+          <a href="play.html" class="button">Start the game</a>
+          <a href="how-to-play.html" class="hero-link">How to play</a>
+        </div>
         <dl class="hero-facts">
           <div><dt>Pretend money</dt><dd>$100,000</dd></div>
           <div><dt>Fictional years</dt><dd>5</dd></div>
@@ -59,151 +63,6 @@
       </div>
     </div>
   </section>
-
-  <main>
-
-
-    <section id="game">
-      <h2>Five-Year Investment Game</h2>
-
-      <p class="sample-note">
-        <strong>Fictional educational scenario.</strong> The news stories, companies and returns in this game
-        are invented. They are not historical data or predictions, and nothing here is financial advice.
-      </p>
-
-      <h3>How to play</h3>
-      <ul class="rules">
-        <li>You start with $100,000 of pretend money and play five fictional years.</li>
-        <li>Before Year 1, choose a personal goal. The game judges it at the end.</li>
-        <li>Each year: read five news stories and mark each one as "likely matters" or "probably noise". Then choose an allocation that adds up to exactly 100%, confirm, and see what happened and why.</li>
-        <li>All amounts are in today's money: every return is after inflation, so it shows what your money can really buy. That is why cash loses value when prices rise.</li>
-        <li>Your money carries over: each year starts from the balance the last year ended with.</li>
-        <li>The main goal: finish above $100,000 without ending any year below $90,000. The balance is checked only at the end of each year, and you can keep playing even if you fall below.</li>
-        <li>You can't add or take out money, and there are no taxes. Fees apply only in the Expert challenge.</li>
-      </ul>
-
-      <h3>What is portfolio allocation?</h3>
-      <p>
-        Allocation is how your money is divided between investments, written as percentages that add up to 100%.
-        For example, 60% in bonds and 40% in gold means that out of every $100, $60 goes into bonds and $40 into gold.
-        When prices move during a year, these shares drift: an asset that rises becomes a bigger part of your portfolio.
-        Keeping the drifted shares is called holding. Moving back to the percentages you chose is called rebalancing.
-      </p>
-
-      <!-- How do you want to play? Shown before every game. -->
-      <div id="mode-picker" class="mode-picker">
-        <h3 id="mode-heading" tabindex="-1">How do you want to play?</h3>
-        <div class="mode-options">
-          <button type="button" class="mode-card" data-mode="learn">
-            <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span></span><span></span></span>Beginner</span>
-            <strong>Learn and play</strong>
-            <span>New to investing? Hints are open, every surprise is labeled, each asset has a tip, and each year ends with a short lesson and a check question.</span>
-          </button>
-          <button type="button" class="mode-card" data-mode="play">
-            <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></span>Standard</span>
-            <strong>Just play</strong>
-            <span>Know the basics? No lessons. Hints only if you ask for them.</span>
-          </button>
-          <button type="button" class="mode-card" data-mode="expert">
-            <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></span>Hard</span>
-            <strong>Expert challenge</strong>
-            <span>No hints, you are not told how many stories are noise, and moving money between assets costs 0.5% of the amount moved.</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Where the player is in the game. script.js keeps it up to date. -->
-      <div id="game-status" class="game-status" tabindex="-1" hidden>
-        <ol id="year-dots" class="year-dots" aria-hidden="true"></ol>
-        <dl class="status-grid">
-          <div><dt>Progress</dt><dd id="status-year"></dd></div>
-          <div><dt>Portfolio value</dt><dd id="status-value"></dd></div>
-          <div><dt>Goal</dt><dd id="status-goal"></dd></div>
-          <div><dt>Mode</dt><dd id="status-mode"></dd></div>
-        </dl>
-        <p id="status-next" class="status-next"></p>
-      </div>
-
-      <!-- Year 1 only: the personal goal -->
-      <fieldset id="goal-picker" class="goal-picker" hidden>
-        <legend>Choose your personal goal</legend>
-        <label><input type="radio" name="goal" value="grow"> <strong>Grow:</strong> finish above $100,000.</label>
-        <label><input type="radio" name="goal" value="protect"> <strong>Protect:</strong> never end a year below $90,000.</label>
-        <label><input type="radio" name="goal" value="comeback"> <strong>Comeback:</strong> after your worst year, finish higher than you were before it started.</label>
-      </fieldset>
-
-      <!-- This year's five news cards -->
-      <div id="news" hidden>
-        <div class="news-top">
-          <h3 id="news-heading" tabindex="-1"></h3>
-          <p id="news-count" class="news-count"></p>
-        </div>
-        <p id="news-note" class="hint"></p>
-        <ul id="news-cards" class="news-cards"></ul>
-      </div>
-
-      <div class="builder" id="builder" hidden>
-
-        <!-- Left side: choose assets and set percentages -->
-        <div class="builder-controls">
-          <fieldset id="allocation">
-            <legend id="allocation-legend"></legend>
-            <p id="allocation-note" class="allocation-note"></p>
-            <div id="mix-buttons" class="mix-buttons" hidden>
-              <button type="button" id="hold-button" class="button-small">Keep the drifted mix</button>
-              <button type="button" id="rebalance-button" class="button-small">Rebalance to last year's split</button>
-            </div>
-            <p class="hint">Use whole numbers from 0 to 100. Unticked assets count as 0%.</p>
-            <!-- script.js adds one row here for each asset -->
-            <div id="asset-rows"></div>
-          </fieldset>
-
-          <p class="total">Total allocation: <strong id="total"></strong></p>
-          <p id="message" class="message" role="status"></p>
-          <p id="confirm-help" class="confirm-help" aria-live="polite"></p>
-          <button type="button" id="confirm-button" class="button"></button>
-        </div>
-
-        <!-- Right side: the pie chart, and the same numbers as a list -->
-        <div class="builder-chart">
-          <h3>Allocation chart</h3>
-          <div class="chart-box">
-            <canvas id="allocation-chart" role="img"
-                    aria-label="Pie chart of your allocation. The same numbers are listed below it."></canvas>
-          </div>
-          <p id="chart-error" class="placeholder" hidden>
-            The pie chart could not load. Your percentages are still listed below.
-          </p>
-          <p id="chart-note" hidden>
-            Your total is over 100%, so the slices only show relative sizes for now.
-          </p>
-          <ul id="chart-list" class="chart-list"></ul>
-        </div>
-
-      </div>
-
-      <!-- The result of the year that was just confirmed -->
-      <div id="results" class="results" hidden>
-        <h3 id="results-heading" tabindex="-1"></h3>
-        <div id="results-details"></div>
-        <p id="continue-help" class="confirm-help" hidden>Answer the check question above to continue.</p>
-        <button type="button" id="continue-button" class="button"></button>
-      </div>
-
-      <!-- The end of the game -->
-      <div id="final" class="results" hidden>
-        <h3 id="final-heading" tabindex="-1"></h3>
-        <div id="final-details"></div>
-        <button type="button" id="play-again-button" class="button">Play again</button>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Chart.js 4.5.1 (local copy) draws the pie chart. scenario.js holds the fictional years. script.js runs the game. -->
-  <script src="chart.umd.min.js"></script>
-  <script src="scenario.js"></script>
-  <script src="script.js"></script>
 
 </body>
 </html>

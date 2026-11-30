@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play - Atlas Finance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top bar: site name and menu (the same on every page) -->
+  <header>
+    <div class="header-inner">
+      <h1><span class="logo-mark" aria-hidden="true"></span>Atlas Finance</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="how-to-play.html">How to play</a>
+        <a href="play.html" aria-current="page">Play</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="game">
+      <p class="page-eyebrow">The game</p>
+      <h2>Five-Year Investment Game</h2>
+      <p class="sample-note">
+        <strong>Fictional educational scenario.</strong> The news stories, companies and returns in this game
+        are invented. They are not historical data or predictions, and nothing here is financial advice.
+      </p>
+      <p class="hint">New here? <a href="how-to-play.html">Read how to play</a> first.</p>
+
+      <!-- How do you want to play? Shown before every game. -->
+      <div id="mode-picker" class="mode-picker">
+        <h3 id="mode-heading" tabindex="-1">How do you want to play?</h3>
+        <div class="mode-options">
+          <button type="button" class="mode-card" data-mode="learn">
+            <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span></span><span></span></span>Beginner</span>
+            <strong>Learn and play</strong>
+            <span>New to investing? Hints are open, every surprise is labeled, each asset has a tip, and each year ends with a short lesson and a check question.</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="play">
+            <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></span>Standard</span>
+            <strong>Just play</strong>
+            <span>Know the basics? No lessons. Hints only if you ask for them.</span>
+          </button>
+          <button type="button" class="mode-card" data-mode="expert">
+            <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></span>Hard</span>
+            <strong>Expert challenge</strong>
+            <span>No hints, you are not told how many stories are noise, and moving money between assets costs 0.5% of the amount moved.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Where the player is in the game. script.js keeps it up to date. -->
+      <div id="game-status" class="game-status" tabindex="-1" hidden>
+        <ol id="year-dots" class="year-dots" aria-hidden="true"></ol>
+        <ol id="step-trail" class="step-trail" aria-hidden="true"></ol>
+        <dl class="status-grid">
+          <div><dt>Progress</dt><dd id="status-year"></dd></div>
+          <div><dt>Portfolio value</dt><dd id="status-value"></dd></div>
+          <div><dt>Goal</dt><dd id="status-goal"></dd></div>
+          <div><dt>Mode</dt><dd id="status-mode"></dd></div>
+        </dl>
+        <p id="status-next" class="status-next"></p>
+      </div>
+
+      <!-- Year 1 only: the personal goal -->
+      <fieldset id="goal-picker" class="goal-picker" hidden>
+        <legend>Choose your personal goal</legend>
+        <label><input type="radio" name="goal" value="grow"> <strong>Grow:</strong> finish above $100,000.</label>
+        <label><input type="radio" name="goal" value="protect"> <strong>Protect:</strong> never end a year below $90,000.</label>
+        <label><input type="radio" name="goal" value="comeback"> <strong>Comeback:</strong> after your worst year, finish higher than you were before it started.</label>
+        <div class="step-nav">
+          <p id="goal-help" class="confirm-help" aria-live="polite"></p>
+          <button type="button" id="goal-next" class="button">Next: read the news</button>
+        </div>
+      </fieldset>
+
+      <!-- This year's five news cards -->
+      <div id="news" hidden>
+        <div class="news-top">
+          <h3 id="news-heading" tabindex="-1"></h3>
+          <p id="news-count" class="news-count"></p>
+        </div>
+        <p id="news-note" class="hint"></p>
+        <ul id="news-cards" class="news-cards"></ul>
+        <div class="step-nav">
+          <button type="button" id="news-back" class="button-small">Back to your goal</button>
+          <p id="news-help" class="confirm-help" aria-live="polite"></p>
+          <button type="button" id="news-next" class="button">Next: choose your allocation</button>
+        </div>
+      </div>
+
+      <div class="builder" id="builder" hidden>
+
+        <!-- Left side: choose assets and set percentages -->
+        <div class="builder-controls">
+          <fieldset id="allocation">
+            <legend id="allocation-legend"></legend>
+            <p id="allocation-note" class="allocation-note"></p>
+            <div id="mix-buttons" class="mix-buttons" hidden>
+              <button type="button" id="hold-button" class="button-small">Keep the drifted mix</button>
+              <button type="button" id="rebalance-button" class="button-small">Rebalance to last year's split</button>
+            </div>
+            <p class="hint">Use whole numbers from 0 to 100. Unticked assets count as 0%.</p>
+            <!-- script.js adds one row here for each asset -->
+            <div id="asset-rows"></div>
+          </fieldset>
+
+          <p class="total">Total allocation: <strong id="total"></strong></p>
+          <p id="message" class="message" role="status"></p>
+          <p id="confirm-help" class="confirm-help" aria-live="polite"></p>
+          <div class="step-nav">
+            <button type="button" id="allocation-back" class="button-small">Back to the news</button>
+            <button type="button" id="confirm-button" class="button"></button>
+          </div>
+        </div>
+
+        <!-- Right side: the pie chart, and the same numbers as a list -->
+        <div class="builder-chart">
+          <h3>Allocation chart</h3>
+          <div class="chart-box">
+            <canvas id="allocation-chart" role="img"
+                    aria-label="Pie chart of your allocation. The same numbers are listed below it."></canvas>
+          </div>
+          <p id="chart-error" class="placeholder" hidden>
+            The pie chart could not load. Your percentages are still listed below.
+          </p>
+          <p id="chart-note" hidden>
+            Your total is over 100%, so the slices only show relative sizes for now.
+          </p>
+          <ul id="chart-list" class="chart-list"></ul>
+        </div>
+
+      </div>
+
+      <!-- The result of the year that was just confirmed -->
+      <div id="results" class="results" hidden>
+        <h3 id="results-heading" tabindex="-1"></h3>
+        <div id="results-details"></div>
+        <p id="continue-help" class="confirm-help" hidden>Answer the check question above to continue.</p>
+        <button type="button" id="continue-button" class="button"></button>
+      </div>
+
+      <!-- The end of the game -->
+      <div id="final" class="results" hidden>
+        <h3 id="final-heading" tabindex="-1"></h3>
+        <div id="final-details"></div>
+        <button type="button" id="play-again-button" class="button">Play again</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chart.js 4.5.1 (local copy) draws the pie chart. scenario.js holds the fictional years. script.js runs the game. -->
+  <script src="chart.umd.min.js"></script>
+  <script src="scenario.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

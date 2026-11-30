@@ -2,6 +2,13 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Separate pages (2026-11-30)
+
+- The site is now three pages instead of one long page: Home (`index.html`, the first screen), How to play (`how-to-play.html`, the rules and "What is portfolio allocation?") and Play (`play.html`, the game). The menu has a link to each and marks the page you are on.
+- Inside Play, the game shows one step at a time instead of stacking everything: mode, then each year's goal (Year 1 only), news, allocation and results, then the final result. The status panel stays on top and now shows this year's steps (Goal, News, Allocation, Results) with the current one highlighted.
+- "Next" buttons move to the next step and stay off until the step is done (a goal is chosen, every story is marked). "Back" buttons return to the previous step and keep your answers. Nothing is applied until Confirm, as before.
+- The game's calculations did not change: the same choices still end at the same values.
+
 ## New look (2026-11-29)
 
 - The plain design looked too plain, so the page got a new look. A first, playful try with emojis and a blue-purple gradient was replaced the same day, before any commit, because it still looked plain and the emojis cheapened the project. The new styles sit at the end of `style.css` and restyle the plain ones above them.

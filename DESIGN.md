@@ -187,16 +187,33 @@ the computer, so nothing downloads and the game works offline.
 
 ## Layout
 
+### Pages
+The site has three pages that share `style.css` and the same header:
+| Page | File | What is on it |
+|---|---|---|
+| Home | `index.html` | The first screen only |
+| How to play | `how-to-play.html` | The fictional note, the seven rules and "What is portfolio allocation?" |
+| Play | `play.html` | The game. It is the only page that loads Chart.js, `scenario.js` and `script.js` |
+
+Inside Play, the game shows **one step per screen** instead of stacking everything:
+mode choice, then each year's goal (Year 1 only), news, allocation and results, then the final
+result. The status panel stays on top of every step.
+
 ### Header
-A dark ink bar with the logo square and "Atlas Finance" on the left and the menu on the right,
-inside a 1040px row.
+A dark ink bar with the logo square and "Atlas Finance" on the left and the menu (Home, How to
+play, Play) on the right, inside a 1040px row. The current page's link has a light pill behind it
+and bold text (`aria-current="page"`).
 
 ### First screen
 - At least the height of the screen (minus the header), so it stands alone.
 - Two columns in a 1040px row. On the left: the label, heading, paragraph, the "Start the game"
-  button, and four facts ($100,000, 5 years, 6 assets, 25 news stories). On the right: the
+  button (to `play.html`) with a white underlined "How to play" link beside it, and four facts ($100,000, 5 years, 6 assets, 25 news stories). On the right: the
   "Year 1 example mix" card with a stacked bar and the four slices.
 - The columns wrap into one on narrow screens. On phones the four facts form a 2-by-2 grid.
+
+### Page headings
+How to play and Play start with a small uppercase label in muted grey ("Before you start", "The
+game") above the 34px heading.
 
 ### Game area
 - `main` is centered, `max-width: 1000px`, with 60px padding on top and bottom.
@@ -252,7 +269,16 @@ An ink panel with 16px corners:
   screen readers because the text below says the same thing.
 - **Below the bar:** four labeled values: Progress ("Year 2 of 5"), Portfolio value, Goal and
   Mode.
+- **Step trail:** under the year bar, small pills for this year's steps: Goal (Year 1 only),
+  News, Allocation, Results. The current step is lime with ink text, finished steps have white
+  text, later steps grey text. Hidden from screen readers, like the year bar.
 - **Bottom:** the next step, under a thin line.
+
+### Step buttons
+Each step ends with a row (`.step-nav`): a Back outline button on the left, a short help line
+("Mark 3 more stories to continue."), and the main button on the right: "Next: read the news",
+"Next: choose your allocation" or "Confirm Year N choices". Next stays grey until the step is
+done. Back keeps every answer. Nothing is applied until Confirm.
 
 ### Cards and boxes
 - **News card:** white, 1px border, a 4px top line in the year's color.

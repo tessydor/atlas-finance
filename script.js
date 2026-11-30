@@ -43,6 +43,13 @@ const modePicker = document.getElementById("mode-picker");
 const modeHeading = document.getElementById("mode-heading");
 const gameStatus = document.getElementById("game-status");
 const yearDots = document.getElementById("year-dots");
+const stepTrail = document.getElementById("step-trail");
+const goalHelp = document.getElementById("goal-help");
+const goalNextButton = document.getElementById("goal-next");
+const newsHelp = document.getElementById("news-help");
+const newsBackButton = document.getElementById("news-back");
+const newsNextButton = document.getElementById("news-next");
+const allocationBackButton = document.getElementById("allocation-back");
 const assetRows = document.getElementById("asset-rows");
 const totalText = document.getElementById("total");
 const message = document.getElementById("message");
@@ -601,6 +608,14 @@ function updateConfirmState() {
     missing.push("choose your personal goal");
   }
 
+  // The goal step's Next button waits for a goal
+  goalNextButton.disabled = readGoal() === null;
+  if (readGoal() === null) {
+    goalHelp.textContent = "Pick a goal to continue.";
+  } else {
+    goalHelp.textContent = "";
+  }
+
   const tags = readTags();
   let unmarked = 0;
   for (const tag of tags) {
@@ -613,6 +628,16 @@ function updateConfirmState() {
     missing.push("mark 1 more news story");
   } else if (unmarked > 1) {
     missing.push("mark " + unmarked + " more news stories");
+  }
+
+  // The news step's Next button waits until every story is marked
+  newsNextButton.disabled = unmarked > 0;
+  if (unmarked === 1) {
+    newsHelp.textContent = "Mark 1 more story to continue.";
+  } else if (unmarked > 1) {
+    newsHelp.textContent = "Mark " + unmarked + " more stories to continue.";
+  } else {
+    newsHelp.textContent = "";
   }
 
   if (readPortfolio().total !== 100) {
@@ -654,6 +679,32 @@ function updateStatus(yearText, nextStep) {
     steps += `<li class="${stepClass}">Year ${number}</li>`;
   }
   yearDots.innerHTML = steps;
+
+  // The steps of this year: Goal (Year 1 only), News, Allocation, Results. The current one is highlighted.
+  let trailNames = ["News", "Allocation", "Results"];
+  if (game.year === 1) {
+    trailNames = ["Goal", "News", "Allocation", "Results"];
+  }
+  let current = "";
+  if (game.phase === "choose") {
+    current = { goal: "Goal", news: "News", allocation: "Allocation" }[game.step];
+  } else if (game.phase === "result") {
+    current = "Results";
+  }
+  let trail = "";
+  if (current !== "") {
+    const currentIndex = trailNames.indexOf(current);
+    for (let i = 0; i < trailNames.length; i++) {
+      let trailClass = "";
+      if (i < currentIndex) {
+        trailClass = "trail-done";
+      } else if (i === currentIndex) {
+        trailClass = "trail-now";
+      }
+      trail += `<li class="${trailClass}">${trailNames[i]}</li>`;
+    }
+  }
+  stepTrail.innerHTML = trail;
 
   // Lets style.css give each year's news cards their own color
   document.getElementById("game").dataset.year = game.year;
@@ -722,22 +773,43 @@ function showYear() {
 
   modePicker.hidden = true;
   gameStatus.hidden = false;
-  goalPicker.hidden = game.year !== 1;
   mixButtons.hidden = game.year === 1;
-  newsBox.hidden = false;
-  builderBox.hidden = false;
+  newsBackButton.hidden = game.year !== 1;
   resultsBox.hidden = true;
   finalBox.hidden = true;
   confirmButton.hidden = false;
   confirmHelp.hidden = false;
+  allocationBackButton.hidden = false;
   setChoicesLocked(false);
+  updatePortfolio();
 
-  let nextStep = "Next step: read and mark the five news stories, then choose your allocation and confirm.";
+  // Year 1 starts with the personal goal, the other years start with the news
   if (game.year === 1) {
-    nextStep = "Next step: choose your personal goal, read and mark the five news stories, then choose your allocation and confirm.";
+    showStep("goal");
+  } else {
+    showStep("news");
+  }
+}
+
+// Shows one step of the year on its own screen: "goal", "news" or "allocation"
+function showStep(step) {
+  game.step = step;
+  goalPicker.hidden = step !== "goal";
+  newsBox.hidden = step !== "news";
+  builderBox.hidden = step !== "allocation";
+
+  let nextStep = "Next step: choose your personal goal.";
+  if (step === "news") {
+    nextStep = "Next step: read the five news stories and mark each one.";
+  } else if (step === "allocation") {
+    nextStep = "Next step: choose your allocation and confirm.";
   }
   updateStatus("Year " + game.year + " of " + totalYears, nextStep);
-  updatePortfolio();
+  updateConfirmState();
+
+  // Start each step at the top, with the status panel in view
+  gameStatus.scrollIntoView();
+  gameStatus.focus({ preventScroll: true });
 }
 
 // A short, friendly line under the big number. It always says the amount in words too.
@@ -925,9 +997,12 @@ function showResult(result) {
     nextStep = "Next step: review your results, then answer the check question to continue.";
   }
 
+  goalPicker.hidden = true;
+  newsBox.hidden = true;
+  builderBox.hidden = true;
   resultsBox.hidden = false;
   updateStatus("Year " + result.year + " of " + totalYears, nextStep);
-  resultsBox.scrollIntoView();
+  gameStatus.scrollIntoView();
   resultsHeading.focus({ preventScroll: true });
   animateMoney(document.getElementById("count-up"), result.startValue, result.endValue);
 }
@@ -1062,6 +1137,7 @@ function startNewGame(modeName) {
     year: 1,                 // the year being played, from 1 to 5
     value: startingValue,    // current portfolio value, kept at full precision
     phase: "choose",         // "choose" an allocation, see a "result", or "finished"
+    step: "goal",            // while choosing: the "goal", "news" or "allocation" screen
     history: [],             // one saved result for each completed year
     fellBelow: false,        // becomes true if any year ends below $90,000
     goal: null,              // the personal goal, fixed when Year 1 is confirmed
@@ -1180,8 +1256,6 @@ function continueGame() {
   game.year = game.year + 1;
   game.phase = "choose";
   showYear();
-  newsBox.scrollIntoView();
-  newsHeading.focus({ preventScroll: true });
 }
 
 // ---------- Buttons and controls ----------
@@ -1230,8 +1304,6 @@ modePicker.addEventListener("click", function (event) {
     return;
   }
   startNewGame(card.dataset.mode);
-  gameStatus.scrollIntoView();
-  gameStatus.focus({ preventScroll: true });
 });
 
 // Marking a news story or picking a goal can make Confirm ready
@@ -1273,6 +1345,28 @@ function ignoreSecondClick(event) {
 }
 gameSection.addEventListener("mousedown", ignoreSecondClick, true);
 gameSection.addEventListener("click", ignoreSecondClick, true);
+
+// Next and Back move between the steps of a year. Nothing is applied until Confirm.
+goalNextButton.addEventListener("click", function () {
+  if (game.phase === "choose" && readGoal() !== null) {
+    showStep("news");
+  }
+});
+newsBackButton.addEventListener("click", function () {
+  if (game.phase === "choose") {
+    showStep("goal");
+  }
+});
+newsNextButton.addEventListener("click", function () {
+  if (game.phase === "choose" && !readTags().includes(null)) {
+    showStep("allocation");
+  }
+});
+allocationBackButton.addEventListener("click", function () {
+  if (game.phase === "choose") {
+    showStep("news");
+  }
+});
 
 confirmButton.addEventListener("click", confirmYear);
 continueButton.addEventListener("click", continueGame);
