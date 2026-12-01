@@ -2,6 +2,21 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Online at atlasfinance.me (2026-12-01)
+
+- Added a `CNAME` file with `atlasfinance.me`, the domain bought on GoDaddy, so GitHub Pages serves the site at that address. The code is published in the public repository `tessydor/atlas-finance`.
+- Commit authors now use GitHub's private no-reply email instead of the NYU email, and the earlier commits were rewritten the same way before publishing, so their commit IDs changed.
+
+## Leaderboard for the IMA Show (2026-11-30)
+
+- Players now type a name or nickname before choosing a mode. The name is shown in the status panel and remembered on that device for Play again.
+- New Leaderboard page (`leaderboard.html`) with one board per mode, each showing the top 10 by final portfolio value, with the change from $100,000. Only each name's best game counts. The page refreshes every 15 seconds so it can run on a screen at the booth.
+- At the end of a game the score is sent to the leaderboard, and the final screen says whether it was saved and the player's place on the board.
+- Scores are stored in a free online database (Firebase Realtime Database) and read and written with plain `fetch`, so no extra library was added. This is a change from the course plan, which said to avoid databases: visitors play on their own phones through a QR code, and scores saved only in a phone's browser could not appear on a shared board.
+- `firebase-rules.json` holds the database rules: anyone can read the boards, a score can only be added or raised (never lowered or deleted), names must be 1 to 20 characters, and scores above $325,000 are refused, because the best possible game ends at $324,313.15.
+- The database is not connected yet. Until its address is added to `leaderboard.js`, the game works as before and says the score was not saved.
+- Tested with a local stand-in database that follows the same rules: saving, best game counts, ranking, a name containing HTML shown as plain text, refused scores, and the message when the database cannot be reached.
+
 ## Separate pages (2026-11-30)
 
 - The site is now three pages instead of one long page: Home (`index.html`, the first screen), How to play (`how-to-play.html`, the rules and "What is portfolio allocation?") and Play (`play.html`, the game). The menu has a link to each and marks the page you are on.

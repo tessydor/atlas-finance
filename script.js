@@ -41,6 +41,10 @@ const gameModes = {
 // Parts of the page that this code changes
 const modePicker = document.getElementById("mode-picker");
 const modeHeading = document.getElementById("mode-heading");
+const nameInput = document.getElementById("player-name");
+const nameMessage = document.getElementById("name-message");
+const statusPlayer = document.getElementById("status-player");
+const leaderboardResult = document.getElementById("leaderboard-result");
 const gameStatus = document.getElementById("game-status");
 const yearDots = document.getElementById("year-dots");
 const stepTrail = document.getElementById("step-trail");
@@ -656,6 +660,7 @@ function updateConfirmState() {
 
 // Updates the bar at the top of the game: year, money, goal, mode and what to do next
 function updateStatus(yearText, nextStep) {
+  statusPlayer.textContent = game.playerName;
   statusYear.textContent = yearText;
   statusValue.textContent = formatMoney(game.value);
   if (game.goal === null) {
@@ -733,6 +738,8 @@ function animateMoney(element, from, to) {
 // Shows the "How do you want to play?" choice and hides the rest of the game
 function showSetup() {
   game = { phase: "setup" };
+  nameInput.value = rememberedName();
+  nameMessage.hidden = true;
   modePicker.hidden = false;
   gameStatus.hidden = true;
   goalPicker.hidden = true;
@@ -1126,13 +1133,40 @@ function showFinal() {
   updateStatus("All " + totalYears + " years played", "Next step: read your final result, then press Play again to choose a mode and start over.");
   finalBox.scrollIntoView();
   finalHeading.focus({ preventScroll: true });
+  sendScore();
+}
+
+// Sends the final value to the online leaderboard and says what happened
+async function sendScore() {
+  const boardName = boardNames[game.mode];
+  const value = toCents(game.value);
+
+  if (leaderboardUrl === "") {
+    leaderboardResult.textContent = "The leaderboard is not connected yet, so this score was not saved.";
+    return;
+  }
+
+  leaderboardResult.textContent = "Saving your score to the " + boardName + " leaderboard...";
+  try {
+    const answer = await saveScore(game.playerName, game.mode, value);
+    const place = "You are number " + answer.rank + " of " + answer.players + " on the " + boardName + " board.";
+    if (answer.saved) {
+      leaderboardResult.textContent = "Saved, " + game.playerName + ". " + place;
+    } else {
+      leaderboardResult.textContent = "Your best " + boardName + " game, " + formatMoney(answer.best) +
+        ", stays on the board because only each name's best game counts. " + place;
+    }
+  } catch (error) {
+    leaderboardResult.textContent = "Could not reach the leaderboard, so this score was not saved. Check the internet connection.";
+  }
 }
 
 // ---------- Playing the game ----------
 
 // Starts a fresh game in the chosen mode and clears all balances, decisions, results, goals and risk flags
-function startNewGame(modeName) {
+function startNewGame(modeName, playerName) {
   game = {
+    playerName: playerName,  // the name shown on the leaderboard
     mode: modeName,          // "learn", "play" or "expert"
     year: 1,                 // the year being played, from 1 to 5
     value: startingValue,    // current portfolio value, kept at full precision
@@ -1303,7 +1337,17 @@ modePicker.addEventListener("click", function (event) {
   if (card === null) {
     return;
   }
-  startNewGame(card.dataset.mode);
+  // A name is needed for the leaderboard
+  const name = cleanName(nameInput.value);
+  if (name === "") {
+    nameMessage.textContent = "Enter your name or a nickname first. It goes on the leaderboard.";
+    nameMessage.hidden = false;
+    nameInput.focus();
+    return;
+  }
+  nameMessage.hidden = true;
+  rememberName(name);
+  startNewGame(card.dataset.mode, name);
 });
 
 // Marking a news story or picking a goal can make Confirm ready

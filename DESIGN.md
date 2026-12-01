@@ -193,7 +193,8 @@ The site has three pages that share `style.css` and the same header:
 |---|---|---|
 | Home | `index.html` | The first screen only |
 | How to play | `how-to-play.html` | The fictional note, the seven rules and "What is portfolio allocation?" |
-| Play | `play.html` | The game. It is the only page that loads Chart.js, `scenario.js` and `script.js` |
+| Play | `play.html` | The game. It loads Chart.js, `scenario.js`, `leaderboard.js` and `script.js` |
+| Leaderboard | `leaderboard.html` | Three boards, one per mode, for the IMA Show. It loads only `leaderboard.js` |
 
 Inside Play, the game shows **one step per screen** instead of stacking everything:
 mode choice, then each year's goal (Year 1 only), news, allocation and results, then the final
@@ -201,7 +202,7 @@ result. The status panel stays on top of every step.
 
 ### Header
 A dark ink bar with the logo square and "Atlas Finance" on the left and the menu (Home, How to
-play, Play) on the right, inside a 1040px row. The current page's link has a light pill behind it
+play, Play, Leaderboard) on the right, inside a 1040px row. The current page's link has a light pill behind it
 and bold text (`aria-current="page"`).
 
 ### First screen
@@ -226,6 +227,7 @@ game") above the 34px heading.
 ### Responsive behavior
 - One media query for phones (600px and narrower) shrinks the big numbers and the heading.
 - The page never scrolls sideways. Wide tables scroll inside their own box (`.table-wrap`).
+- On phones the menu links get smaller padding (6px by 8px, 15px text) so all four fit on one line.
 - Check new screens at 375, 768 and 1024 pixels wide or more.
 
 ## Elevation and depth
@@ -273,6 +275,23 @@ An ink panel with 16px corners:
   News, Allocation, Results. The current step is lime with ink text, finished steps have white
   text, later steps grey text. Hidden from screen readers, like the year bar.
 - **Bottom:** the next step, under a thin line.
+
+### Name box
+Above "How do you want to play?" on the Play page: a white card (480px wide at most) with a bold
+label, an 18px text box (`#767676` border, 8px corners, 20 characters at most) and a hint that the
+name is shown on the public leaderboard. Choosing a mode without a name shows a warning message
+and puts the cursor in the box.
+
+### Leaderboard
+- Three dark ink panels side by side (`minmax(290px, 1fr)`), one per mode, so the page reads well
+  on a big screen at the booth. They stack on phones.
+- Each row: a 28px round rank, the name, and the final value in bold with the change from
+  $100,000 under it in small grey text. First place has a lime circle with ink text.
+- The name used on this device is bold with a small white "You" pill.
+- A status line under the intro says when the boards were last updated (every 15 seconds), or
+  that the database is not connected or cannot be reached.
+- On the final screen, a pale grey box says where the score went ("Saved, Alex. You are number 2
+  of 9 on the Just play board.") next to a "See the leaderboard" outline button.
 
 ### Step buttons
 Each step ends with a row (`.step-nav`): a Back outline button on the left, a short help line

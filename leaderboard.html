@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard - Atlas Finance</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top bar: site name and menu (the same on every page) -->
+  <header>
+    <div class="header-inner">
+      <h1><span class="logo-mark" aria-hidden="true"></span>Atlas Finance</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="how-to-play.html">How to play</a>
+        <a href="play.html">Play</a>
+        <a href="leaderboard.html" aria-current="page">Leaderboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wide">
+    <section>
+      <p class="page-eyebrow">IMA Show competition</p>
+      <h2>Leaderboard</h2>
+      <p class="board-intro">
+        Each mode has its own board, because the help and the fees are different.
+        Players are ranked by their final portfolio value in today's money, and only each name's best game counts.
+        This is a fictional game with pretend money.
+      </p>
+      <p id="board-status" class="hint" role="status">Loading the leaderboard...</p>
+
+      <div id="boards" class="boards">
+        <div class="board">
+          <h3>Learn and play</h3>
+          <ol id="board-learn" class="board-list"></ol>
+        </div>
+        <div class="board">
+          <h3>Just play</h3>
+          <ol id="board-play" class="board-list"></ol>
+        </div>
+        <div class="board">
+          <h3>Expert challenge</h3>
+          <ol id="board-expert" class="board-list"></ol>
+        </div>
+      </div>
+
+      <a href="play.html" class="button">Play and join the board</a>
+    </section>
+  </main>
+
+  <!-- leaderboard.js loads the scores from the online database -->
+  <script src="leaderboard.js"></script>
+
+</body>
+</html>

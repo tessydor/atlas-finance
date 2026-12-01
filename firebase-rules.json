@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "scores": {
+      ".read": true,
+      "$mode": {
+        "$player": {
+          ".write": "($mode === 'learn' || $mode === 'play' || $mode === 'expert') && $player.length <= 40 && newData.exists() && (!data.exists() || newData.child('value').val() > data.child('value').val())",
+          ".validate": "newData.hasChildren(['name', 'value', 'time'])",
+          "name": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20" },
+          "value": { ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 325000" },
+          "time": { ".validate": "newData.val() === now" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}
