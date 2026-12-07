@@ -62,6 +62,7 @@ const statusYear = document.getElementById("status-year");
 const statusValue = document.getElementById("status-value");
 const statusGoal = document.getElementById("status-goal");
 const statusMode = document.getElementById("status-mode");
+const statusStory = document.getElementById("status-story");
 const statusNext = document.getElementById("status-next");
 const goalPicker = document.getElementById("goal-picker");
 const newsBox = document.getElementById("news");
@@ -657,6 +658,7 @@ function updateStatus(yearText, nextStep) {
     statusGoal.textContent = goalNames[game.goal];
   }
   statusMode.textContent = gameModes[game.mode].name;
+  statusStory.textContent = game.story;
   statusNext.textContent = nextStep;
 
   // Five steps of a progress bar: filled for finished years, outlined for this year, dim for the years to come.
@@ -1089,7 +1091,7 @@ function showFinal() {
   finalHeading.textContent = "Final result: " + outcome.title;
   finalDetails.innerHTML = `
     <p class="final-value">Final value: <strong>${formatMoney(game.value)}</strong> in today's money (you started with ${formatMoney(startingValue)})</p>
-    <p>Mode: ${mode.name}</p>
+    <p>Mode: ${mode.name} &middot; Story: ${game.story}</p>
     <p>${outcome.text}</p>
     <p class="${goalClass}"><strong>Your goal, ${goalNames[game.goal]}: ${goalText}.</strong> ${goal.text}</p>
     <p>News reading: you read <strong>${newsRight} of ${newsTotal}</strong> stories correctly.</p>
@@ -1151,7 +1153,11 @@ async function sendScore() {
 
 // Starts a fresh game in the chosen mode and clears all balances, decisions, results, goals and risk flags
 function startNewGame(modeName, playerName) {
+  // Each game gets one of the fictional scenarios at random
+  gameScenario = gameScenarios[Math.floor(Math.random() * gameScenarios.length)];
+
   game = {
+    story: gameScenario.name,  // the name of this game's scenario
     playerName: playerName,  // the name shown on the leaderboard
     mode: modeName,          // "learn", "play" or "expert"
     year: 1,                 // the year being played, from 1 to 5

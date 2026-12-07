@@ -2,6 +2,14 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Three scenarios (2026-12-07)
+
+- The game now has three fictional five-year stories, and each game draws one at random: the original "Growth, inflation and recovery", plus two new ones, "Tech boom and bust" and "Energy shock". Each new story has its own five years of returns, inflation and deposit rates, five news stories per year (three that matter and two noise, as before) and a lesson with a check question every year, so there are now 75 news stories in total. All companies and events are invented.
+- The status panel and the final screen show which story is being played. How to play and the Leaderboard page say that each game draws one of three stories.
+- The stories share one leaderboard, so they were balance-tested to be similarly hard: holding the example mix ends at $104,449.07, $105,421.85 and $105,741.78; a 60/40 stocks and bonds mix, all-in S&P 500, all-in Bitcoin and all-cash strategies also end within a few percent of each other in every story. The original story has the highest perfect-play ceiling ($324,313) because of its large Bitcoin years; the new ones top out at about $262,000 and $239,000.
+- Checked that every year has five stories with three that matter, that deposit and cash returns follow the inflation rules, and that every percentage in the explanations matches the year's numbers. Each story was played to the end in the game, and the final balances matched an independent Python calculation to the cent. Score saving was blocked during these tests, so no test scores reached the leaderboard.
+- File links now carry a version tag (`?v=3`) so browsers load the new scenario file together with the new game script.
+
 ## Animations (2026-12-07)
 
 - Short animations that run once: each game screen fades up when it appears, cards arrive one after another, the current year's progress bar fills in and the current step pops, results table rows appear one by one, and the final value pops in.

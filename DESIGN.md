@@ -271,8 +271,8 @@ An ink panel with 16px corners:
 - **Top:** a five-step progress bar ("Year 1" to "Year 5"). Finished years have a lime bar, the
   current year a white bar and bold label, and years still to come a dim bar. It is hidden from
   screen readers because the text below says the same thing.
-- **Below the bar:** four labeled values: Progress ("Year 2 of 5"), Portfolio value, Goal and
-  Mode.
+- **Below the bar:** labeled values: Player, Progress ("Year 2 of 5"), Portfolio value, Goal,
+  Mode and Story (the name of this game's scenario).
 - **Step trail:** under the year bar, small pills for this year's steps: Goal (Year 1 only),
   News and allocation, Results. The current step is lime with ink text, finished steps have white
   text, later steps grey text. Hidden from screen readers, like the year bar.
