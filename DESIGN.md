@@ -202,6 +202,18 @@ five news cards on top, the allocation builder right under them, so the news sta
 away while choosing percentages), then the results, and after Year 5 the final result. The status
 panel stays on top of every screen.
 
+### Dark pages
+How to play, Play and Leaderboard use the homepage's look (`<body class="dark">`): the ink
+`#0e1a2b` background with the same faint 48px grid. Headings on the background are white, the
+small uppercase labels and links are lime, and other text on the background is `#c3cad6` (hints
+`#a3adbd`). Everything you read or click sits in white cards with dark text and a deeper shadow
+(`0 12px 30px rgba(0, 0, 0, 0.35)`). Field titles (legends) get a white label so they stay
+readable where they cross a card's top edge. The fictional-scenario note becomes a see-through
+card (6% white) with a lime left edge. The status panel and the leaderboard boards use the
+lighter navy `#16263d` with a thin border. On the Play page, the allocation controls, total,
+messages and buttons share one white card, and on wide screens the chart card stays in view
+while the player scrolls through the sliders.
+
 ### Header
 A dark ink bar with the logo square and "Atlas Finance" on the left and the menu (Home, How to
 play, Play, Leaderboard) on the right, inside a 1040px row. The current page's link has a light pill behind it

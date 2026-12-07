@@ -2,6 +2,13 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Dark look on every page (2026-12-07)
+
+- How to play, Play and Leaderboard now match the homepage: the dark navy background with the faint grid, white headings, lime labels and links, and white cards for everything you read or click.
+- On the Play page the allocation sliders, total, messages and buttons are now one white card, and the allocation chart is only as tall as its content. On wide screens the chart stays in view while you scroll through the sliders.
+- Links to the stylesheet and scripts now carry a version tag (`?v=2026-12-07`), so browsers load the new files instead of an old saved copy.
+- The game's calculations did not change.
+
 ## Leaderboard connected (2026-12-07)
 
 - Created the Firebase project `atlas-finance-show` with a Realtime Database in Singapore (asia-southeast1), started in locked mode, then published the rules from `firebase-rules.json`. Google Analytics and Gemini were turned off for the project.
