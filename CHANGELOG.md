@@ -2,6 +2,19 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Leaderboard connected (2026-12-07)
+
+- Created the Firebase project `atlas-finance-show` with a Realtime Database in Singapore (asia-southeast1), started in locked mode, then published the rules from `firebase-rules.json`. Google Analytics and Gemini were turned off for the project.
+- `leaderboard.js` now holds the database address, so finished games are saved and the Leaderboard page shows real scores.
+- Tested on the real database: a new score is saved; a lower score, a score above $325,000, a delete, an unknown mode and a write outside the scores are all refused. A full game in Just play saved its score and showed "number 1 of 2", and the Leaderboard page listed it. The test scores were deleted afterwards, so the boards start empty.
+
+## News and allocation on one screen (2026-12-06)
+
+- The news and the allocation are now one step instead of two, so players can look back at the stories while they choose their percentages without pressing Back. The five news cards come first and the allocation builder follows right under them.
+- Each year's steps are now Goal (Year 1 only), News and allocation, Results. The goal screen's button reads "Next: news and allocation".
+- Confirm stays grey until every story is marked and the allocation adds up to 100%, and the line above it says what is still missing. "Back to your goal" appears only in Year 1; the "Next: choose your allocation" and "Back to the news" buttons were removed.
+- The game's calculations did not change: the same choices still end at the same values.
+
 ## Online at atlasfinance.me (2026-12-01)
 
 - Added a `CNAME` file with `atlasfinance.me`, the domain bought on GoDaddy, so GitHub Pages serves the site at that address. The code is published in the public repository `tessydor/atlas-finance`.

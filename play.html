@@ -81,11 +81,11 @@
         <label><input type="radio" name="goal" value="comeback"> <strong>Comeback:</strong> after your worst year, finish higher than you were before it started.</label>
         <div class="step-nav">
           <p id="goal-help" class="confirm-help" aria-live="polite"></p>
-          <button type="button" id="goal-next" class="button">Next: read the news</button>
+          <button type="button" id="goal-next" class="button">Next: news and allocation</button>
         </div>
       </fieldset>
 
-      <!-- This year's five news cards -->
+      <!-- This year's five news cards. The allocation builder below sits on the same screen. -->
       <div id="news" hidden>
         <div class="news-top">
           <h3 id="news-heading" tabindex="-1"></h3>
@@ -93,11 +93,6 @@
         </div>
         <p id="news-note" class="hint"></p>
         <ul id="news-cards" class="news-cards"></ul>
-        <div class="step-nav">
-          <button type="button" id="news-back" class="button-small">Back to your goal</button>
-          <p id="news-help" class="confirm-help" aria-live="polite"></p>
-          <button type="button" id="news-next" class="button">Next: choose your allocation</button>
-        </div>
       </div>
 
       <div class="builder" id="builder" hidden>
@@ -120,7 +115,7 @@
           <p id="message" class="message" role="status"></p>
           <p id="confirm-help" class="confirm-help" aria-live="polite"></p>
           <div class="step-nav">
-            <button type="button" id="allocation-back" class="button-small">Back to the news</button>
+            <button type="button" id="allocation-back" class="button-small">Back to your goal</button>
             <button type="button" id="confirm-button" class="button"></button>
           </div>
         </div>

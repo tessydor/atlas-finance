@@ -196,9 +196,11 @@ The site has three pages that share `style.css` and the same header:
 | Play | `play.html` | The game. It loads Chart.js, `scenario.js`, `leaderboard.js` and `script.js` |
 | Leaderboard | `leaderboard.html` | Three boards, one per mode, for the IMA Show. It loads only `leaderboard.js` |
 
-Inside Play, the game shows **one step per screen** instead of stacking everything:
-mode choice, then each year's goal (Year 1 only), news, allocation and results, then the final
-result. The status panel stays on top of every step.
+Inside Play, the game moves through screens instead of stacking everything: mode choice, then
+each year's goal (Year 1 only), then **the news and the allocation together on one screen** (the
+five news cards on top, the allocation builder right under them, so the news stays a short scroll
+away while choosing percentages), then the results, and after Year 5 the final result. The status
+panel stays on top of every screen.
 
 ### Header
 A dark ink bar with the logo square and "Atlas Finance" on the left and the menu (Home, How to
@@ -272,7 +274,7 @@ An ink panel with 16px corners:
 - **Below the bar:** four labeled values: Progress ("Year 2 of 5"), Portfolio value, Goal and
   Mode.
 - **Step trail:** under the year bar, small pills for this year's steps: Goal (Year 1 only),
-  News, Allocation, Results. The current step is lime with ink text, finished steps have white
+  News and allocation, Results. The current step is lime with ink text, finished steps have white
   text, later steps grey text. Hidden from screen readers, like the year bar.
 - **Bottom:** the next step, under a thin line.
 
@@ -294,10 +296,12 @@ and puts the cursor in the box.
   of 9 on the Just play board.") next to a "See the leaderboard" outline button.
 
 ### Step buttons
-Each step ends with a row (`.step-nav`): a Back outline button on the left, a short help line
-("Mark 3 more stories to continue."), and the main button on the right: "Next: read the news",
-"Next: choose your allocation" or "Confirm Year N choices". Next stays grey until the step is
-done. Back keeps every answer. Nothing is applied until Confirm.
+Each step ends with a row (`.step-nav`): a Back outline button on the left when there is a step
+to go back to, a short help line, and the main button on the right. The goal screen has "Next:
+news and allocation" (grey until a goal is picked, with "Pick a goal to continue."). The news and
+allocation screen has "Back to your goal" (Year 1 only) and "Confirm Year N choices", which stays
+grey until every story is marked and the total is 100%; the help line above it says what is still
+missing. Back keeps every answer. Nothing is applied until Confirm.
 
 ### Cards and boxes
 - **News card:** white, 1px border, a 4px top line in the year's color.

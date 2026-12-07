@@ -50,9 +50,6 @@ const yearDots = document.getElementById("year-dots");
 const stepTrail = document.getElementById("step-trail");
 const goalHelp = document.getElementById("goal-help");
 const goalNextButton = document.getElementById("goal-next");
-const newsHelp = document.getElementById("news-help");
-const newsBackButton = document.getElementById("news-back");
-const newsNextButton = document.getElementById("news-next");
 const allocationBackButton = document.getElementById("allocation-back");
 const assetRows = document.getElementById("asset-rows");
 const totalText = document.getElementById("total");
@@ -634,16 +631,6 @@ function updateConfirmState() {
     missing.push("mark " + unmarked + " more news stories");
   }
 
-  // The news step's Next button waits until every story is marked
-  newsNextButton.disabled = unmarked > 0;
-  if (unmarked === 1) {
-    newsHelp.textContent = "Mark 1 more story to continue.";
-  } else if (unmarked > 1) {
-    newsHelp.textContent = "Mark " + unmarked + " more stories to continue.";
-  } else {
-    newsHelp.textContent = "";
-  }
-
   if (readPortfolio().total !== 100) {
     missing.push("make your allocation add up to exactly 100%");
   }
@@ -686,13 +673,13 @@ function updateStatus(yearText, nextStep) {
   yearDots.innerHTML = steps;
 
   // The steps of this year: Goal (Year 1 only), News, Allocation, Results. The current one is highlighted.
-  let trailNames = ["News", "Allocation", "Results"];
+  let trailNames = ["News and allocation", "Results"];
   if (game.year === 1) {
-    trailNames = ["Goal", "News", "Allocation", "Results"];
+    trailNames = ["Goal", "News and allocation", "Results"];
   }
   let current = "";
   if (game.phase === "choose") {
-    current = { goal: "Goal", news: "News", allocation: "Allocation" }[game.step];
+    current = { goal: "Goal", decide: "News and allocation" }[game.step];
   } else if (game.phase === "result") {
     current = "Results";
   }
@@ -781,35 +768,33 @@ function showYear() {
   modePicker.hidden = true;
   gameStatus.hidden = false;
   mixButtons.hidden = game.year === 1;
-  newsBackButton.hidden = game.year !== 1;
   resultsBox.hidden = true;
   finalBox.hidden = true;
   confirmButton.hidden = false;
   confirmHelp.hidden = false;
-  allocationBackButton.hidden = false;
+  allocationBackButton.hidden = game.year !== 1;   // only Year 1 has a goal step to go back to
   setChoicesLocked(false);
   updatePortfolio();
 
-  // Year 1 starts with the personal goal, the other years start with the news
+  // Year 1 starts with the personal goal, the other years go straight to the news and allocation
   if (game.year === 1) {
     showStep("goal");
   } else {
-    showStep("news");
+    showStep("decide");
   }
 }
 
-// Shows one step of the year on its own screen: "goal", "news" or "allocation"
+// Shows one step of the year: "goal" on its own screen, or "decide",
+// where the news and the allocation share one screen so the news stays in view while investing
 function showStep(step) {
   game.step = step;
   goalPicker.hidden = step !== "goal";
-  newsBox.hidden = step !== "news";
-  builderBox.hidden = step !== "allocation";
+  newsBox.hidden = step !== "decide";
+  builderBox.hidden = step !== "decide";
 
   let nextStep = "Next step: choose your personal goal.";
-  if (step === "news") {
-    nextStep = "Next step: read the five news stories and mark each one.";
-  } else if (step === "allocation") {
-    nextStep = "Next step: choose your allocation and confirm.";
+  if (step === "decide") {
+    nextStep = "Next step: read and mark the five news stories, then choose your allocation below and confirm.";
   }
   updateStatus("Year " + game.year + " of " + totalYears, nextStep);
   updateConfirmState();
@@ -1171,7 +1156,7 @@ function startNewGame(modeName, playerName) {
     year: 1,                 // the year being played, from 1 to 5
     value: startingValue,    // current portfolio value, kept at full precision
     phase: "choose",         // "choose" an allocation, see a "result", or "finished"
-    step: "goal",            // while choosing: the "goal", "news" or "allocation" screen
+    step: "goal",            // while choosing: the "goal" screen or the "decide" screen (news and allocation)
     history: [],             // one saved result for each completed year
     fellBelow: false,        // becomes true if any year ends below $90,000
     goal: null,              // the personal goal, fixed when Year 1 is confirmed
@@ -1393,22 +1378,12 @@ gameSection.addEventListener("click", ignoreSecondClick, true);
 // Next and Back move between the steps of a year. Nothing is applied until Confirm.
 goalNextButton.addEventListener("click", function () {
   if (game.phase === "choose" && readGoal() !== null) {
-    showStep("news");
-  }
-});
-newsBackButton.addEventListener("click", function () {
-  if (game.phase === "choose") {
-    showStep("goal");
-  }
-});
-newsNextButton.addEventListener("click", function () {
-  if (game.phase === "choose" && !readTags().includes(null)) {
-    showStep("allocation");
+    showStep("decide");
   }
 });
 allocationBackButton.addEventListener("click", function () {
   if (game.phase === "choose") {
-    showStep("news");
+    showStep("goal");
   }
 });
 

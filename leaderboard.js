@@ -5,7 +5,7 @@
 // The database address from the Firebase console, for example
 // "https://atlas-finance-show-default-rtdb.firebaseio.com"
 // While it is empty, the game still works and the leaderboard says it is not connected.
-const leaderboardUrl = "";
+const leaderboardUrl = "https://atlas-finance-show-default-rtdb.asia-southeast1.firebasedatabase.app";
 
 // One board for each mode, because the help and the fees are different in each mode
 const boardNames = { learn: "Learn and play", play: "Just play", expert: "Expert challenge" };
