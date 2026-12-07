@@ -2,6 +2,10 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Back to the light inner pages (2026-12-07)
+
+- A dark grid look for How to play, Play and Leaderboard was published earlier the same day and then undone at the owner's request, because it did not look good. The inner pages are back to the light grey background with white cards; the homepage keeps its dark first screen.
+
 ## Leaderboard connected (2026-12-07)
 
 - Created the Firebase project `atlas-finance-show` with a Realtime Database in Singapore (asia-southeast1), started in locked mode, then published the rules from `firebase-rules.json`. Google Analytics and Gemini were turned off for the project.
