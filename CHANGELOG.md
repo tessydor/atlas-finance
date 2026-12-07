@@ -2,6 +2,13 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Animations (2026-12-07)
+
+- Short animations that run once: each game screen fades up when it appears, cards arrive one after another, the current year's progress bar fills in and the current step pops, results table rows appear one by one, and the final value pops in.
+- Home: the four numbers fade up in turn and the example mix bar fills from the left.
+- The pie chart now glides to its new slices when a percentage changes.
+- Everything is skipped on devices set to reduce motion. The game's calculations did not change.
+
 ## Back to the light inner pages (2026-12-07)
 
 - A dark grid look for How to play, Play and Leaderboard was published earlier the same day and then undone at the owner's request, because it did not look good. The inner pages are back to the light grey background with white cards; the homepage keeps its dark first screen.

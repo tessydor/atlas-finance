@@ -157,7 +157,8 @@ if (typeof Chart === "undefined") {
     type: "pie",
     data: { labels: [], datasets: [{ data: [], backgroundColor: [] }] },
     options: {
-      animation: false,
+      // Slices glide to their new size, unless the device asks for less motion
+      animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 350, easing: "easeOutCubic" },
       plugins: {
         legend: { display: false },
         tooltip: {

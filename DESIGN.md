@@ -315,7 +315,17 @@ missing. Back keeps every answer. Nothing is applied until Confirm.
 - Buttons and mode cards rise 2px on hover, and buttons press down 1px when clicked (0.12s).
 - The balance counts up or down in about one second.
 - The "Good year" label pops in once (0.5s).
-- All of this is skipped when the device asks for reduced motion.
+- Home: the four numbers fade up one after another, and the example mix bar fills from the left,
+  segment by segment.
+- Each game screen (mode choice, status panel, goal, news, allocation, results, final) fades up
+  when it appears (0.45s). Mode cards, news cards, rule cards and leaderboard boards arrive one
+  after another, 0.07s apart.
+- In the status panel, the current year's bar fills from the left and the current step label pops.
+- The pie chart's slices glide to their new size (0.35s) when a percentage changes.
+- Results table rows fade up one after another; the final value pops in.
+- Every animation runs once. Entrance animations hand back to the normal styles when they end, so
+  hover effects still work.
+- All of this is skipped when the device asks for reduced motion, including the chart.
 
 ### Focus
 Browser-default focus outlines on every control. Only places the game moves focus to on its own
