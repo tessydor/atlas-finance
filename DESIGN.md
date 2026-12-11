@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Atlas Finance
-description: The design language of Atlas Finance, a five-year investment learning game set in the real years 1998 to 2002, made as a student project. A clean fintech base - a dark ink first screen with a faint grid, one lime accent for the main buttons, a light grey page with white cards, numbers set like a trading screen, and no emojis - with a late-1990s financial-website layer on the game page only - a market ticker, pixel-art icons and charts, a newspaper-style bulletin and result boxes that look like old program windows. Every value below is taken from style.css, script.js, icons.js and index.html.
+description: The design language of Atlas Finance, a five-year investment learning game set in the real years 1998 to 2002, made as a student project. A clean fintech base - a dark ink first screen with a faint grid, one lime accent for the main buttons, a light grey page with white cards, numbers set like a trading screen, and no emojis - with a late-1990s financial-website layer - a market ticker, pixel-art icons and charts, a newspaper-style bulletin and result boxes that look like old program windows - that is strongest on the game page. Home adds floating pixel tiles, rising dot-com bubbles you can pop and a newspaper clipping, with a Pause motion button. Every value below is taken from style.css, script.js, icons.js, decor.js and the HTML pages.
 
 colors:
   ink: "#0e1a2b"
@@ -25,6 +25,8 @@ colors:
   loss-fill: "#fdecea"
   money-up: "#1b6e2a"
   money-down: "#b3261e"
+  podium-silver: "#c3cad6"
+  podium-bronze: "#e0a872"
   chosen-fill: "#f4fbe6"
   paper: "#fffdf7"
   paper-line: "#e6e0d2"
@@ -95,6 +97,14 @@ Atlas Finance should look like a real, well-made product, not a template and not
   pixel-style icons and charts, a newspaper-style bulletin and boxes that look like old program
   windows. These sit on top of the same light page and white cards. Home, How to play and
   Leaderboard keep the clean base.
+- **2026-12-11, later the same day:** the owner asked to make the site "more fancy" with "more
+  details" and "some floating objects". Home became a full page: the first screen gained the
+  ticker, a tilted clipping of the first bulletin, floating pixel tiles and coins, and dot-com
+  bubbles that rise behind everything and pop when clicked. Under it came "How one year works",
+  "Three ways to play", four of the achievements, a last call to play and a footer on every
+  page. How to play and Leaderboard gained a few floating tiles by their headings, How to play an
+  icon on each rule and a picture of a 60/40 mix, and Leaderboard silver and bronze ranks and a
+  live dot. Motion that repeats stays on Home's first screen, which has a Pause motion button.
 
 Clarity still matters more than decoration because this is a learning game: every number is
 labeled, color never carries meaning on its own, and the page needs no downloads except the
@@ -124,7 +134,9 @@ leaderboard.
 - **Chosen `#f4fbe6`** is the pale lime fill of a picked goal or note card and the "You" row in
   Other paths.
 
-### Late-1990s pieces (game page only)
+### Late-1990s pieces (mostly the game page)
+- Home borrows a few: the ticker with the 1997 closing numbers, a paper clipping of the first
+  bulletin, the window title bar on the example card and on "Results 1998", and pixel icons.
 - **Paper `#fffdf7`** is the bulletin, the notes box and the story outcome in the results, with
   **`#e6e0d2`** and **`#ddd6c6`** hairlines and a dashed **`#a89c7c`** border around a note
   next to an investment.
@@ -143,6 +155,12 @@ leaderboard.
 - **Loss:** dark red `#9b1c1c` text on `#fdecea`. The loss card has a 6px `#b3261e` left line.
 - **Numbers in tables:** `#1b6e2a` for gains and `#b3261e` for losses.
 - Every gain or loss also has a sign, an amount and words, so color is never the only signal.
+
+### Podium and live dot (Leaderboard)
+- First place keeps the lime circle. Second place is silver `#c3cad6` and third bronze `#e0a872`,
+  both with ink numbers (10.6:1 and 8.3:1). The rank number is always there, so the color is
+  never the only signal.
+- While the boards load fine, the status line starts with a 9px green `#1b6e2a` dot.
 
 ### Disabled
 A disabled main button turns `#d5dae2` with `#4a5568` text (5.4:1).
@@ -169,8 +187,10 @@ the gold and blue squares of the gain confetti.
 "Avenir Next" (Mac), "Segoe UI" (Windows), then `system-ui` and Arial. The late-1990s pieces add
 two fonts that are already on almost every computer, so nothing downloads:
 - **"Courier New"** for the ticker, window title bars ("portfolio_1998.exe"), chart labels,
-  event dates and the ticker's Pause button.
-- **Georgia** for the bulletin masthead, story headlines and "Your notes from the bulletin".
+  event dates, the ticker's Pause button, Home's Pause motion button and the words on the
+  bubbles.
+- **Georgia** for the bulletin masthead, story headlines, "Your notes from the bulletin" and the
+  clippings on Home.
 
 ### Hierarchy
 | Use | Size |
@@ -198,10 +218,15 @@ two fonts that are already on almost every computer, so nothing downloads:
 The site has four pages that share `style.css` and the same header:
 | Page | File | What is on it |
 |---|---|---|
-| Home | `index.html` | The first screen only |
-| How to play | `how-to-play.html` | A note on real history, eight rules, "The six investments" (built from `history.js` and `icons.js`) and "What is a mix?" |
+| Home | `index.html` | The ticker, the first screen, "How one year works", "Three ways to play", four achievements and a last call to play. It loads `icons.js` and `decor.js` |
+| How to play | `how-to-play.html` | Floating tiles by the heading, a note on real history, eight rules (each with an icon), "The six investments" (built from `history.js` and `icons.js`) and "What is a mix?" with a 60/40 picture. It also loads `decor.js` |
 | Play | `play.html` | The game. It loads `history.js` (the data), `icons.js` (the pixel icons), `leaderboard.js` and `script.js` |
-| Leaderboard | `leaderboard.html` | Three prize boards, one per mode, and a closed section with the earlier fictional runs. It loads only `leaderboard.js` |
+| Leaderboard | `leaderboard.html` | Floating tiles by the heading, three prize boards, one per mode, and a closed section with the earlier fictional runs. It loads `leaderboard.js`, `icons.js` and `decor.js` |
+
+`decor.js` draws the pixel tiles (`data-icon`), moves them a little with the mouse, pops the
+bubbles, runs the Pause motion button and slides Home's sections in as they scroll into view.
+Every page ends with the same white footer: the logo, "A student project for the IMA Show at NYU
+Shanghai. Pretend money only, not financial advice." and a "Data sources" link to `SOURCES.md`.
 
 Inside Play, each screen asks for one decision and has one main button: name, mode, goal (1998
 only), then for each year the bulletin, "Where will you put your $100,000?", "Which note guided
@@ -213,16 +238,38 @@ play, Play, Leaderboard) on the right, inside a 1040px row. The current page's l
 pill behind it and bold text (`aria-current="page"`).
 
 ### First screen
-- At least the height of the screen (minus the header), so it stands alone.
-- Two columns in a 1040px row. On the left: the label, heading, paragraph, the "Start the game"
-  button with a white "How to play" link beside it, and four facts ($100,000, 5 real years, 6
-  investments, 20 news stories). On the right: the "January 1998 example mix" card with a
-  stacked bar and its four slices.
-- The columns wrap into one on narrow screens. On phones the four facts form a 2-by-2 grid.
+- Under the ticker, at least the height of the screen (minus the header), so it stands alone.
+- Two columns in a 1040px row. On the left: the label, heading ("$100,000." has a thin lime line
+  under it), paragraph, the "Start the game" button with a white "How to play" link beside it,
+  and four facts ($100,000, 5 real years, 6 investments, 20 news stories). On the right: a paper
+  clipping of the first bulletin, tilted 6 degrees, behind the "January 1998 example mix" card
+  (a window title bar, the value, a stacked bar and its four slices).
+- Around the card float four pixel tiles (computer, capitol, gold bars, piggy bank) and two gold
+  coins. Behind everything rise six bubbles with dot-com words: .com, www, IPO, Y2K, e-mail and
+  online. They stay out of the words: one in the left margin, one in the gap between the
+  columns, four behind and around the picture.
+- At the bottom: a "See how a year works" link under the words and the Pause motion button on
+  the right.
+- The columns wrap into one at about 900px. From 940px down there are only three bubbles and
+  they carry no words; on phones the side tiles are hidden and the four facts form a 2-by-2 grid.
+
+### Home sections
+- **How one year works:** three cards, each with a small picture on a dotted panel and a numbered
+  step: a bulletin clipping with a "Kept" tag ("Gold slumps 21% to $290 an ounce", a real 1998
+  headline from the game), a Tech stocks slider at 20% = $20,000, and a "Results 1998" window
+  that shows "$100,000 → ?".
+- **Three ways to play:** the three modes with the same level bars and words as the mode cards
+  in the game.
+- **Achievements:** four of the seven, the ones that are not about profit, with their pixel
+  icons and the game's own wording.
+- **Last call:** a dark ink box with the grid, "Friday, January 2, 1998", "Internet shares are
+  drawing crowds. Where will you put your $100,000?", the main button and a leaderboard link,
+  and three pixel tiles on the right (hidden from 980px down).
 
 ### Page headings
 How to play and Leaderboard start with a small uppercase label in muted grey above the 34px
-heading. Each game screen starts with a dark step card instead (see Components).
+heading, with three floating pixel tiles to the right of it (two smaller ones from 980px down).
+Each game screen starts with a dark step card instead (see Components).
 
 ### Game area
 - `main` is centered, `max-width: 1000px`, with 60px padding on top and bottom.
@@ -232,13 +279,16 @@ heading. Each game screen starts with a dark step card instead (see Components).
   money bar pinned to the bottom of the screen.
 
 ### Responsive behavior
-- One media query for phones (600px and narrower).
+- Media queries at 980px (smaller tiles by the page headings, none in Home's last box), 940px
+  (three plain bubbles on Home) and 600px (phones).
 - The page never scrolls sideways. Wide tables scroll inside their own box (`.table-wrap`); the
   five-year recap has three columns so it fits a 360px phone.
 - On phones: the menu links get smaller padding, the main buttons are full width, the money bar
   stays compact at the bottom, and an investment's explanation uses the whole card width beside
   its icon.
-- Checked at 1280px desktop and at 390px and 360px phone widths.
+- Checked at 1280px desktop and at 390px and 360px phone widths. The floating objects are also
+  checked at 1024, 960, 920, 900 and 768px: they never cover words, and no bubble with a word
+  rises through a line of text.
 
 ## Elevation and depth
 - Plain cards: a 1px `#e1e6ee` border and a very light shadow,
@@ -248,17 +298,22 @@ heading. Each game screen starts with a dark step card instead (see Components).
 - Late-1990s boxes (the bulletin, the notes box, the result windows): a 2px ink border and a hard
   `4px 4px 0` ink shadow with no blur. A new achievement gets a smaller `3px 3px 0` one.
 - Money bar: `0 -6px 20px rgba(14, 26, 43, 0.12)`, so it reads as sitting above the cards.
-- Example-mix card on the first screen: `0 30px 60px rgba(0, 0, 0, 0.35)`.
+- Example-mix card on the first screen: `0 30px 60px rgba(0, 0, 0, 0.45)`. The clipping behind
+  it: `0 18px 40px rgba(0, 0, 0, 0.4)`.
+- Floating tiles on Home: `0 14px 30px rgba(0, 0, 0, 0.35)`. On the light pages they add a 1px
+  `#e1e6ee` border and a lighter `0 10px 24px rgba(14, 26, 43, 0.14)`.
 
 ## Shapes
 | Radius | Used on |
 |---|---|
 | fully round (`999px`) | buttons, menu links, Keep this story, "In 1997" chips, the gain or loss label, tags |
-| 16px | step cards, the example-mix card |
-| 12px | plain cards: rules, mode cards, goal and note cards, investment cards, result cards, the money bar's top corners |
+| 16px | step cards, Home's last call box |
+| 14px | floating tiles |
+| 12px | plain cards: rules, mode cards, goal and note cards, investment cards, result cards, the money bar's top corners, the example-mix card, Home's step cards, the 60/40 picture |
 | 8px to 10px | notes next to investments, the fee note, number boxes, achievement badges, icon boxes |
 | 6px | windows, year steps, the hint text |
-| 4px | the bulletin, the notes box, the ticker's Pause button |
+| 4px | the bulletin, the notes box, the ticker's Pause button, the Pause motion button |
+| 3px | the clipping on Home |
 | square | block bars, mix strips and the pixel chart, on purpose |
 
 ## Components
@@ -277,7 +332,9 @@ close:" in lime, then the S&P 500, Nasdaq-100, gold, the 10-year Treasury yield,
 inflation, each with its change. It scrolls slowly (two copies, 50 seconds a loop) and has a
 Pause button. On the results it switches to the new year-end numbers with one flash. Screen
 readers get a plain text copy; the moving copy is hidden from them. With reduced motion it is one
-still line that can be swiped sideways. It is hidden on the name, mode and goal screens.
+still line that can be swiped sideways. It is hidden on the name, mode and goal screens. Home
+has the same strip with the 1997 closing numbers from `history.js`; there the Pause motion button
+stops it.
 
 ### Year steps and status line
 Five pills, 1998 to 2002: finished years lime, the current year ink with white text, later years
@@ -346,15 +403,32 @@ Year-end values are points on a line, the $100,000 start is a dashed line, and a
 it says what the colors mean.
 
 ### Pixel icons
-Eleven drawings in `icons.js` on a 16-by-16 grid, one SVG rectangle per pixel with
+Thirteen drawings in `icons.js` on a 16-by-16 grid, one SVG rectangle per pixel with
 `shape-rendering="crispEdges"`, shown at 14px to 56px. They are hidden from screen readers
-because every icon sits next to its name.
+because every icon sits next to its name or is only decoration. The newspaper and the gold coin
+were added for the floating tiles; the other eleven are the six investments, the goals and
+achievements, and the bookmark on Keep this story.
+
+### Floating objects
+- **Tile (`.float-tile`):** a 62px white square with 14px corners, tilted 4 degrees, holding a
+  40px pixel icon (48px and 30px on phones). `data-depth` says how far it moves with the mouse.
+- **Coin (`.float-coin`):** the gold coin icon on its own, spinning slowly.
+- **Bubble (`.bubble`):** a clear soap film (a thin ring with a shine in its top left) with a
+  word in Courier New, 54px to 88px. Clicking pops it into eight pixels; it comes back whole on
+  its next trip up.
+- All of them are hidden from screen readers and skipped by the keyboard. None gets in the way of
+  a click: the tiles let clicks through, and the bubbles pass behind the words and buttons.
+
+### Footer
+A white strip with a 1px `#e1e6ee` top line and 14px muted text: the logo and name, the student
+project line and the "Data sources" link. It stacks on phones.
 
 ### Leaderboard
 - Three dark ink panels side by side (`minmax(290px, 1fr)`), one per mode, so the page reads well
   on a big screen at the booth. They stack on phones.
 - Each row: a round rank, the name, and the final value in bold with the change from $100,000
-  under it. First place has a lime circle. The name used on this device has a small "You" pill.
+  under it. First place has a lime circle, second silver and third bronze. The name used on this
+  device has a small "You" pill. A green dot before "Updated at ..." pulses once at each refresh.
 - The earlier fictional runs sit in a closed section in lighter `#3b4658` panels. An empty one
   says "No scores in this mode."
 - On the final screen, a white box says where the score went ("Saved, Alex. You are number 2 of
@@ -367,7 +441,19 @@ because every icon sits next to its name.
   when clicked (0.12s).
 - Each game screen fades up (0.4s). Mode cards, stories and investment cards arrive one after
   another, 0.07s apart.
-- The ticker scrolls and has a Pause button. It is the only animation that repeats.
+- The ticker scrolls and has a Pause button. Apart from Home's first screen, it is the only
+  animation that repeats.
+- Home's first screen: the bubbles rise slowly (19 to 26 seconds a trip) and sway; the tiles bob
+  (6 to 9 seconds a loop) and the coins spin (4 seconds). Popping a bubble takes 0.25s and its
+  pixels fly for 0.5s. Because this repeats, the Pause motion button stops all of it and the
+  ticker; the choice is remembered on the device (`localStorage`, key `atlasMotion`).
+- With a mouse, the floating objects shift away from the pointer by up to half their depth (at
+  most 20px), so they seem to sit at different distances. Not on touch screens and not while
+  paused.
+- Elsewhere the floating tiles drift in (0.8s), bob once (3.6s) and stay still, so they settle in
+  under 5 seconds. In Home's last box they wait until the box scrolls into view.
+- Home's sections slide up and fade in as they scroll into view (0.6s, 0.1s apart), and the small
+  pictures act out their meaning once: the slider glides to 20%, the Kept tag and the "?" pop.
 - Keeping a story pops its bookmark (0.35s). The mix strip glides to new widths (0.2s). Jumping
   from a note to its investment makes that card glow once (1.2s).
 - Results: the portfolio counts from the start value to the end value (1.1s) and the block bars
@@ -375,7 +461,8 @@ because every icon sits next to its name.
   once. New achievements pop in after the count.
 - Final screen: the four stat cards arrive one after another.
 - With reduced motion all of this is off: the count shows the end value at once, the ticker
-  stands still and there is no confetti.
+  stands still and there is no confetti. Home shows no bubbles and no Pause motion button, the
+  tiles and coins stand still and ignore the mouse, and every section is simply there.
 
 ### Focus
 Browser-default focus outlines on every control. Only the places the game moves focus to on its
@@ -385,13 +472,15 @@ own (the step titles, which have `tabindex="-1"`) hide the outline.
 
 ### Do
 - Keep one system: lime main buttons, ink outline buttons, white 12px cards with a 1px border.
-  Use the late-1990s pieces only on the game page.
+  The late-1990s pieces belong to the game page; Home may borrow a few, and How to play and
+  Leaderboard get only floating tiles and icons.
 - Use ink for dark areas and lime only as the accent.
 - Date every story and put its source behind a tap. Show only what was known on the bulletin's
   date, and reveal returns only after the player locks in.
 - Pair every color with words, such as a name, a percentage, a year or a sign.
 - Check new screens at desktop and phone widths (360px and up), with the keyboard, and with
   reduced motion.
+- Keep floating objects in empty space: next to headings or around pictures, never over words.
 
 ### Don't
 - Don't use emojis.
@@ -399,8 +488,9 @@ own (the step titles, which have `tabindex="-1"`) hide the outline.
 - Don't add web fonts, photos or icon libraries. New icons are drawn in `icons.js`.
 - Don't add a new color without a reason and a contrast check.
 - Don't use an asset color to mean anything other than its investment.
-- Don't add animations that repeat (the ticker is the one exception, with a Pause button) or
-  that ignore reduced motion.
+- Don't add animations that repeat, except the ticker (with its Pause button) and Home's first
+  screen (with the Pause motion button), and never ones that ignore reduced motion.
+- Don't give the bubbles words where they would rise through text.
 - Don't put a dark grid look on the inner pages.
 - Don't copy another company's look.
 
@@ -417,3 +507,5 @@ numbers; no emojis.
 - "Add a Reset button next to Lock in. Use `.button-small`."
 - "Add an icon for real estate. Draw it in `icons.js` on the 16-by-16 grid and give it a palette
   from the existing colors."
+- "Add a floating tile next to a heading. Use a `span.float-tile.float-settle` with `data-icon`
+  and `data-depth` inside `.page-floaters`, and check that it never covers words."

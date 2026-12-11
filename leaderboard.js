@@ -192,8 +192,14 @@ async function refreshBoards() {
       drawBoard("board-" + mode, await loadBoard(prizeFolder, mode));
     }
     status.textContent = "Updated at " + new Date().toLocaleTimeString() + ". Refreshes every 15 seconds.";
+    // A green dot shows the boards are live; it pulses once at every refresh (style.css)
+    status.classList.add("status-live");
+    status.classList.remove("status-live-pulse");
+    void status.offsetWidth;            // restart the pulse animation
+    status.classList.add("status-live-pulse");
   } catch (error) {
     status.textContent = "Could not load the leaderboard. Check the internet connection. It will try again in 15 seconds.";
+    status.classList.remove("status-live", "status-live-pulse");
   }
 }
 

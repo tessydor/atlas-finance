@@ -2,6 +2,31 @@
 
 Real changes to Atlas Finance, newest first.
 
+## A livelier site: floating objects and a fuller Home (2026-12-11)
+
+**Home**
+- Home is now a full page instead of the first screen only. Under the header runs the market ticker with the numbers at the 1997 close, the same values the 1998 bulletin uses in `history.js`.
+- The first screen gained a tilted clipping of the first bulletin ("Internet shares draw crowds as Amazon.com goes public"), a window title bar on the "January 1998 example mix" card, a lime line under "$100,000.", four floating pixel tiles, two spinning gold coins, and six dot-com bubbles (.com, www, IPO, Y2K, e-mail, online) that rise slowly behind everything. Clicking a bubble pops it.
+- New sections under it: "How one year works" (three cards whose small pictures act out each step), "Three ways to play" (the words and level bars of the game's mode cards), four of the seven achievements in the game's own words, and a last call to play.
+- With a mouse, the floating objects move a little with the pointer, so they seem to sit at different depths.
+- A "Pause motion" button stops the bubbles, tiles, coins and ticker, and the choice is remembered on the device. With reduced motion nothing moves, there are no bubbles and every section is simply there.
+
+**Other pages**
+- How to play: floating tiles by the heading, an icon on each of the eight rules, and a picture of the 60% bonds / 40% gold example under "What is a mix?".
+- Leaderboard: floating tiles by the heading, silver and bronze circles for second and third place, and a green dot before "Updated at ..." that pulses once at each refresh (it goes away if the boards cannot load).
+- Every page ends with a footer: "A student project for the IMA Show at NYU Shanghai. Pretend money only, not financial advice." and a "Data sources" link to `SOURCES.md`.
+- The floating tiles on these pages drift in and settle within five seconds. Only Home's first screen keeps moving.
+
+**Code**
+- New file `decor.js` (113 lines): it draws the pixel tiles, moves them with the mouse, pops the bubbles, runs the Pause motion button and slides Home's sections in as they scroll into view.
+- Two new pixel icons in `icons.js`, a newspaper and a gold coin (13 in all).
+- File links now carry `?v=5`. The game itself did not change.
+
+**Checks (automated only, no user testing yet)**
+- A script drove headless Chrome over all four pages at 1280, 1024, 960, 920, 900, 768, 390 and 360px and ran 100 checks: no page scrolls sideways, no floating object covers words, no bubble with a word rises through a line of text, a clicked bubble pops and comes back on its next trip, Pause motion stops everything and is remembered after a reload, reduced motion keeps everything still, the keyboard skips the decorations, every rule has its own icon, and the leaderboard shows the live dot and the three podium colors. The bubble check was confirmed to fail on the earlier bubble positions.
+- The checks found three problems, fixed before this version: all eight rule icons had landed in the first rule; between about 900 and 940px wide, bubbles with words would have risen behind the text; and the "See how a year works" link sat where a bubble rises, so it moved under the text.
+- The game's 68 checks from the previous version still pass, and the ticker numbers, headlines, counts, mode texts and achievement texts on Home were compared with `history.js`, `script.js` and `play.html`.
+
 ## Real history: the dot-com years (2026-12-11)
 
 **The setting**

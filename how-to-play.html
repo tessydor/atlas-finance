@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How to play - Atlas Finance</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -22,7 +22,13 @@
   </header>
 
   <main>
-    <section class="page-intro">
+    <section class="page-intro page-top float-zone">
+      <!-- Floating pixel tiles next to the heading. They drift in, settle, and move a little with the mouse. -->
+      <div class="page-floaters" aria-hidden="true">
+        <span class="float-tile float-settle" data-icon="newspaper" data-depth="18" style="top: 0; right: 0;"></span>
+        <span class="float-tile float-settle" data-icon="piggy" data-depth="28" style="bottom: 0; left: 0;"></span>
+        <span class="float-tile float-settle" data-icon="computer" data-depth="12" style="top: 30%; left: 40%;"></span>
+      </div>
       <p class="page-eyebrow">Before you start</p>
       <h2>How to play</h2>
       <p class="sample-note">
@@ -30,14 +36,14 @@
         from public sources linked in the game. Nothing here is financial advice, and past returns do not predict future ones.
       </p>
       <ul class="rules">
-        <li>You start with $100,000 of pretend money and play five real years, 1998 to 2002: the rise and fall of the dot-com bubble.</li>
-        <li>Before 1998 starts, choose a personal goal: Grow, Protect or Bounce back. The game judges it at the end.</li>
-        <li>Each year opens with a market bulletin dated that January. It only shows what investors could know that morning. Keep at least one story you think matters.</li>
-        <li>Then decide where your money goes. Move a slider for each of six investments until all your money is placed. The stories you kept stay next to the investment they are about.</li>
-        <li>Lock in to see that year's real returns, which investment moved your money most, and what happened to the stories you kept.</li>
-        <li>Returns are real historical returns in dollars, before inflation. Cash earns 0%, so it buys a little less when prices rise. Every year shows that year's inflation.</li>
-        <li>Your money carries over: each year starts from the balance the last year ended with. You can't add or take out money, and there are no taxes. Fees apply only in the Expert challenge.</li>
-        <li>Every number has a source. Tap "Source" on a story, or "What is this?" on an investment, to see where it comes from.</li>
+        <li><span class="rule-icon" data-icon="piggy" data-size="28" aria-hidden="true"></span>You start with $100,000 of pretend money and play five real years, 1998 to 2002: the rise and fall of the dot-com bubble.</li>
+        <li><span class="rule-icon" data-icon="sprout" data-size="28" aria-hidden="true"></span>Before 1998 starts, choose a personal goal: Grow, Protect or Bounce back. The game judges it at the end.</li>
+        <li><span class="rule-icon" data-icon="bookmark" data-size="28" aria-hidden="true"></span>Each year opens with a market bulletin dated that January. It only shows what investors could know that morning. Keep at least one story you think matters.</li>
+        <li><span class="rule-icon" data-icon="skyline" data-size="28" aria-hidden="true"></span>Then decide where your money goes. Move a slider for each of six investments until all your money is placed. The stories you kept stay next to the investment they are about.</li>
+        <li><span class="rule-icon" data-icon="medal" data-size="28" aria-hidden="true"></span>Lock in to see that year's real returns, which investment moved your money most, and what happened to the stories you kept.</li>
+        <li><span class="rule-icon" data-icon="bill" data-size="28" aria-hidden="true"></span>Returns are real historical returns in dollars, before inflation. Cash earns 0%, so it buys a little less when prices rise. Every year shows that year's inflation.</li>
+        <li><span class="rule-icon" data-icon="bounce" data-size="28" aria-hidden="true"></span>Your money carries over: each year starts from the balance the last year ended with. You can't add or take out money, and there are no taxes. Fees apply only in the Expert challenge.</li>
+        <li><span class="rule-icon" data-icon="newspaper" data-size="28" aria-hidden="true"></span>Every number has a source. Tap "Source" on a story, or "What is this?" on an investment, to see where it comes from.</li>
       </ul>
 
       <h3>The six investments</h3>
@@ -51,14 +57,34 @@
         becomes a bigger part of your money. Keeping the drifted shares is called holding. Going back to the percentages
         you chose is called rebalancing.
       </p>
+      <div class="mix-example">
+        <p class="mix-example-title">Example: 60% in bonds and 40% in gold</p>
+        <div class="mix-bar" aria-hidden="true">
+          <span style="width: 60%; background-color: #1a9e8f;"></span>
+          <span style="width: 40%; background-color: #d9a404;"></span>
+        </div>
+        <ul class="mix-example-list">
+          <li><span class="swatch" style="background-color: #1a9e8f;"></span>Government bonds <strong>60% = $60 of every $100</strong></li>
+          <li><span class="swatch" style="background-color: #d9a404;"></span>Gold <strong>40% = $40 of every $100</strong></li>
+        </ul>
+      </div>
 
       <a href="play.html" class="button">Start the game</a>
     </section>
   </main>
 
+  <!-- Bottom of every page -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand"><span class="logo-mark" aria-hidden="true"></span>Atlas Finance</p>
+      <p>A student project for the IMA Show at NYU Shanghai. Pretend money only, not financial advice.</p>
+      <p><a href="https://github.com/tessydor/atlas-finance/blob/main/SOURCES.md">Data sources</a></p>
+    </div>
+  </footer>
+
   <!-- The list of investments is built from history.js, so its words always match the game -->
-  <script src="history.js?v=4"></script>
-  <script src="icons.js?v=4"></script>
+  <script src="history.js?v=5"></script>
+  <script src="icons.js?v=5"></script>
   <script>
     let trackItems = "";
     for (const asset of marketAssets) {
@@ -66,6 +92,8 @@
     }
     document.getElementById("track-list").innerHTML = trackItems;
   </script>
+  <!-- decor.js draws the floating tiles and the rule icons -->
+  <script src="decor.js?v=5"></script>
 
 </body>
 </html>

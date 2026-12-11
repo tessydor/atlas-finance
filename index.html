@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Atlas Finance</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -21,12 +21,53 @@
     </div>
   </header>
 
-  <!-- First screen: what the game is, and an example of the mix you will build -->
-  <section class="hero">
+  <!-- A late-1990s market ticker with what investors knew on Friday, January 2, 1998.
+       These are the same numbers that open the first year of the game (history.js).
+       The moving copy is hidden from screen readers; the paragraph holds the same words for them. -->
+  <div class="ticker">
+    <p class="visually-hidden">Market ticker for Friday, January 2, 1998, at the 1997 close: S&amp;P 500 970.43, up 31.0%. Nasdaq-100 990.80, up 20.6%. Gold $290.20, down 21.4%. 10-year Treasury 5.75%. Fed rate 5.50%. Inflation 1.8% (Nov 1997).</p>
+    <div class="ticker-window" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-copy">
+          <span class="tick"><span class="tick-label">Jan 2, 1998 &middot; Markets at the 1997 close:</span></span>
+          <span class="tick">S&amp;P 500 970.43 <span class="tick-up">&#9650;31.0%</span></span>
+          <span class="tick">Nasdaq-100 990.80 <span class="tick-up">&#9650;20.6%</span></span>
+          <span class="tick">Gold $290.20 <span class="tick-down">&#9660;21.4%</span></span>
+          <span class="tick">10-yr Treasury 5.75%</span>
+          <span class="tick">Fed rate 5.50%</span>
+          <span class="tick">Inflation 1.8% (Nov 1997)</span>
+        </span>
+        <span class="ticker-copy ticker-copy-2">
+          <span class="tick"><span class="tick-label">Jan 2, 1998 &middot; Markets at the 1997 close:</span></span>
+          <span class="tick">S&amp;P 500 970.43 <span class="tick-up">&#9650;31.0%</span></span>
+          <span class="tick">Nasdaq-100 990.80 <span class="tick-up">&#9650;20.6%</span></span>
+          <span class="tick">Gold $290.20 <span class="tick-down">&#9660;21.4%</span></span>
+          <span class="tick">10-yr Treasury 5.75%</span>
+          <span class="tick">Fed rate 5.50%</span>
+          <span class="tick">Inflation 1.8% (Nov 1997)</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- First screen: what the game is, with floating objects from the game around it -->
+  <section class="hero float-zone">
+
+    <!-- Dot-com bubbles rise slowly behind everything. Click one to pop it.
+         Each one has its own speed and starting point here; their places are in style.css. -->
+    <div class="hero-bubbles" aria-hidden="true">
+      <span class="bubble-path" style="animation-duration: 19s; animation-delay: -2s;"><span class="bubble">.com</span></span>
+      <span class="bubble-path" style="animation-duration: 24s; animation-delay: -15s;"><span class="bubble bubble-small">www</span></span>
+      <span class="bubble-path" style="animation-duration: 21s; animation-delay: -8s;"><span class="bubble bubble-big">IPO</span></span>
+      <span class="bubble-path" style="animation-duration: 26s; animation-delay: -20s;"><span class="bubble bubble-small">Y2K</span></span>
+      <span class="bubble-path" style="animation-duration: 20s; animation-delay: -12s;"><span class="bubble">e-mail</span></span>
+      <span class="bubble-path" style="animation-duration: 23s; animation-delay: -5s;"><span class="bubble bubble-small">online</span></span>
+    </div>
+
     <div class="hero-inner">
       <div class="hero-text">
         <p class="eyebrow">A five-year investment learning game</p>
-        <h2>Five years. $100,000. Every call is yours.</h2>
+        <h2>Five years. <span class="marker">$100,000.</span> Every call is yours.</h2>
         <p>
           You start with $100,000 of pretend money and invest it through the real years 1998 to 2002,
           the rise and fall of the dot-com bubble. Each January you read that day's market news,
@@ -45,26 +86,161 @@
         </dl>
       </div>
 
-      <!-- A small picture of the game: the Year 1 example mix as one bar -->
-      <div class="hero-card">
-        <p class="hero-card-title">January 1998 example mix</p>
-        <p class="hero-card-value">$100,000.00</p>
-        <div class="mix-bar" aria-hidden="true">
-          <span style="width: 40%; background-color: #2a6fc4;"></span>
-          <span style="width: 30%; background-color: #1a9e8f;"></span>
-          <span style="width: 20%; background-color: #d9a404;"></span>
-          <span style="width: 10%; background-color: #d0522d;"></span>
+      <!-- A picture of the game: the first bulletin, the Year 1 example mix and floating pixel objects.
+           data-depth says how far an object moves with the mouse (decor.js). -->
+      <div class="hero-stage">
+        <div class="clipping" aria-hidden="true">
+          <p class="clipping-mast">The Market Bulletin</p>
+          <p class="clipping-date">Friday, January 2, 1998</p>
+          <p class="clipping-head">Internet shares draw crowds as Amazon.com goes public</p>
         </div>
-        <ul class="mix-list">
-          <li><span class="swatch" style="background-color: #2a6fc4;"></span>S&amp;P 500 fund <strong>40%</strong></li>
-          <li><span class="swatch" style="background-color: #1a9e8f;"></span>Government bonds <strong>30%</strong></li>
-          <li><span class="swatch" style="background-color: #d9a404;"></span>Gold <strong>20%</strong></li>
-          <li><span class="swatch" style="background-color: #d0522d;"></span>Tech stocks <strong>10%</strong></li>
-        </ul>
-        <p class="hero-card-note">Game example, not a recommendation.</p>
+
+        <div class="hero-card">
+          <div class="window-bar">January 1998 example mix<span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <div class="hero-card-body">
+            <p class="hero-card-value">$100,000.00</p>
+            <div class="mix-bar" aria-hidden="true">
+              <span style="width: 40%; background-color: #2a6fc4;"></span>
+              <span style="width: 30%; background-color: #1a9e8f;"></span>
+              <span style="width: 20%; background-color: #d9a404;"></span>
+              <span style="width: 10%; background-color: #d0522d;"></span>
+            </div>
+            <ul class="mix-list">
+              <li><span class="swatch" style="background-color: #2a6fc4;"></span>S&amp;P 500 fund <strong>40%</strong></li>
+              <li><span class="swatch" style="background-color: #1a9e8f;"></span>Government bonds <strong>30%</strong></li>
+              <li><span class="swatch" style="background-color: #d9a404;"></span>Gold <strong>20%</strong></li>
+              <li><span class="swatch" style="background-color: #d0522d;"></span>Tech stocks <strong>10%</strong></li>
+            </ul>
+            <p class="hero-card-note">Game example, not a recommendation.</p>
+          </div>
+        </div>
+
+        <span class="float-tile" data-icon="computer" data-depth="26" aria-hidden="true" style="top: 22px; right: 18px; animation-duration: 7s;"></span>
+        <span class="float-coin" data-icon="coin" data-size="36" data-depth="40" aria-hidden="true" style="top: 62px; right: 96px; animation-duration: 6s; animation-delay: -2s;"></span>
+        <span class="float-tile float-hide-phone" data-icon="capitol" data-depth="18" aria-hidden="true" style="top: 44%; left: 0; animation-duration: 9s; animation-delay: -5s;"></span>
+        <span class="float-tile float-hide-phone" data-icon="goldbars" data-depth="34" aria-hidden="true" style="top: 58%; right: -14px; animation-duration: 8.5s; animation-delay: -3s;"></span>
+        <span class="float-tile" data-icon="piggy" data-depth="30" aria-hidden="true" style="bottom: 0; left: 36px; animation-duration: 7.5s; animation-delay: -1.5s;"></span>
+        <span class="float-coin" data-icon="coin" data-size="28" data-depth="22" aria-hidden="true" style="bottom: 16px; right: 44px; animation-duration: 8s; animation-delay: -4s;"></span>
       </div>
     </div>
+
+    <a class="hero-scroll" href="#how">See how a year works</a>
+    <button type="button" id="motion-toggle" class="motion-toggle">Pause motion</button>
   </section>
+
+  <main class="home-main">
+
+    <!-- How one year works: three steps, each with a small picture of that screen -->
+    <section id="how" class="home-section">
+      <p class="page-eyebrow">How one year works</p>
+      <h2>Read the news. Place your money. See what really happened.</h2>
+      <p class="section-lead">Every round is one real January, from 1998 to 2002. You only see what investors could know that morning.</p>
+      <div class="how-grid">
+        <article class="how-card reveal">
+          <div class="how-art" aria-hidden="true">
+            <div class="mini-bulletin">
+              <p class="mini-mast">The Market Bulletin</p>
+              <p class="mini-date">Friday, January 2, 1998</p>
+              <p class="mini-head">Gold slumps 21% to $290 an ounce</p>
+              <span class="mini-kept">Kept</span>
+            </div>
+          </div>
+          <h3><span class="how-step">1</span>Read the January news</h3>
+          <p>Each year opens with that morning's market bulletin. Keep the stories you think will matter.</p>
+        </article>
+        <article class="how-card reveal">
+          <div class="how-art" aria-hidden="true">
+            <div class="mini-invest">
+              <div class="mini-asset"><span data-icon="computer" data-size="32"></span><strong>Tech stocks</strong><span class="mini-amount">20% = $20,000</span></div>
+              <div class="mini-slider"><span></span></div>
+              <p class="mini-left">$20,000 placed &middot; $80,000 left to place</p>
+            </div>
+          </div>
+          <h3><span class="how-step">2</span>Place your $100,000</h3>
+          <p>Move a slider for each of six investments. You always see the dollars and how much is left to place.</p>
+        </article>
+        <article class="how-card reveal">
+          <div class="how-art" aria-hidden="true">
+            <div class="mini-window">
+              <div class="window-bar">Results 1998<span class="window-dots"><i></i><i></i><i></i></span></div>
+              <div class="mini-window-body">
+                <p class="mini-count">$100,000 &rarr; <span class="mystery">?</span></p>
+                <p class="mini-note">The real returns appear after you lock in.</p>
+              </div>
+            </div>
+          </div>
+          <h3><span class="how-step">3</span>See what really happened</h3>
+          <p>Lock in to reveal that year's real returns and which investment moved your money most. Then the next January begins.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Three ways to play, with the same level bars as the mode cards in the game -->
+    <section class="home-section">
+      <p class="page-eyebrow">Three ways to play</p>
+      <h2>Never invested? Start with Learn and play.</h2>
+      <p class="section-lead">You choose the mode after you type your name. Each mode has its own leaderboard.</p>
+      <div class="home-modes">
+        <div class="home-mode reveal">
+          <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span></span><span></span></span>Beginner</span>
+          <strong>Learn and play</strong>
+          <p>One step at a time, hints that link the news to your choices, and a short lesson after each year.</p>
+        </div>
+        <div class="home-mode reveal">
+          <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span></span></span>Standard</span>
+          <strong>Just play</strong>
+          <p>Know the basics? Fewer explanations. Hints only if you tap for them.</p>
+        </div>
+        <div class="home-mode reveal">
+          <span class="mode-level"><span class="level-bars" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></span>Hard</span>
+          <strong>Expert challenge</strong>
+          <p>No hints, and moving money between investments costs 0.5% of the amount moved.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Achievements: most of them are not about profit -->
+    <section class="home-section">
+      <p class="page-eyebrow">Achievements</p>
+      <h2>Seven achievements. Four of them are not about profit.</h2>
+      <p class="section-lead">Protecting your money through a downturn counts as much as a big win.</p>
+      <ul class="home-badges">
+        <li class="reveal"><span class="badge-tile" data-icon="capitol" data-size="32" aria-hidden="true"></span><span><strong>Safe harbor</strong>Never fall more than 20% below your best year-end value so far.</span></li>
+        <li class="reveal"><span class="badge-tile" data-icon="shield" data-size="32" aria-hidden="true"></span><span><strong>Shock absorber</strong>In a year when the S&amp;P 500 fund loses money, lose less than half as much as it does, or gain.</span></li>
+        <li class="reveal"><span class="badge-tile" data-icon="medal" data-size="32" aria-hidden="true"></span><span><strong>Spread it out</strong>Hold at least four different investments (5% or more each) in one year.</span></li>
+        <li class="reveal"><span class="badge-tile" data-icon="bounce" data-size="32" aria-hidden="true"></span><span><strong>Bounce back</strong>Lose money in a year, then finish the game higher than where that year started.</span></li>
+      </ul>
+    </section>
+
+    <!-- The last call to play -->
+    <section class="home-cta float-zone reveal">
+      <div class="cta-floaters" aria-hidden="true">
+        <span class="float-tile float-settle float-hide-phone" data-icon="newspaper" data-depth="16" style="top: 26px; right: 150px;"></span>
+        <span class="float-tile float-settle" data-icon="computer" data-depth="26" style="top: 40px; right: 40px;"></span>
+        <span class="float-tile float-settle float-hide-phone" data-icon="goldbars" data-depth="20" style="bottom: 30px; right: 96px;"></span>
+      </div>
+      <p class="cta-eyebrow">Friday, January 2, 1998</p>
+      <h2>Internet shares are drawing crowds. Where will you put your $100,000?</h2>
+      <div class="hero-actions">
+        <a href="play.html" class="button">Start the game</a>
+        <a href="leaderboard.html" class="hero-link">See the leaderboard</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom of every page -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand"><span class="logo-mark" aria-hidden="true"></span>Atlas Finance</p>
+      <p>A student project for the IMA Show at NYU Shanghai. Pretend money only, not financial advice.</p>
+      <p><a href="https://github.com/tessydor/atlas-finance/blob/main/SOURCES.md">Data sources</a></p>
+    </div>
+  </footer>
+
+  <!-- icons.js draws the pixel pictures; decor.js makes the floating objects move -->
+  <script src="icons.js?v=5"></script>
+  <script src="decor.js?v=5"></script>
 
 </body>
 </html>

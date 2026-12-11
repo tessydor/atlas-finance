@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leaderboard - Atlas Finance</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -22,7 +22,13 @@
   </header>
 
   <main class="wide">
-    <section>
+    <section class="page-top float-zone">
+      <!-- Floating pixel tiles next to the heading. They drift in, settle, and move a little with the mouse. -->
+      <div class="page-floaters" aria-hidden="true">
+        <span class="float-tile float-settle" data-icon="medal" data-depth="18" style="top: 0; right: 0;"></span>
+        <span class="float-tile float-settle" data-icon="goldbars" data-depth="28" style="bottom: 0; left: 0;"></span>
+        <span class="float-tile float-settle" data-icon="coin" data-depth="12" style="top: 30%; left: 40%;"></span>
+      </div>
       <p class="page-eyebrow">IMA Show competition</p>
       <h2>Leaderboard</h2>
       <p class="board-intro">
@@ -72,8 +78,19 @@
     </section>
   </main>
 
-  <!-- leaderboard.js loads the scores from the online database -->
-  <script src="leaderboard.js?v=4"></script>
+  <!-- Bottom of every page -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand"><span class="logo-mark" aria-hidden="true"></span>Atlas Finance</p>
+      <p>A student project for the IMA Show at NYU Shanghai. Pretend money only, not financial advice.</p>
+      <p><a href="https://github.com/tessydor/atlas-finance/blob/main/SOURCES.md">Data sources</a></p>
+    </div>
+  </footer>
+
+  <!-- leaderboard.js loads the scores from the online database; icons.js and decor.js draw the floating tiles -->
+  <script src="leaderboard.js?v=5"></script>
+  <script src="icons.js?v=5"></script>
+  <script src="decor.js?v=5"></script>
 
 </body>
 </html>

@@ -233,6 +233,48 @@ const pixelArt = {
       "................",
       "................"
     ]
+  },
+  newspaper: {
+    palette: { k: "#1b2433", w: "#fffdf7", t: "#8a96a8", p: "#7fa8e0" },
+    rows: [
+      "................",
+      "..kkkkkkkkkkkk..",
+      "..kwwwwwwwwwwk..",
+      "..kwkkkkkkkkwk..",
+      "..kwwwwwwwwwwk..",
+      "..kwttttttttwk..",
+      "..kwwwwwwwwwwk..",
+      "..kwppppwtttwk..",
+      "..kwppppwwwwwk..",
+      "..kwppppwtttwk..",
+      "..kwwwwwwwwwwk..",
+      "..kwttttttttwk..",
+      "..kwwwwwwwwwwk..",
+      "..kwttttwtttwk..",
+      "..kkkkkkkkkkkk..",
+      "................"
+    ]
+  },
+  coin: {
+    palette: { k: "#1b2433", o: "#d9a404", y: "#ffd66e", d: "#8a6500" },
+    rows: [
+      "................",
+      ".....kkkkkk.....",
+      "...kkooooookk...",
+      "..koyyyyyyyyok..",
+      ".koyyyyddyyyyok.",
+      ".koyyddddddyyok.",
+      ".koyddyyyyyyyok.",
+      ".koyyddddddyyok.",
+      ".koyyyyyyyddyok.",
+      ".koyyddddddyyok.",
+      ".koyyyyddyyyyok.",
+      ".koyyyyyyyyyyok.",
+      "..kooooooooook..",
+      "...kkooooookk...",
+      ".....kkkkkk.....",
+      "................"
+    ]
   }
 };
 

@@ -268,29 +268,46 @@ th:first-child {
    Home: a dark first screen
    =================================================================== */
 
-/* A dark screen with a faint grid, like graph paper */
+/* A dark screen with a faint grid, like graph paper. The floating objects stay inside it. */
 .hero {
+  position: relative;
+  overflow: hidden;
   background-color: #0e1a2b;
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 48px 48px;
   color: #ffffff;
-  min-height: calc(100vh - 62px);
+  min-height: calc(100vh - 96px);
   display: flex;
   align-items: center;
   margin: 0;
-  padding: 50px 20px;
+  padding: 50px 20px 70px 20px;
   box-sizing: border-box;
 }
 
+/* The words and the picture sit above the bubbles. Clicks pass through the empty space
+   between them, so the bubbles behind can be popped. */
 .hero-inner {
+  position: relative;
+  z-index: 1;
   max-width: 1040px;
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 50px;
+  pointer-events: none;
+}
+
+.hero-text,
+.hero-stage {
+  pointer-events: auto;
+}
+
+/* "$100,000." in the heading gets a thin lime line under it */
+.marker {
+  background-image: linear-gradient(transparent 88%, #c6f16d 88%, #c6f16d 96%, transparent 96%);
 }
 
 .hero-text {
@@ -358,27 +375,83 @@ th:first-child {
   font-weight: bold;
 }
 
-/* The example card on the right */
-.hero-card {
-  flex: 1 1 300px;
-  max-width: 420px;
-  background-color: #16263d;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 16px;
-  padding: 25px;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+/* The right side: the first bulletin, the example card and floating pixel objects.
+   The padding leaves free space around the card for the floating objects. */
+.hero-stage {
+  position: relative;
+  flex: 1 1 360px;
+  max-width: 480px;
+  padding: 150px 56px 72px 72px;
+  box-sizing: border-box;
 }
 
-.hero-card-title {
-  color: #a3adbd;
-  font-size: 14px;
+/* A newspaper clipping of the first bulletin, peeking out from behind the card */
+.clipping {
+  position: absolute;
+  top: 6px;
+  left: 4px;
+  z-index: 1;
+  width: 262px;
+  box-sizing: border-box;
+  padding: 12px 14px 44px 14px;
+  background-color: #fffdf7;
+  color: #1b2433;
+  font-family: Georgia, "Times New Roman", serif;
+  border-radius: 3px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  transform: rotate(-6deg);
+}
+
+.clipping-mast {
   margin: 0;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #1b2433;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.clipping-date {
+  margin: 4px 0 8px 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ddd6c6;
+  color: #5b6678;
+  font-size: 11px;
+  text-align: center;
+}
+
+.clipping-head {
+  margin: 0;
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.15;
+}
+
+/* The example card looks like a late-1990s program window */
+.hero-card {
+  position: relative;
+  z-index: 2;
+  background-color: #16263d;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+}
+
+.hero-card .window-bar {
+  padding: 6px 10px;
+}
+
+.hero-card-body {
+  padding: 18px 22px 20px 22px;
 }
 
 .hero-card-value {
   font-size: 34px;
   font-weight: bold;
-  margin: 0 0 20px 0;
+  margin: 0 0 18px 0;
 }
 
 .mix-bar {
@@ -418,6 +491,644 @@ th:first-child {
   margin: 15px 0 0 0;
 }
 
+/* A quiet link at the bottom of the first screen to the sections below */
+.hero-scroll {
+  position: absolute;
+  left: max(20px, calc(50% - 520px));   /* lined up with the words above it, where no bubble with a label passes */
+  bottom: 18px;
+  z-index: 2;
+  color: #a3adbd;
+  font-size: 14px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hero-scroll::after {
+  content: " \2193";
+}
+
+.hero-scroll:hover {
+  color: #c6f16d;
+}
+
+/* Stops everything that floats on Home. Only shown when motion is allowed (see Animations). */
+.motion-toggle {
+  display: none;
+  position: absolute;
+  right: 20px;
+  bottom: 14px;
+  z-index: 3;
+  background-color: #0e1a2b;   /* solid, so a bubble passing behind it never shows through its words */
+  color: #c6f16d;
+  border: 1px solid #c6f16d;
+  border-radius: 4px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+
+.motion-toggle:hover {
+  background-color: #c6f16d;
+  color: #0e1a2b;
+}
+
+/* ===================================================================
+   Floating objects (2026-12-11): pixel icons on small tiles, spinning
+   coins and dot-com bubbles. They are decoration only, so screen readers
+   skip them (aria-hidden) and clicks pass through them. With reduced
+   motion they stand still, and the bubbles are not shown.
+   =================================================================== */
+
+.float-tile {
+  position: absolute;
+  z-index: 3;
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+  transform: rotate(-4deg);
+  pointer-events: none;
+  transition: translate 0.5s ease-out;
+}
+
+.float-coin {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.35));
+  transition: translate 0.5s ease-out;
+}
+
+/* The bubbles rise behind the words. Each .bubble-path is an invisible column as tall as the
+   first screen; it moves up, carrying its bubble from below the bottom edge to above the top. */
+.hero-bubbles {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bubble-path {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+}
+
+/* Places measured from the middle of the screen, so on a computer the bubbles stay out of the
+   words on the left: one in the left margin, one in the gap between the two columns, the rest
+   behind and around the picture */
+.bubble-path:nth-child(1) { left: calc(50% - 640px); }
+.bubble-path:nth-child(2) { left: calc(50% + 20px); }
+.bubble-path:nth-child(3) { left: calc(50% + 130px); }
+.bubble-path:nth-child(4) { left: calc(50% + 300px); }
+.bubble-path:nth-child(5) { left: calc(50% + 440px); }
+.bubble-path:nth-child(6) { left: calc(50% + 560px); }
+
+.bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The soap film: a thin ring with a shine in its top left */
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background-image: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.07) 22%, rgba(42, 111, 196, 0.12) 62%, rgba(198, 241, 109, 0.2));
+}
+
+/* Eight pixels that fly out when a bubble pops */
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  opacity: 0;
+  box-shadow:
+    0 -30px 0 #c6f16d, 21px -21px 0 #ffffff, 30px 0 0 #c6f16d, 21px 21px 0 #ffffff,
+    0 30px 0 #c6f16d, -21px 21px 0 #ffffff, -30px 0 0 #c6f16d, -21px -21px 0 #ffffff;
+}
+
+.bubble-small {
+  width: 54px;
+  height: 54px;
+  font-size: 12px;
+}
+
+.bubble-big {
+  width: 88px;
+  height: 88px;
+  font-size: 16px;
+}
+
+.bubble-popped {
+  color: transparent;
+  pointer-events: none;
+}
+
+/* ===================================================================
+   Home: below the first screen
+   =================================================================== */
+
+main.home-main {
+  max-width: 1040px;
+  padding-top: 70px;
+}
+
+.home-section {
+  margin-bottom: 70px;
+}
+
+.home-section > h2 {
+  max-width: 680px;
+}
+
+.section-lead {
+  max-width: 640px;
+  color: #3b4658;
+  font-size: 17px;
+  margin: -6px 0 24px 0;
+}
+
+/* How one year works: three cards, each with a small picture of that screen of the game */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 16px;
+}
+
+.how-card {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 16px 16px 20px 16px;
+  box-shadow: 0 1px 2px rgba(14, 26, 43, 0.06);
+}
+
+/* The picture area has small dots, like the paper of an old chart book */
+.how-art {
+  height: 176px;
+  margin-bottom: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: #eef2f7;
+  background-image: radial-gradient(#d5dbe5 1px, transparent 1px);
+  background-size: 14px 14px;
+  overflow: hidden;
+}
+
+.how-card h3 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 6px 0;
+  font-size: 19px;
+}
+
+.how-card p {
+  margin: 0;
+  color: #3b4658;
+  font-size: 15px;
+}
+
+.how-step {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-right: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0e1a2b;
+  color: #c6f16d;
+  font-size: 13px;
+}
+
+/* Picture 1: a tiny bulletin with a "Kept" tag */
+.mini-bulletin {
+  position: relative;
+  width: 100%;
+  max-width: 230px;
+  box-sizing: border-box;
+  padding: 10px 12px 12px 12px;
+  background-color: #fffdf7;
+  border: 2px solid #0e1a2b;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #0e1a2b;
+  font-family: Georgia, "Times New Roman", serif;
+  transform: rotate(-2deg);
+}
+
+.mini-mast {
+  margin: 0;
+  padding-bottom: 3px;
+  border-bottom: 2px solid #1b2433;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mini-date {
+  margin: 3px 0 6px 0;
+  color: #5b6678;
+  font-size: 10px;
+  text-align: center;
+}
+
+.how-card .mini-head {
+  margin: 0;
+  color: #1b2433;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.mini-kept {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  padding: 2px 10px;
+  background-color: #c6f16d;
+  color: #0e1a2b;
+  border: 2px solid #0e1a2b;
+  border-radius: 999px;
+  font-family: "Avenir Next", "Segoe UI", system-ui, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  transform: rotate(6deg);
+}
+
+/* Picture 2: a tiny investment card with its slider at 20% */
+.mini-invest {
+  width: 100%;
+  max-width: 240px;
+  box-sizing: border-box;
+  padding: 12px;
+  background-color: #ffffff;
+  border: 2px solid #0e1a2b;
+  border-radius: 10px;
+}
+
+.mini-asset {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.mini-asset strong {
+  flex: 1;
+}
+
+.mini-amount {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-slider {
+  position: relative;
+  height: 8px;
+  margin: 14px 0 12px 0;
+  border-radius: 999px;
+  background-color: #e1e6ee;
+}
+
+.mini-slider span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 20%;
+  border-radius: 999px;
+  background-color: #d0522d;
+}
+
+/* The slider's handle */
+.mini-slider span::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #0e1a2b;
+}
+
+.how-card .mini-left {
+  margin: 0;
+  color: #3b4658;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Picture 3: a tiny result window with a question mark */
+.mini-window {
+  width: 100%;
+  max-width: 230px;
+  background-color: #ffffff;
+  border: 2px solid #0e1a2b;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 #0e1a2b;
+  overflow: hidden;
+}
+
+.mini-window-body {
+  padding: 14px 12px;
+  text-align: center;
+}
+
+.how-card .mini-count {
+  margin: 0;
+  color: #1b2433;
+  font-size: 22px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.mystery {
+  display: inline-block;
+  min-width: 18px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background-color: #c6f16d;
+  color: #0e1a2b;
+}
+
+.how-card .mini-note {
+  margin: 6px 0 0 0;
+  color: #5b6678;
+  font-size: 12px;
+  text-wrap: balance;   /* spreads the words evenly, so no single word is left alone on the last line */
+}
+
+/* Three ways to play: the same level bars as the mode cards in the game */
+.home-modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.home-mode {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.home-mode .mode-level {
+  margin-bottom: 10px;
+}
+
+.home-mode strong {
+  display: block;
+  color: #0e1a2b;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.home-mode p {
+  margin: 0;
+  color: #3b4658;
+  font-size: 15px;
+}
+
+/* Achievements that are not about profit */
+.home-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.home-badges li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 15px;
+  color: #3b4658;
+}
+
+.home-badges strong {
+  display: block;
+  color: #1b2433;
+}
+
+.badge-tile {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background-color: #f4fbe6;
+  border: 1px solid #e1e6ee;
+}
+
+/* The last call to play: a dark card like the cards at the top of each game screen */
+.home-cta {
+  position: relative;
+  overflow: hidden;
+  background-color: #0e1a2b;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 44px 40px;
+  margin-bottom: 0;
+}
+
+.cta-eyebrow {
+  margin: 0 0 10px 0;
+  color: #c6f16d;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-cta h2 {
+  position: relative;
+  z-index: 4;
+  max-width: 580px;
+  margin: 0 0 24px 0;
+  font-size: 34px;
+}
+
+.home-cta .hero-actions {
+  position: relative;
+  z-index: 4;
+}
+
+.cta-floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ===================================================================
+   Footer on every page
+   =================================================================== */
+
+.site-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #e1e6ee;
+  padding: 24px 20px;
+  color: #5b6678;
+  font-size: 14px;
+}
+
+.footer-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 30px;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  color: #1b2433;
+  font-weight: bold;
+}
+
+.footer-brand .logo-mark {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 3px #c6f16d, inset 0 0 0 6px #0e1a2b;
+  margin-right: 8px;
+}
+
+.site-footer a {
+  color: #1b2433;
+  font-weight: bold;
+  text-underline-offset: 3px;
+}
+
+/* ===================================================================
+   How to play and Leaderboard: a few floating pixel tiles next to the
+   page heading. They drift in and settle within five seconds, and on a
+   computer they move a little with the mouse.
+   =================================================================== */
+
+.page-top {
+  position: relative;
+}
+
+.page-floaters {
+  position: absolute;
+  top: -24px;
+  right: 0;
+  width: 220px;
+  height: 170px;
+  pointer-events: none;
+}
+
+.page-floaters .float-tile {
+  border: 1px solid #e1e6ee;
+  box-shadow: 0 10px 24px rgba(14, 26, 43, 0.14);
+}
+
+/* Each rule card on How to play has its icon in the top right corner (see .rules li) */
+.rule-icon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+
+/* How to play: the 60% bonds and 40% gold example under "What is a mix?" */
+.mix-example {
+  max-width: 520px;
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 0 0 30px 0;
+}
+
+.mix-example-title {
+  margin: 0 0 10px 0;
+  font-weight: bold;
+}
+
+.mix-example .mix-bar {
+  margin-bottom: 12px;
+}
+
+.mix-example-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+}
+
+.mix-example-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-top: 1px solid #e1e6ee;
+}
+
+.mix-example-list strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ===================================================================
    How to play: numbered cards
    =================================================================== */
@@ -433,11 +1144,12 @@ th:first-child {
 }
 
 .rules li {
+  position: relative;
   counter-increment: rule;
   background-color: #ffffff;
   border: 1px solid #e1e6ee;
   border-radius: 12px;
-  padding: 15px 18px;
+  padding: 15px 58px 15px 18px;
   font-size: 15px;
 }
 
@@ -541,10 +1253,32 @@ main.wide {
   color: #ffffff;
 }
 
-/* First place gets the lime circle */
+/* First place gets the lime circle, second a silver one and third a bronze one */
 .board-first .board-rank {
   background-color: #c6f16d;
   color: #0e1a2b;
+}
+
+.board-list li:nth-child(2) .board-rank {
+  background-color: #c3cad6;
+  color: #0e1a2b;
+}
+
+.board-list li:nth-child(3) .board-rank {
+  background-color: #e0a872;
+  color: #0e1a2b;
+}
+
+/* A green dot before "Updated at ...": the boards are live. It pulses once at each refresh. */
+.status-live::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background-color: #1b6e2a;
+  vertical-align: 1px;
 }
 
 .board-name {
@@ -2063,6 +2797,51 @@ main.play-main {
    Phones
    =================================================================== */
 
+/* Home's first screen becomes one column at about 900px (the exact width depends on the fonts).
+   Then the bubbles have to pass behind the words, so from 940px down there are only three
+   and they carry no labels (a label would mix with the words) */
+@media (max-width: 940px) {
+  .bubble-path:nth-child(1) { left: 2%; }
+  .bubble-path:nth-child(3) { left: 44%; }
+  .bubble-path:nth-child(5) { left: 78%; }
+
+  .bubble-path:nth-child(2),
+  .bubble-path:nth-child(4),
+  .bubble-path:nth-child(6) {
+    display: none;
+  }
+
+  .bubble {
+    color: transparent;
+  }
+}
+
+/* Narrower than a laptop: the floating tiles next to page headings get smaller and fewer,
+   so they never cover words, and the last card on Home has none */
+@media (max-width: 980px) {
+  .page-floaters {
+    top: -12px;
+    width: 112px;
+    height: 70px;
+  }
+
+  .page-floaters .float-tile {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .page-floaters .float-tile .pixel-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .page-floaters .float-tile:nth-child(3),
+  .cta-floaters {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
   /* The four menu links fit on one line */
   nav {
@@ -2156,6 +2935,67 @@ main.play-main {
   .mini-strip {
     width: 90px;
   }
+
+  /* Home on a phone: a smaller picture and fewer floating objects */
+  .hero {
+    padding: 36px 16px 64px 16px;
+  }
+
+  .hero-inner {
+    gap: 24px;
+  }
+
+  .hero-stage {
+    padding: 100px 12px 58px 22px;
+  }
+
+  .clipping {
+    width: 196px;
+    left: 0;
+  }
+
+  .clipping-head {
+    font-size: 15px;
+  }
+
+  .float-tile {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+
+  .float-tile .pixel-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .float-hide-phone {
+    display: none;
+  }
+
+  .hero-scroll {
+    left: 16px;
+  }
+
+  .motion-toggle {
+    right: 16px;
+  }
+
+  main.home-main {
+    padding-top: 50px;
+  }
+
+  .home-section {
+    margin-bottom: 50px;
+  }
+
+  .home-cta {
+    padding: 30px 20px;
+  }
+
+  .home-cta h2 {
+    font-size: 26px;
+  }
 }
 
 /* ===================================================================
@@ -2216,14 +3056,74 @@ main.play-main {
   100% { box-shadow: 0 0 0 5px rgba(198, 241, 109, 0); }
 }
 
+/* Floating objects bob up and down and tilt a little */
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+
+/* A tile drops in from above and settles */
+@keyframes float-in {
+  from { opacity: 0; transform: translateY(-28px) rotate(-14deg) scale(0.85); }
+  to { opacity: 1; transform: translateY(0) rotate(-4deg); }
+}
+
+/* A coin turns around and around */
+@keyframes coin-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+/* A bubble's column moves from one screen height down to just above the top */
+@keyframes bubble-rise {
+  0% { transform: translateY(100%); opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-16%); opacity: 0; }
+}
+
+/* The bubble sways from side to side as it rises */
+@keyframes bubble-sway {
+  from { transform: translateX(-10px) rotate(-6deg); }
+  to { transform: translateX(10px) rotate(6deg); }
+}
+
+/* A popped bubble: the film grows and vanishes, and its pixels fly out */
+@keyframes bubble-burst {
+  to { transform: scale(1.4); opacity: 0; }
+}
+
+@keyframes pixel-pop {
+  0% { opacity: 1; transform: scale(0.3); }
+  100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* The slider in the "Place your $100,000" picture moves from 0% to 20% */
+@keyframes slide-to-20 {
+  from { width: 0; }
+  to { width: 20%; }
+}
+
+/* The "Kept" tag lands on the tiny bulletin */
+@keyframes tag-pop {
+  from { opacity: 0; transform: rotate(6deg) scale(0.4); }
+  to { opacity: 1; transform: rotate(6deg) scale(1); }
+}
+
+/* The live dot on the leaderboard sends out one ring */
+@keyframes live-pulse {
+  from { box-shadow: 0 0 0 0 rgba(27, 110, 42, 0.55); }
+  to { box-shadow: 0 0 0 10px rgba(27, 110, 42, 0); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
 
   /* Home: the first screen slides in, the four numbers arrive one by one, the mix bar fills */
   .hero-text,
-  .hero-card {
+  .hero-stage {
     animation: rise 0.7s ease-out both;
   }
-  .hero-card {
+  .hero-stage {
     animation-delay: 0.15s;
   }
 
@@ -2366,4 +3266,89 @@ main.play-main {
   .stat:nth-child(2) { animation-delay: 0.08s; }
   .stat:nth-child(3) { animation-delay: 0.16s; }
   .stat:nth-child(4) { animation-delay: 0.24s; }
+
+  /* Home's first screen: everything keeps floating until "Pause motion" is pressed.
+     Each object sets its own speed and starting point in index.html. */
+  .hero-bubbles {
+    display: block;
+  }
+  .bubble-path {
+    animation: bubble-rise 20s linear infinite;
+  }
+  .bubble {
+    animation: bubble-sway 3.4s ease-in-out infinite alternate;
+  }
+  .bubble-popped::before {
+    animation: bubble-burst 0.25s ease-out forwards;
+  }
+  .bubble-popped::after {
+    animation: pixel-pop 0.5s ease-out;
+  }
+  .hero .float-tile,
+  .hero .float-coin {
+    animation: float-bob 7s ease-in-out infinite;
+  }
+  .float-coin svg {
+    animation: coin-spin 4s linear infinite;
+  }
+  .motion-toggle {
+    display: inline-block;
+  }
+  .motion-paused .bubble-path,
+  .motion-paused .bubble,
+  .motion-paused .float-tile,
+  .motion-paused .float-coin,
+  .motion-paused .float-coin svg,
+  .motion-paused .ticker-track {
+    animation-play-state: paused;
+  }
+
+  /* Tiles on How to play and Leaderboard drift in and settle once, in under five seconds */
+  .float-settle {
+    animation: float-in 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.3) backwards, float-bob 3.6s ease-in-out 0.8s 1;
+  }
+  .float-settle:nth-child(2) {
+    animation-delay: 0.15s, 0.95s;
+  }
+  .float-settle:nth-child(3) {
+    animation-delay: 0.3s, 1.1s;
+  }
+
+  /* The tiles of the last card on Home wait until the card scrolls into view */
+  .reveal-ready .home-cta .float-settle {
+    animation: none;
+  }
+  .reveal-ready .home-cta.revealed .float-settle {
+    animation: float-in 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.3s backwards, float-bob 3.6s ease-in-out 1.1s 1;
+  }
+
+  /* Cards below the first screen slide in once when they scroll into view (decor.js) */
+  .reveal-ready .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal-ready .reveal.revealed {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-ready .reveal:nth-child(2) { transition-delay: 0.1s; }
+  .reveal-ready .reveal:nth-child(3) { transition-delay: 0.2s; }
+  .reveal-ready .reveal:nth-child(4) { transition-delay: 0.3s; }
+
+  /* The small pictures show what they mean as they arrive */
+  .reveal-ready .revealed .mini-slider span {
+    animation: slide-to-20 0.9s ease-out 0.5s backwards;
+  }
+  .reveal-ready .revealed .mini-kept {
+    animation: tag-pop 0.45s ease-out 0.6s backwards;
+  }
+  .reveal-ready .revealed .mystery {
+    animation: pop 0.45s ease-out 0.7s backwards;
+  }
+
+  /* The live dot on the leaderboard pulses once at each refresh */
+  .status-live-pulse::before {
+    animation: live-pulse 1s ease-out;
+  }
 }
