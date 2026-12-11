@@ -1,624 +1,22 @@
-/* Atlas Finance - styles for the homepage */
+/* Atlas Finance - styles for every page
+   Colors: ink #0e1a2b for dark areas, lime #c6f16d for the main buttons,
+   a light grey page #f3f5f8 and white cards. */
+
+/* ===================================================================
+   Every page
+   =================================================================== */
 
 /* Anything with the hidden attribute stays hidden, even if another rule sets display */
 [hidden] {
   display: none !important;
 }
 
-/* Whole page */
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background-color: #ffffff;
-  color: #222222;
-  line-height: 1.5;
-}
-
-/* Dark blue bar at the top */
-header {
-  background-color: #1f3a5f;
-  color: #ffffff;
-  text-align: center;
-  padding: 20px;
-}
-
-header h1 {
-  margin: 0 0 10px 0;
-}
-
-/* Menu links in the header */
-nav a {
-  color: #ffffff;
-  margin: 0 10px;
-  text-decoration: none;
-}
-
-nav a:hover {
-  text-decoration: underline;
-}
-
-/* Keep the content in a column in the middle of the page */
-main {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
-}
-
-section {
-  margin-bottom: 40px;
-}
-
-/* Dashed box, shown if the chart cannot load */
-.placeholder {
-  border: 2px dashed #999999;
-  padding: 40px 20px;
-  text-align: center;
-  color: #666666;
-}
-
-/* Main button: the link in the intro and the game buttons */
-.button {
-  display: inline-block;
-  background-color: #1f3a5f;
-  color: #ffffff;
-  border: none;
-  padding: 12px 20px;
-  font-family: inherit;
-  font-size: 16px;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.button:hover {
-  background-color: #2f5588;
-}
-
-/* Grey look while a button cannot be pressed, for example when the total is not 100% */
-.button:disabled {
-  background-color: #b8c0c9;
-  color: #3d4752;
-  cursor: not-allowed;
-}
-
-/* Note that says the scenario is fictional */
-.sample-note {
-  background-color: #eef2f7;
-  border-left: 4px solid #1f3a5f;
-  padding: 10px 15px;
-}
-
-/* Game rules */
-.rules {
-  padding-left: 20px;
-}
-
-/* Year, money and next step at the top of the game */
-.game-status {
-  background-color: #1f3a5f;
-  color: #ffffff;
-  padding: 10px 15px;
-  margin: 25px 0;
-}
-
-.game-status p {
-  margin: 0;
-}
-
-/* Places the game moves the keyboard focus to (headings, the status bar) don't need a focus outline */
-[tabindex="-1"]:focus {
-  outline: none;
-}
-
-/* News cards: as many columns as fit, one column on phones */
-.news-cards {
-  list-style: none;
-  margin: 0 0 25px 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 15px;
-}
-
-.news-card {
-  border: 1px solid #dddddd;
-  border-top: 4px solid #1f3a5f;
-  padding: 10px 15px;
-}
-
-.news-card h4 {
-  margin: 0 0 5px 0;
-}
-
-.news-card p {
-  margin: 0;
-  color: #444444;
-  font-size: 14px;
-}
-
-/* Portfolio Builder: controls on the left, chart on the right.
-   flex-wrap moves the chart underneath when there is not enough room. */
-.builder {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-}
-
-.builder-controls {
-  flex: 1 1 340px;
-  min-width: 0;
-}
-
-.builder-chart {
-  flex: 1 1 240px;
-  min-width: 0;
-}
-
-.builder-chart h3 {
-  margin-top: 0;
-}
-
-fieldset {
-  border: 1px solid #dddddd;
-  padding: 15px;
-  margin: 0 0 15px 0;
-  min-width: 0;
-}
-
-legend {
-  font-weight: bold;
-  padding: 0 5px;
-}
-
-.hint {
-  color: #666666;
-  font-size: 14px;
-  margin: 0 0 10px 0;
-}
-
-/* Game example in Year 1, proposed allocation after that */
-.allocation-note {
-  font-size: 14px;
-  margin: 0 0 10px 0;
-}
-
-/* One row for each asset */
-.asset-row {
-  border-top: 1px solid #eeeeee;
-  padding: 10px 0;
-}
-
-.asset-title {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.asset-title input {
-  width: 24px;
-  height: 24px;
-  margin: 0;
-}
-
-.asset-title label {
-  font-weight: bold;
-}
-
-.asset-description {
-  color: #666666;
-  font-size: 14px;
-  margin: 0 0 5px 0;
-}
-
-.asset-amount {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.asset-amount input[type="range"] {
-  flex: 1;
-  min-width: 0;
-  height: 32px;
-  margin: 0;
-  accent-color: #1f3a5f;
-}
-
-.asset-amount input[type="number"] {
-  width: 70px;
-  padding: 8px;
-  font-size: 16px;
-  border: 1px solid #767676;
-}
-
-/* Greyed-out look for an asset that is not chosen */
-.asset-off .asset-description,
-.asset-off .asset-amount {
-  opacity: 0.5;
-}
-
-/* Total and validation message */
-.total {
-  font-size: 20px;
-  margin: 0 0 5px 0;
-}
-
-.message {
-  border-left: 4px solid;
-  padding: 10px 15px;
-  margin: 0 0 15px 0;
-}
-
-.message-ok {
-  background-color: #e6f4ea;
-  border-color: #2e7d32;
-}
-
-.message-warning {
-  background-color: #fdecea;
-  border-color: #b3261e;
-}
-
-/* Pie chart and the list under it */
-.chart-box {
-  position: relative;
-  max-width: 240px;
-  margin: 0 auto 15px auto;
-}
-
-.chart-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.chart-list li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-}
-
-.list-percent {
-  margin-left: auto;
-  font-weight: bold;
-}
-
-/* Small color square that matches the pie chart */
-.swatch {
-  display: inline-block;
-  flex: none;
-  width: 14px;
-  height: 14px;
-  border-radius: 3px;
-}
-
-/* A year's results and the final result */
-.results {
-  border-top: 4px solid #1f3a5f;
-  margin-top: 30px;
-  padding-top: 5px;
-}
-
-.result-summary {
-  margin: 0 0 15px 0;
-}
-
-.result-summary div {
-  display: flex;
-  justify-content: space-between;
-  border-bottom: 1px solid #eeeeee;
-  padding: 4px 0;
-}
-
-.result-summary dt {
-  font-weight: bold;
-}
-
-.result-summary dd {
-  margin: 0;
-}
-
-.final-value {
-  font-size: 20px;
-}
-
-/* Tables scroll sideways inside their own box on narrow screens */
-.table-wrap {
-  overflow-x: auto;
-  margin-bottom: 15px;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  font-size: 14px;
-}
-
-th,
-td {
-  border-bottom: 1px solid #dddddd;
-  padding: 6px 8px;
-  text-align: right;
-  white-space: nowrap;
-}
-
-thead th {
-  background-color: #eef2f7;
-  white-space: normal;
-  vertical-align: bottom;
-}
-
-th:first-child {
-  text-align: left;
-}
-
-/* Personal goal, chosen before Year 1 */
-.goal-picker {
-  margin: 0 0 25px 0;
-}
-
-.goal-picker label {
-  display: block;
-  padding: 6px 0;
-}
-
-/* News heading with the "Marked 3 of 5" counter beside it */
-.news-top {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-}
-
-.news-count {
-  font-weight: bold;
-  margin: 0;
-}
-
-/* Expected and actual numbers on a news card */
-.news-card p.expectation {
-  margin-top: 8px;
-  color: #222222;
-}
-
-/* "Likely matters / Probably noise" choice on each news card */
-.tag-choice {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 15px;
-  margin-top: 10px;
-}
-
-.tag-choice label {
-  font-size: 14px;
-  padding: 4px 0;
-}
-
-.tag-choice input,
-.goal-picker input {
-  width: 18px;
-  height: 18px;
-  margin: 0 4px 0 0;
-  vertical-align: middle;
-  accent-color: #1f3a5f;
-}
-
-.hint-box {
-  margin-top: 8px;
-  font-size: 14px;
-}
-
-.hint-box summary,
-.why summary {
-  cursor: pointer;
-  color: #1f3a5f;
-  font-weight: bold;
-}
-
-/* Hold and rebalance buttons above the sliders */
-.mix-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 10px 0;
-}
-
-.button-small {
-  background-color: #ffffff;
-  color: #1f3a5f;
-  border: 1px solid #1f3a5f;
-  padding: 8px 12px;
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.button-small:hover {
-  background-color: #eef2f7;
-}
-
-.button-small:disabled {
-  color: #767676;
-  border-color: #bbbbbb;
-  cursor: not-allowed;
-}
-
-/* What is still missing before Confirm */
-.confirm-help {
-  font-size: 14px;
-  margin: 0 0 10px 0;
-}
-
-/* A year's results: the counting balance and the reveal of what mattered */
-.big-change {
-  font-size: 24px;
-  margin: 5px 0 15px 0;
-}
-
-.why {
-  border: 1px solid #dddddd;
-  padding: 10px 15px;
-  margin: 0 0 20px 0;
-}
-
-.reveal-list {
-  list-style: none;
-  margin: 10px 0 0 0;
-  padding: 0;
-}
-
-.reveal-item {
-  border-top: 1px solid #eeeeee;
-  padding: 10px 0;
-}
-
-.reveal-item p {
-  margin: 0 0 5px 0;
-}
-
-/* Labels in the reveal: a story that mattered, or one with no assigned effect */
-.badge {
-  display: inline-block;
-  font-size: 13px;
-  font-weight: bold;
-  padding: 2px 8px;
-  border: 1px solid;
-}
-
-.badge-matters {
-  color: #1f3a5f;
-  border-color: #1f3a5f;
-  background-color: #eef2f7;
-}
-
-.badge-noise {
-  color: #555555;
-  border-color: #999999;
-  background-color: #f5f5f5;
-}
-
-/* "How do you want to play?": three big buttons, side by side when there is room */
-.mode-picker {
-  margin: 30px 0;
-}
-
-.mode-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 15px;
-}
-
-.mode-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  text-align: left;
-  background-color: #ffffff;
-  color: #222222;
-  border: 2px solid #1f3a5f;
-  padding: 15px;
-  font-family: inherit;
-  font-size: 14px;
-  line-height: 1.5;
-  cursor: pointer;
-}
-
-.mode-card:hover {
-  background-color: #eef2f7;
-}
-
-.mode-card strong {
-  display: block;
-  font-size: 18px;
-  color: #1f3a5f;
-  margin-bottom: 5px;
-}
-
-/* Learn and play: a tip under each asset and a surprise label on each story */
-.asset-tip {
-  font-size: 14px;
-  color: #1f3a5f;
-  margin: 0 0 5px 0;
-}
-
-.surprise {
-  display: inline-block;
-  font-size: 13px;
-  font-weight: bold;
-  color: #1f3a5f;
-  background-color: #eef2f7;
-  padding: 2px 8px;
-  margin-top: 8px;
-}
-
-/* "What if?" comparison and "How was this calculated?" */
-.what-if {
-  border-left: 4px solid #1f3a5f;
-  padding: 5px 15px;
-}
-
-.math-lines {
-  margin: 10px 0 0 0;
-  padding-left: 20px;
-  font-size: 14px;
-}
-
-/* Learn and play: the idea of the year and its check question */
-.lesson {
-  border: 2px solid #1f3a5f;
-  padding: 10px 15px;
-  margin: 0 0 20px 0;
-}
-
-.lesson h4 {
-  margin: 5px 0;
-}
-
-.check-question {
-  border: none;
-  padding: 0;
-  margin: 10px 0 0 0;
-}
-
-.check-question legend {
-  font-weight: bold;
-  padding: 0;
-  margin-bottom: 5px;
-}
-
-.check-question label {
-  display: block;
-  padding: 5px 0;
-}
-
-.check-question input {
-  width: 18px;
-  height: 18px;
-  margin: 0 6px 0 0;
-  vertical-align: middle;
-  accent-color: #1f3a5f;
-}
-
-.check-feedback {
-  margin: 10px 0 0 0;
-}
-
-.ideas-list {
-  padding-left: 20px;
-}
-
-/* ===================================================================
-   Game look (2026-11-29)
-   These rules come last, so they restyle the plain rules above.
-   Colors: ink #0e1a2b for dark areas, lime #c6f16d for the main
-   buttons, a light grey page #f3f5f8 and white cards.
-   =================================================================== */
-
-body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, Arial, sans-serif;
   background-color: #f3f5f8;
   color: #1b2433;
-  font-family: "Avenir Next", "Segoe UI", system-ui, Arial, sans-serif;
+  line-height: 1.5;
 }
 
 h2,
@@ -631,14 +29,43 @@ h2 {
   font-size: 34px;
 }
 
+/* Keep the content in a column in the middle of the page */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+main h2 {
+  margin-top: 0;
+}
+
+section {
+  margin-bottom: 40px;
+}
+
+/* Places the game moves the keyboard focus to (step headings) don't need a focus outline */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Words for screen readers only, for example the ticker's text */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Numbers line up in columns, like on a trading screen */
-.big-change,
-.final-value strong,
+td,
 .hero-facts dd,
-.hero-card-value,
-.status-grid dd,
-.total strong,
-td {
+.hero-card-value {
   font-variant-numeric: tabular-nums;
 }
 
@@ -646,9 +73,9 @@ td {
 
 header {
   background-color: #0e1a2b;
+  color: #ffffff;
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   padding: 14px 20px;
-  text-align: left;
 }
 
 .header-inner {
@@ -685,14 +112,161 @@ nav a {
   margin: 0 0 0 4px;
   border-radius: 999px;
   color: #ffffff;
+  text-decoration: none;
 }
 
 nav a:hover {
   background-color: rgba(255, 255, 255, 0.12);
-  text-decoration: none;
 }
 
-/* ---------- First screen ---------- */
+/* The menu link of the page you are on */
+nav a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.12);
+  font-weight: bold;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Main button: lime with dark text, round */
+.button {
+  display: inline-block;
+  background-color: #c6f16d;
+  color: #0e1a2b;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 28px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #b4e64c;
+}
+
+/* Grey look while a button cannot be pressed, for example before the money is all placed */
+.button:disabled {
+  background-color: #d5dae2;
+  color: #4a5568;
+  cursor: not-allowed;
+}
+
+/* Smaller white button with a dark outline, for Back and quick choices */
+.button-small {
+  display: inline-block;
+  background-color: #ffffff;
+  color: #0e1a2b;
+  border: 1px solid #0e1a2b;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-small:hover {
+  background-color: #eef2f7;
+}
+
+.button-small:disabled {
+  color: #767676;
+  border-color: #bbbbbb;
+  cursor: not-allowed;
+}
+
+/* ---------- Small shared pieces ---------- */
+
+.hint {
+  color: #5b6678;
+  font-size: 14px;
+  margin: 0 0 10px 0;
+}
+
+/* A colored box with a message: green when something is right, red when something needs fixing */
+.message {
+  border-left: 4px solid;
+  border-radius: 8px;
+  padding: 10px 15px;
+  margin: 0 0 15px 0;
+}
+
+.message-ok {
+  background-color: #e6f4ea;
+  border-color: #2e7d32;
+}
+
+.message-warning {
+  background-color: #fdecea;
+  border-color: #b3261e;
+}
+
+/* Small color square that matches an investment's color */
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+/* Tables scroll sideways inside their own box on narrow screens */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 15px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+th,
+td {
+  border-bottom: 1px solid #e1e6ee;
+  padding: 8px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+thead th {
+  background-color: #eef2f7;
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+th:first-child {
+  text-align: left;
+}
+
+/* Small label above a page heading, like "Before you start" */
+.page-eyebrow {
+  color: #5b6678;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 5px 0;
+}
+
+.page-intro > p {
+  max-width: 720px;
+}
+
+/* Note at the top of How to play */
+.sample-note {
+  background-color: #eef2f7;
+  border-left: 4px solid #0e1a2b;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+/* ===================================================================
+   Home: a dark first screen
+   =================================================================== */
 
 /* A dark screen with a faint grid, like graph paper */
 .hero {
@@ -744,6 +318,24 @@ nav a:hover {
   font-size: 18px;
   max-width: 540px;
   margin: 0 0 30px 0;
+}
+
+/* The main button and a quieter "How to play" link side by side */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+}
+
+.hero-link {
+  color: #ffffff;
+  font-weight: bold;
+  text-underline-offset: 4px;
+}
+
+.hero-link:hover {
+  color: #c6f16d;
 }
 
 .hero-facts {
@@ -826,331 +418,11 @@ nav a:hover {
   margin: 15px 0 0 0;
 }
 
-/* The first screen slides in once when the page opens */
-@media (prefers-reduced-motion: no-preference) {
-  .hero-text,
-  .hero-card {
-    animation: rise 0.7s ease-out both;
-  }
-
-  .hero-card {
-    animation-delay: 0.15s;
-  }
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: none; }
-}
-
-/* ---------- The game area ---------- */
-
-main {
-  max-width: 1000px;
-  padding: 60px 20px;
-}
-
-#game > p,
-.rules {
-  max-width: 720px;
-}
-
-/* ---------- Buttons ---------- */
-
-/* Main button: lime with dark text, round, steps up on hover and presses on click */
-.button {
-  background-color: #c6f16d;
-  color: #0e1a2b;
-  border-radius: 999px;
-  padding: 14px 28px;
-  font-weight: bold;
-}
-
-.button:hover {
-  background-color: #b4e64c;
-}
-
-.button:disabled {
-  background-color: #d5dae2;
-  color: #4a5568;
-}
-
-.button-small {
-  border-radius: 999px;
-  padding: 8px 16px;
-  border-color: #0e1a2b;
-  color: #0e1a2b;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .button,
-  .button-small,
-  .mode-card {
-    transition: transform 0.12s, background-color 0.12s, box-shadow 0.12s;
-  }
-
-  .button:hover:not(:disabled),
-  .mode-card:hover {
-    transform: translateY(-2px);
-  }
-
-  .button:active:not(:disabled) {
-    transform: translateY(1px);
-  }
-}
-
-/* ---------- Cards and boxes: white, thin border, 12px corners ---------- */
-
-.news-card,
-.mode-card,
-.results,
-fieldset,
-.builder-chart,
-.lesson,
-.why,
-.table-wrap {
-  border-radius: 12px;
-}
-
-.sample-note,
-.message,
-.what-if,
-.placeholder {
-  border-radius: 8px;
-}
-
-.badge,
-.surprise {
-  border-radius: 999px;
-}
-
-/* Mode cards: difficulty bars, the level, the name and what it means */
-.mode-card {
-  background-color: #ffffff;
-  border: 1px solid #e1e6ee;
-  box-shadow: 0 1px 2px rgba(14, 26, 43, 0.06);
-  padding: 20px;
-}
-
-.mode-card:hover {
-  background-color: #ffffff;
-  border-color: #0e1a2b;
-  box-shadow: 0 10px 24px rgba(14, 26, 43, 0.12);
-}
-
-.mode-card strong {
-  color: #0e1a2b;
-  font-size: 20px;
-}
-
-.mode-level {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #5b6678;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.level-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-}
-
-.level-bars span {
-  width: 6px;
-  background-color: #d5dae2;
-  border-radius: 2px;
-}
-
-.level-bars span:nth-child(1) { height: 8px; }
-.level-bars span:nth-child(2) { height: 12px; }
-.level-bars span:nth-child(3) { height: 16px; }
-
-.level-bars span.on {
-  background-color: #0e1a2b;
-}
-
-/* ---------- Status panel ---------- */
-
-.game-status {
-  background-color: #0e1a2b;
-  border-radius: 16px;
-  padding: 20px 24px;
-}
-
-.year-dots {
-  list-style: none;
-  display: flex;
-  gap: 6px;
-  margin: 0 0 18px 0;
-  padding: 0;
-}
-
-.step {
-  flex: 1;
-  border-top: 5px solid rgba(255, 255, 255, 0.18);
-  padding-top: 6px;
-  font-size: 12px;
-  color: #a3adbd;
-}
-
-.step-done {
-  border-top-color: #c6f16d;
-  color: #ffffff;
-}
-
-.step-now {
-  border-top-color: #ffffff;
-  color: #ffffff;
-  font-weight: bold;
-}
-
-.status-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 15px;
-  margin: 0 0 15px 0;
-}
-
-.status-grid dt {
-  color: #a3adbd;
-  font-size: 13px;
-}
-
-.status-grid dd {
-  margin: 0;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.game-status p.status-next {
-  color: #c3cad6;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-/* ---------- News cards ---------- */
-
-.news-card {
-  background-color: #ffffff;
-  border: 1px solid #e1e6ee;
-  border-top: 4px solid #2f6fdb;
-  box-shadow: 0 1px 2px rgba(14, 26, 43, 0.06);
-}
-
-/* Each year has its own color on top of its news cards */
-#game[data-year="2"] .news-card { border-top-color: #e8590c; }
-#game[data-year="3"] .news-card { border-top-color: #0b7285; }
-#game[data-year="4"] .news-card { border-top-color: #2b8a3e; }
-#game[data-year="5"] .news-card { border-top-color: #c2255c; }
-
-/* ---------- Builder ---------- */
-
-#allocation,
-.builder-chart {
-  background-color: #ffffff;
-  border: 1px solid #e1e6ee;
-}
-
-.builder-chart {
-  padding: 15px;
-}
-
-.builder-chart h3 {
-  margin-top: 0;
-}
-
-/* ---------- Results ---------- */
-
-.results {
-  background-color: #ffffff;
-  border: 1px solid #e1e6ee;
-  border-top: none;
-  padding: 10px 24px 24px 24px;
-  box-shadow: 0 10px 30px rgba(14, 26, 43, 0.08);
-}
-
-.big-change {
-  font-size: 40px;
-  font-weight: bold;
-  letter-spacing: -0.02em;
-  margin: 10px 0;
-}
-
-/* Gain or loss as a colored label with words */
-.cheer {
-  display: inline-block;
-  font-size: 18px;
-  font-weight: bold;
-  padding: 6px 16px;
-  border-radius: 999px;
-  margin: 0 0 20px 0;
-}
-
-.cheer-good {
-  background-color: #e3f6e5;
-  color: #1b5e20;
-}
-
-.cheer-bad {
-  background-color: #fdecea;
-  color: #9b1c1c;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .cheer-good {
-    animation: pop 0.5s ease-out;
-  }
-}
-
-@keyframes pop {
-  0% { transform: scale(0.7); opacity: 0; }
-  70% { transform: scale(1.06); opacity: 1; }
-  100% { transform: scale(1); }
-}
-
-.final-value strong {
-  display: block;
-  font-size: 44px;
-  letter-spacing: -0.02em;
-}
-
-/* ---------- Phones ---------- */
-
-@media (max-width: 600px) {
-  .hero h2 {
-    font-size: 40px;
-  }
-
-  .hero-facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-
-  .big-change {
-    font-size: 28px;
-  }
-
-  .final-value strong {
-    font-size: 34px;
-  }
-}
-
-.goal-picker {
-  background-color: #ffffff;
-  border: 1px solid #e1e6ee;
-}
-
-/* ---------- How to play: numbered cards ---------- */
+/* ===================================================================
+   How to play: numbered cards
+   =================================================================== */
 
 .rules {
-  max-width: none;
   list-style: none;
   padding: 0;
   margin: 0 0 30px 0;
@@ -1180,128 +452,38 @@ fieldset,
   margin-bottom: 4px;
 }
 
-/* ---------- Separate pages (2026-11-30) ---------- */
-
-/* The menu link of the page you are on */
-nav a[aria-current="page"] {
-  background-color: rgba(255, 255, 255, 0.12);
-  font-weight: bold;
-}
-
-/* Small label above a page heading, like "Before you start" */
-.page-eyebrow {
-  color: #5b6678;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin: 0 0 5px 0;
-}
-
-main h2 {
-  margin-top: 0;
-}
-
-.page-intro > p {
-  max-width: 720px;
-}
-
-/* Home: the main button and a quieter "How to play" link side by side */
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 25px;
-}
-
-.hero-link {
-  color: #ffffff;
-  font-weight: bold;
-  text-underline-offset: 4px;
-}
-
-.hero-link:hover {
-  color: #c6f16d;
-}
-
-/* Back on the left, Next or Confirm on the right */
-.step-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px 15px;
-  margin-top: 20px;
-}
-
-.step-nav .button-small {
-  margin-right: auto;
-}
-
-.step-nav .confirm-help {
-  margin: 0;
-}
-
-/* The steps of this year in the status panel: Goal, News, Allocation, Results */
-.step-trail {
+/* The six investments and what each one tracks */
+.track-list {
   list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 18px 0;
   padding: 0;
-  font-size: 13px;
+  margin: 0 0 30px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
 }
 
-.step-trail li {
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
-  padding: 3px 12px;
-  color: #a3adbd;
-}
-
-.step-trail li.trail-done {
-  color: #ffffff;
-}
-
-.step-trail li.trail-now {
-  background-color: #c6f16d;
-  border-color: #c6f16d;
-  color: #0e1a2b;
-  font-weight: bold;
-}
-
-/* ---------- Name and leaderboard (2026-11-30) ---------- */
-
-/* Name box above the mode choice */
-.name-box {
+.track-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
   background-color: #ffffff;
   border: 1px solid #e1e6ee;
   border-radius: 12px;
-  padding: 18px 20px;
-  margin-bottom: 25px;
-  max-width: 480px;
+  padding: 12px 15px;
+  font-size: 15px;
 }
 
-.name-box label {
+.track-list .pixel-icon {
+  flex: none;
+}
+
+.track-list strong {
   display: block;
-  font-weight: bold;
-  margin-bottom: 6px;
 }
 
-.name-box input {
-  width: 100%;
-  box-sizing: border-box;
-  font-family: inherit;
-  font-size: 18px;
-  padding: 10px 14px;
-  border: 1px solid #767676;
-  border-radius: 8px;
-}
-
-.name-box .hint {
-  margin: 8px 0 0 0;
-}
+/* ===================================================================
+   Leaderboard
+   =================================================================== */
 
 /* The leaderboard page can use the full width */
 main.wide {
@@ -1404,6 +586,1460 @@ main.wide {
   color: #a3adbd;
 }
 
+/* Earlier fictional runs: closed by default, in a quieter grey, because they are not part of the prize */
+.old-boards {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 12px 18px;
+  margin: 0 0 30px 0;
+}
+
+.old-boards summary {
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.old-boards .boards {
+  margin: 15px 0 5px 0;
+}
+
+.old-boards .board {
+  background-color: #3b4658;
+}
+
+/* ===================================================================
+   Play page (2026-12-11): the dot-com years, 1998 to 2002
+   Light page and white cards like the rest of the site, plus a few
+   late-1990s touches: a market ticker, a newspaper bulletin, "window"
+   boxes with a title bar, pixel icons and block charts.
+   =================================================================== */
+
+/* One narrow column: one decision per screen */
+main.play-main {
+  max-width: 760px;
+  padding: 20px 16px 60px 16px;
+}
+
+.pixel-icon {
+  display: block;
+}
+
+/* ---------- The market ticker under the header ---------- */
+
+.ticker {
+  display: flex;
+  align-items: center;
+  background-color: #0e1a2b;
+  color: #e8edf5;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 3px solid #c6f16d;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+}
+
+.ticker-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Without motion the ticker is one still line that can be swiped sideways */
+.ticker-window {
+  overflow-x: auto;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  padding: 7px 12px;
+}
+
+.ticker-copy {
+  display: flex;
+}
+
+/* The second copy is only needed for the scrolling loop */
+.ticker-copy-2 {
+  display: none;
+}
+
+.tick {
+  white-space: nowrap;
+  padding-right: 28px;
+}
+
+.tick-label {
+  color: #c6f16d;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.tick-up {
+  color: #7ee081;
+}
+
+.tick-down {
+  color: #ff9b8f;
+}
+
+.ticker-pause {
+  display: none;
+  flex: none;
+  margin: 0 10px;
+  background-color: transparent;
+  color: #c6f16d;
+  border: 1px solid #c6f16d;
+  border-radius: 4px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+/* ---------- The five years and the portfolio value ---------- */
+
+.game-status {
+  margin: 0 0 16px 0;
+}
+
+.year-steps {
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  margin: 0 0 8px 0;
+  padding: 0;
+}
+
+.year-step {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 3px 0;
+  border-radius: 6px;
+  background-color: #e4e9f0;
+  color: #5b6678;
+}
+
+.year-done {
+  background-color: #c6f16d;
+  color: #0e1a2b;
+}
+
+.year-now {
+  background-color: #0e1a2b;
+  color: #ffffff;
+}
+
+.status-line {
+  margin: 0;
+  font-size: 14px;
+  color: #3b4658;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Every step: a dark welcome card on top, then white cards ---------- */
+
+/* Like the phone screens on the first presentation slide: lime label, big white question */
+.step-hero {
+  background-color: #0e1a2b;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 0 0 16px 0;
+}
+
+.step-hero p {
+  color: #c3cad6;
+  margin: 0;
+  max-width: 600px;
+}
+
+.step-hero .step-eyebrow {
+  color: #c6f16d;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 10px 0;
+}
+
+.step-title {
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin: 0 0 10px 0;
+}
+
+/* The four facts on the first screen */
+.step-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin: 20px 0 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.step-facts dt {
+  color: #a3adbd;
+  font-size: 12px;
+}
+
+.step-facts dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.step-card {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 0 0 16px 0;
+}
+
+.big-label {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.big-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 20px;
+  padding: 12px 14px;
+  border: 1px solid #767676;
+  border-radius: 10px;
+}
+
+.step-card .hint {
+  margin: 8px 0 0 0;
+}
+
+.step-card .message {
+  margin: 12px 0 0 0;
+}
+
+/* Back on the left, the one main action on the right */
+.step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 15px;
+  margin: 20px 0;
+}
+
+.step-actions .button-small {
+  margin-right: auto;
+}
+
+.step-actions-left {
+  justify-content: flex-start;
+}
+
+.action-help {
+  margin: 0;
+  font-size: 14px;
+  color: #5b6678;
+}
+
+.fine-print {
+  font-size: 13px;
+  color: #5b6678;
+}
+
+/* ---------- Mode cards ---------- */
+
+.mode-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: left;
+  background-color: #ffffff;
+  color: #1b2433;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(14, 26, 43, 0.06);
+  padding: 20px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.mode-card:hover {
+  border-color: #0e1a2b;
+  box-shadow: 0 10px 24px rgba(14, 26, 43, 0.12);
+}
+
+.mode-card strong {
+  display: block;
+  color: #0e1a2b;
+  font-size: 20px;
+  margin-bottom: 5px;
+}
+
+.mode-level {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #5b6678;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.level-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.level-bars span {
+  width: 6px;
+  background-color: #d5dae2;
+  border-radius: 2px;
+}
+
+.level-bars span:nth-child(1) { height: 8px; }
+.level-bars span:nth-child(2) { height: 12px; }
+.level-bars span:nth-child(3) { height: 16px; }
+
+.level-bars span.on {
+  background-color: #0e1a2b;
+}
+
+/* ---------- Goal cards and "which note guided you" cards ---------- */
+
+.goal-options,
+.reason-options {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.goal-card,
+.reason-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background-color: #ffffff;
+  border: 2px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+
+.reason-card {
+  align-items: flex-start;
+}
+
+.goal-card:hover,
+.reason-card:hover {
+  border-color: #0e1a2b;
+}
+
+/* The chosen card gets a dark outline and a light lime background */
+.goal-card:has(input:checked),
+.reason-card:has(input:checked) {
+  border-color: #0e1a2b;
+  background-color: #f4fbe6;
+}
+
+.goal-card input,
+.reason-card input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #0e1a2b;
+}
+
+.reason-card input {
+  margin-top: 2px;
+}
+
+.goal-card strong {
+  display: block;
+  font-size: 18px;
+}
+
+.goal-icon {
+  flex: none;
+}
+
+.reason-meta {
+  display: block;
+  color: #3b4658;
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+/* ---------- The market bulletin: a late-1990s newspaper page ---------- */
+
+.bulletin,
+.notes-box {
+  background-color: #fffdf7;
+  border: 2px solid #0e1a2b;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #0e1a2b;
+}
+
+.bulletin {
+  padding: 14px 20px 6px 20px;
+}
+
+.bulletin-masthead {
+  text-align: center;
+  border-bottom: 3px double #0e1a2b;
+  padding-bottom: 8px;
+}
+
+.bulletin-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.bulletin-date {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3b4658;
+}
+
+.story-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.story {
+  border-bottom: 1px solid #ddd6c6;
+  border-left: 4px solid transparent;
+  padding: 14px 0 14px 12px;
+}
+
+/* A kept story gets a green bar on its left */
+.story-kept {
+  border-left-color: #6a9f12;
+}
+
+.story-when {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b6678;
+  margin: 0 0 4px 0;
+}
+
+.story-headline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 21px;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px 0;
+}
+
+.story-detail {
+  margin: 0 0 10px 0;
+  color: #2b3445;
+}
+
+.story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 14px;
+}
+
+.story-actions .source-tap[open] {
+  flex-basis: 100%;
+}
+
+/* "Keep this story": white when not kept, lime when kept */
+.keep-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: #0e1a2b;
+  border: 2px solid #0e1a2b;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.keep-button[aria-pressed="true"] {
+  background-color: #c6f16d;
+}
+
+/* ---------- Taps that open more: Source, What is this?, the full story ---------- */
+
+.source-tap,
+.more-tap,
+.full-story {
+  font-size: 14px;
+}
+
+.source-tap summary,
+.more-tap summary,
+.full-story summary,
+.hint-toggle {
+  cursor: pointer;
+  color: #1f4f8f;
+  font-weight: bold;
+}
+
+.source-tap summary {
+  padding: 8px 0;
+}
+
+.source-tap ul {
+  margin: 4px 0 0 0;
+  padding-left: 18px;
+}
+
+.source-tap a,
+.more-tap a,
+.note-link {
+  color: #1f4f8f;
+  overflow-wrap: anywhere;
+}
+
+.bulletin-sources {
+  margin: 8px 0;
+}
+
+.bulletin-sources p {
+  margin: 4px 0;
+}
+
+/* ---------- Where the money goes ---------- */
+
+.notes-box {
+  padding: 12px 16px;
+  margin: 0 0 16px 0;
+}
+
+.notes-box h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  margin: 0 0 6px 0;
+}
+
+.notes-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.notes-box li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 8px;
+  padding: 6px 0;
+  border-top: 1px solid #e6e0d2;
+}
+
+.notes-box li:first-child {
+  border-top: none;
+}
+
+.notes-box li .pixel-icon {
+  margin-top: 4px;
+}
+
+.notes-box li span {
+  flex: 1 1 200px;
+  font-weight: bold;
+}
+
+.note-link {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.notes-box .hint {
+  margin: 6px 0 0 0;
+}
+
+.notes-box .button-small {
+  margin-top: 8px;
+}
+
+.mix-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px 0;
+}
+
+.fee-note {
+  font-size: 14px;
+  background-color: #fff4e5;
+  border-left: 4px solid #b26a00;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 0 0 12px 0;
+}
+
+.asset-list {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 16px 0;
+}
+
+.asset-card {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+/* An investment with money in it gets a dark outline */
+.asset-chosen {
+  border-color: #0e1a2b;
+  box-shadow: 0 1px 0 #0e1a2b;
+}
+
+.asset-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.asset-icon,
+.mover-icon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f3f5f8;
+  border-radius: 10px;
+}
+
+.asset-icon {
+  width: 52px;
+  height: 52px;
+}
+
+.asset-words {
+  flex: 1;
+  min-width: 0;
+}
+
+.asset-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  margin: 0;
+}
+
+.asset-line {
+  margin: 2px 0 0 0;
+  color: #3b4658;
+  font-size: 15px;
+}
+
+/* "In 1997: +33.1%": what the investment did last year */
+.last-year {
+  flex: none;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.last-up {
+  background-color: #e3f6e5;
+  color: #1b5e20;
+}
+
+.last-down {
+  background-color: #fdecea;
+  color: #9b1c1c;
+}
+
+.more-tap {
+  margin: 10px 0 0 0;
+  font-size: 15px;
+}
+
+.more-tap p {
+  margin: 6px 0;
+}
+
+/* A kept story inside the card of the investment it is about */
+.row-note {
+  background-color: #fffdf7;
+  border: 1px dashed #a89c7c;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 10px 0 0 0;
+  font-size: 15px;
+}
+
+.row-note p {
+  margin: 0;
+}
+
+.row-note > p:first-child {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.row-note .pixel-icon {
+  flex: none;
+  margin-top: 4px;
+}
+
+.row-note-label {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.hint-toggle {
+  background: none;
+  border: none;
+  padding: 6px 0 0 0;
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.row-note .hint-text {
+  margin: 6px 0 0 0;
+  padding: 8px 10px;
+  background-color: #eef4ff;
+  border-radius: 6px;
+}
+
+/* Slider, percentage box, dollars and "Put the rest here" */
+.amount-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+
+.amount-line input[type="range"] {
+  flex: 1 1 200px;
+  min-width: 0;
+  height: 32px;
+  margin: 0;
+  accent-color: #0e1a2b;
+}
+
+.percent-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: bold;
+}
+
+.percent-box input {
+  width: 64px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  text-align: right;
+  border: 1px solid #767676;
+  border-radius: 8px;
+}
+
+.dollars {
+  min-width: 92px;
+  font-size: 17px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.add-rest {
+  background-color: #ffffff;
+  color: #0e1a2b;
+  border: 1px dashed #0e1a2b;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* The money bar stays at the bottom of the screen while the player scrolls the investments */
+.money-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  background-color: #ffffff;
+  border: 2px solid #0e1a2b;
+  border-radius: 12px 12px 0 0;
+  padding: 10px 16px 12px 16px;
+  box-shadow: 0 -6px 20px rgba(14, 26, 43, 0.12);
+}
+
+/* One colored block per investment, and stripes for money not placed yet */
+.mix-strip {
+  display: flex;
+  height: 14px;
+  border: 2px solid #0e1a2b;
+  background-color: #ffffff;
+  margin-bottom: 8px;
+}
+
+.mix-strip span {
+  height: 100%;
+}
+
+.mix-strip span + span {
+  box-shadow: inset 2px 0 0 #ffffff;
+}
+
+.strip-left {
+  background-image: repeating-linear-gradient(45deg, #d5dae2 0 4px, #f3f5f8 4px 8px);
+}
+
+/* How much is placed on the left, the one main action on the right */
+.money-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.money-text {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.money-ready {
+  color: #1b5e20;
+}
+
+.money-over {
+  color: #9b1c1c;
+}
+
+
+/* ---------- Results: boxes that look like late-1990s windows ---------- */
+
+.window {
+  background-color: #ffffff;
+  border: 2px solid #0e1a2b;
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 #0e1a2b;
+  margin: 0 0 20px 0;
+  overflow: hidden;
+}
+
+/* The title bar, with three small square buttons on the right */
+.window-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-image: linear-gradient(90deg, #0e1a2b, #2a6fc4);
+  color: #ffffff;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 8px;
+}
+
+.window-dots i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-left: 3px;
+  background-color: #d5dae2;
+  border: 1px solid #0e1a2b;
+}
+
+.window-body {
+  position: relative;
+  padding: 16px 18px;
+}
+
+.score-mood {
+  margin: 0;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b6678;
+}
+
+.score-count {
+  margin: 6px 0;
+  color: #3b4658;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-count strong {
+  display: block;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #0e1a2b;
+}
+
+.score-change {
+  display: inline-block;
+  margin: 6px 0 0 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  background-color: #eef2f7;
+}
+
+.score-change span {
+  font-weight: normal;
+}
+
+.score-gain .score-change {
+  background-color: #e3f6e5;
+  color: #1b5e20;
+}
+
+.score-loss .score-change {
+  background-color: #fdecea;
+  color: #9b1c1c;
+}
+
+/* Pixel confetti for a good year. Hidden unless motion is allowed (see Animations). */
+.sparkles {
+  display: none;
+}
+
+/* Biggest mover and one block bar per investment */
+.mover-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.mover-icon {
+  width: 68px;
+  height: 68px;
+}
+
+.mover-top p {
+  margin: 0;
+}
+
+.mover-label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b6678;
+}
+
+.mover-top strong {
+  display: block;
+  font-size: 20px;
+}
+
+.bar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Icon, name and dollars on one line, the block bar underneath */
+.bar-list li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon name money"
+    "bar bar bar";
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 6px;
+  border-top: 1px solid #eef1f5;
+}
+
+.bar-list .bar-top {
+  background-color: #f7fbe9;
+}
+
+.bar-icon {
+  grid-area: icon;
+}
+
+.bar-name {
+  grid-area: name;
+  font-weight: bold;
+}
+
+.bar-name small {
+  display: block;
+  color: #5b6678;
+  font-weight: normal;
+}
+
+.bar-money {
+  grid-area: money;
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.px-bar {
+  grid-area: bar;
+  display: flex;
+  align-items: center;
+}
+
+.px-side {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+}
+
+.px {
+  height: 12px;
+  background-color: #eef1f5;
+}
+
+.px-gain {
+  background-color: #2e9e44;
+}
+
+.px-loss {
+  background-color: #d64545;
+}
+
+/* The middle line: losses grow to the left of it, gains to the right */
+.px-mid {
+  width: 2px;
+  height: 18px;
+  margin: 0 3px;
+  background-color: #0e1a2b;
+}
+
+.money-up {
+  color: #1b6e2a;
+}
+
+.money-down {
+  color: #b3261e;
+}
+
+/* Your note, your choice, what happened */
+.handoff,
+.loss-card,
+.goal-box,
+.returns-card,
+.lesson,
+.stat,
+.recap,
+.achievements,
+.paths {
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+}
+
+.handoff,
+.loss-card,
+.goal-box,
+.returns-card,
+.lesson,
+.recap,
+.achievements,
+.paths {
+  padding: 14px 18px;
+  margin: 0 0 20px 0;
+}
+
+.handoff-label {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b6678;
+}
+
+.handoff-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.handoff-step {
+  position: relative;
+  background-color: #f6f8fb;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+/* An arrow between the three parts */
+.handoff-step + .handoff-step::before {
+  content: "\2192";
+  position: absolute;
+  left: -15px;
+  top: 40%;
+  font-weight: bold;
+  color: #0e1a2b;
+}
+
+.handoff-step p {
+  margin: 6px 0 0 0;
+}
+
+.handoff-step .pixel-icon {
+  display: inline-block;
+  vertical-align: -2px;
+}
+
+.handoff-result {
+  background-color: #fffdf7;
+  border: 1px solid #e6e0d2;
+}
+
+.handoff-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0e1a2b;
+  background-color: #c6f16d;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+.full-story {
+  margin-top: 14px;
+  border-top: 1px solid #e1e6ee;
+  padding-top: 10px;
+  font-size: 15px;
+}
+
+.full-story h4 {
+  margin: 14px 0 6px 0;
+}
+
+.event-list,
+.story-outcomes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event-list li,
+.story-outcomes li {
+  padding: 8px 0;
+  border-top: 1px solid #eef1f5;
+}
+
+.event-date {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 0 6px;
+  background-color: #0e1a2b;
+  color: #c6f16d;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.kept-tag {
+  font-size: 12px;
+  font-weight: bold;
+  background-color: #c6f16d;
+  padding: 1px 8px;
+  border-radius: 999px;
+}
+
+/* A losing year: a red edge, why it happened and why to keep going */
+.loss-card {
+  border-left: 6px solid #b3261e;
+}
+
+.loss-card h3 {
+  font-size: 18px;
+  margin: 6px 0;
+}
+
+.loss-card p {
+  margin: 0 0 8px 0;
+}
+
+/* Goal progress and achievements */
+.goal-box > p {
+  margin: 0;
+}
+
+.goal-box .goal-icon {
+  float: left;
+  margin: 0 10px 0 0;
+}
+
+.badge-list {
+  list-style: none;
+  clear: both;
+  margin: 12px 0 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.badge-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid #e1e6ee;
+  border-radius: 10px;
+  background-color: #ffffff;
+}
+
+.badge-list .pixel-icon {
+  flex: none;
+}
+
+.badge-list strong {
+  display: block;
+}
+
+.badge-new {
+  border-color: #0e1a2b !important;
+  background-color: #f4fbe6 !important;
+  box-shadow: 3px 3px 0 #0e1a2b;
+}
+
+.badge-got {
+  border-color: #0e1a2b !important;
+}
+
+/* A badge not earned yet: grey icon, but the words stay easy to read */
+.badge-locked .pixel-icon {
+  filter: grayscale(1);
+  opacity: 0.4;
+}
+
+/* Every investment's return this year */
+.returns-card h3 {
+  margin: 0 0 10px 0;
+}
+
+.returns-card tbody th {
+  white-space: normal;
+  min-width: 150px;
+}
+
+.returns-card th small {
+  display: block;
+  font-weight: normal;
+  color: #5b6678;
+  font-size: 12px;
+  max-width: 280px;
+}
+
+.table-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.table-icon .pixel-icon {
+  display: inline-block;
+}
+
+/* The idea of the year and its check question */
+.lesson {
+  border: 2px solid #0e1a2b;
+}
+
+.lesson h3 {
+  font-size: 18px;
+  margin: 0 0 6px 0;
+}
+
+.check-question {
+  border: none;
+  padding: 0;
+  margin: 10px 0 0 0;
+  min-width: 0;
+}
+
+.check-question legend {
+  font-weight: bold;
+  padding: 0;
+  margin-bottom: 5px;
+}
+
+.check-question label {
+  display: block;
+  padding: 6px 0;
+}
+
+.check-question input {
+  width: 18px;
+  height: 18px;
+  margin: 0 6px 0 0;
+  vertical-align: middle;
+  accent-color: #0e1a2b;
+}
+
+.check-question .button-small {
+  margin-top: 6px;
+}
+
+.check-feedback {
+  margin: 10px 0 0 0;
+}
+
+/* ---------- The end of the game ---------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 20px 0;
+}
+
+.stat {
+  padding: 14px 16px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b6678;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin: 2px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-note {
+  font-size: 14px;
+  color: #3b4658;
+}
+
+.stat-yes {
+  border-color: #2e7d32;
+  background-color: #f1faf2;
+}
+
+/* The pixel chart: a tiny picture made bigger, so every pixel shows */
+.pixel-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  border: 2px solid #0e1a2b;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0 8px 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.recap h3,
+.achievements h3,
+.paths h3 {
+  margin: 0 0 10px 0;
+}
+
+.recap td:nth-child(2) {
+  text-align: left;
+  white-space: normal;
+}
+
+/* The year-end value sits under the year's percentage */
+.recap-value {
+  display: block;
+  font-size: 13px;
+  color: #5b6678;
+}
+
+.mini-strip {
+  display: flex;
+  width: 130px;
+  height: 12px;
+  border: 2px solid #0e1a2b;
+  margin-bottom: 4px;
+}
+
+.mix-words {
+  display: block;
+  font-size: 13px;
+  color: #3b4658;
+}
+
+.path-list {
+  list-style: none;
+  margin: 0 0 8px 0;
+  padding: 0;
+}
+
+.path-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 6px;
+  border-top: 1px solid #eef1f5;
+  font-variant-numeric: tabular-nums;
+}
+
+.path-list .path-you {
+  font-weight: bold;
+  background-color: #f4fbe6;
+  border-radius: 8px;
+}
+
 /* Final screen: where the score went */
 .board-result {
   display: flex;
@@ -1412,7 +2048,8 @@ main.wide {
   gap: 12px 20px;
   margin: 20px 0;
   padding: 15px 18px;
-  background-color: #f3f5f8;
+  background-color: #ffffff;
+  border: 1px solid #e1e6ee;
   border-radius: 12px;
 }
 
@@ -1422,8 +2059,12 @@ main.wide {
   font-weight: bold;
 }
 
-/* Phones: the four menu links fit on one line */
+/* ===================================================================
+   Phones
+   =================================================================== */
+
 @media (max-width: 600px) {
+  /* The four menu links fit on one line */
   nav {
     margin-left: -8px;
   }
@@ -1433,13 +2074,100 @@ main.wide {
     margin: 0;
     font-size: 15px;
   }
+
+  .hero h2 {
+    font-size: 40px;
+  }
+
+  .hero-facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .ticker {
+    font-size: 13px;
+  }
+
+  .step-hero {
+    padding: 18px;
+  }
+
+  .step-title {
+    font-size: 25px;
+  }
+
+  .step-hero p {
+    font-size: 15px;
+  }
+
+  /* The main button is wide and easy to tap */
+  .step-actions .button,
+  .money-row .button {
+    flex: 1 1 100%;
+  }
+
+  /* The "last year" label moves to its own line under the name, next to the icon */
+  .asset-head {
+    flex-wrap: wrap;
+  }
+
+  .asset-words {
+    flex-basis: calc(100% - 64px);
+  }
+
+  .last-year {
+    margin-left: 64px;
+  }
+
+  .amount-line input[type="range"] {
+    flex-basis: 100%;
+  }
+
+  .money-bar {
+    margin: 0 -8px;
+    padding: 8px 12px 10px 12px;
+  }
+
+  .handoff-row {
+    grid-template-columns: 1fr;
+  }
+
+  .handoff-step + .handoff-step::before {
+    content: "\2193";
+    left: 50%;
+    top: -19px;
+  }
+
+  .score-count strong {
+    font-size: 36px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* The five-year recap fits a phone without scrolling sideways */
+  .recap th,
+  .recap td {
+    padding: 8px 4px;
+  }
+
+  .mini-strip {
+    width: 90px;
+  }
 }
 
 /* ===================================================================
-   Animations (2026-12-07)
-   Short, one-time movements that show what just changed.
-   Everything here is skipped when the device asks for reduced motion.
+   Animations
+   Short movements that show what just changed. Everything here is
+   skipped when the device asks for reduced motion.
    =================================================================== */
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
 
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(14px); }
@@ -1451,9 +2179,54 @@ main.wide {
   to { transform: scaleX(1); }
 }
 
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  70% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* The ticker moves left by one copy of its text, then starts again */
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* The ticker lights up for a moment when the year-end prices arrive */
+@keyframes ticker-flash {
+  0%, 40% { background-color: #2a4a7a; }
+  100% { background-color: #0e1a2b; }
+}
+
+/* One block of a block bar switching on */
+@keyframes px-on {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Pixel confetti flies up and fades */
+@keyframes pixel-burst {
+  0% { opacity: 0; transform: translateY(12px) scale(0.5); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70px) scale(1); }
+}
+
+/* A green glow around the investment card a note link jumps to */
+@keyframes card-glow {
+  0% { box-shadow: 0 0 0 5px #c6f16d; }
+  100% { box-shadow: 0 0 0 5px rgba(198, 241, 109, 0); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
 
-  /* Home: the four numbers come in one after another, and the example mix bar fills from the left */
+  /* Home: the first screen slides in, the four numbers arrive one by one, the mix bar fills */
+  .hero-text,
+  .hero-card {
+    animation: rise 0.7s ease-out both;
+  }
+  .hero-card {
+    animation-delay: 0.15s;
+  }
+
   .hero-facts div {
     animation: fade-up 0.6s ease-out backwards;
   }
@@ -1471,64 +2244,126 @@ main.wide {
   .mix-bar span:nth-child(3) { animation-delay: 0.7s; }
   .mix-bar span:nth-child(4) { animation-delay: 0.85s; }
 
-  /* Every game screen slides in when it appears: mode choice, goal, news, allocation, results, final */
-  #mode-picker,
-  #game-status,
-  #goal-picker,
-  #news,
-  #builder,
-  #results,
-  #final {
-    animation: fade-up 0.45s ease-out backwards;
+  /* Buttons lift a little on hover and press on click */
+  .button,
+  .button-small,
+  .mode-card,
+  .keep-button {
+    transition: transform 0.12s, background-color 0.12s, box-shadow 0.12s;
+  }
+  .button:hover:not(:disabled),
+  .mode-card:hover {
+    transform: translateY(-2px);
+  }
+  .button:active:not(:disabled),
+  .keep-button:active {
+    transform: translateY(1px);
   }
 
   /* Cards in a group arrive one after another */
-  .news-card,
   .mode-card,
   .rules li,
-  .board {
+  .board,
+  .story,
+  .asset-card {
     animation: fade-up 0.5s ease-out backwards;
   }
-  .news-card:nth-child(2), .mode-card:nth-child(2), .rules li:nth-child(2), .board:nth-child(2) { animation-delay: 0.07s; }
-  .news-card:nth-child(3), .mode-card:nth-child(3), .rules li:nth-child(3), .board:nth-child(3) { animation-delay: 0.14s; }
-  .news-card:nth-child(4), .rules li:nth-child(4) { animation-delay: 0.21s; }
-  .news-card:nth-child(5), .rules li:nth-child(5) { animation-delay: 0.28s; }
-  .rules li:nth-child(6) { animation-delay: 0.35s; }
+  .mode-card:nth-child(2), .rules li:nth-child(2), .board:nth-child(2), .story:nth-child(2), .asset-card:nth-child(2) { animation-delay: 0.07s; }
+  .mode-card:nth-child(3), .rules li:nth-child(3), .board:nth-child(3), .story:nth-child(3), .asset-card:nth-child(3) { animation-delay: 0.14s; }
+  .rules li:nth-child(4), .story:nth-child(4), .asset-card:nth-child(4) { animation-delay: 0.21s; }
+  .rules li:nth-child(5), .asset-card:nth-child(5) { animation-delay: 0.28s; }
+  .rules li:nth-child(6), .asset-card:nth-child(6) { animation-delay: 0.35s; }
   .rules li:nth-child(7) { animation-delay: 0.42s; }
 
-  /* Status panel: this year's bar fills in, and the current step label pops */
-  .step-now {
-    border-top-color: rgba(255, 255, 255, 0.18);
-    position: relative;
+  /* Every game step slides in when it appears */
+  .step {
+    animation: fade-up 0.4s ease-out;
   }
-  .step-now::before {
-    content: "";
+
+  /* The ticker scrolls slowly; the Pause button stops it */
+  .ticker-window {
+    overflow-x: hidden;
+  }
+  .ticker-track {
+    animation: ticker-scroll 50s linear infinite;
+  }
+  .ticker-copy-2 {
+    display: flex;
+  }
+  .ticker-pause {
+    display: inline-block;
+  }
+  .ticker-paused .ticker-track {
+    animation-play-state: paused;
+  }
+  .ticker-flash {
+    animation: ticker-flash 1.4s ease-out;
+  }
+
+  /* Keeping a story: the bookmark button pops */
+  .keep-button[aria-pressed="true"] .pixel-icon {
+    animation: pop 0.35s ease-out;
+  }
+
+  /* The money strip and each card's dollars change smoothly */
+  .mix-strip span {
+    transition: width 0.2s ease-out;
+  }
+
+  .asset-flash {
+    animation: card-glow 1.2s ease-out;
+  }
+
+  /* Results: the block bars switch on one block at a time (delays are set in script.js) */
+  .px-gain,
+  .px-loss {
+    animation: px-on 0.15s steps(2) backwards;
+  }
+
+  /* A good year: the gain label pops and pixel confetti flies up when the count finishes */
+  .score-done.score-gain .score-change {
+    animation: pop 0.5s ease-out;
+  }
+  .sparkles {
+    display: block;
     position: absolute;
-    top: -5px;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background-color: #ffffff;
-    transform-origin: left center;
-    animation: grow-right 0.6s ease-out both;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
   }
-  .step-trail li.trail-now {
-    animation: pop 0.45s ease-out;
+  .sparkles i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    background-color: #c6f16d;
+  }
+  .score-done .sparkles i {
+    animation: pixel-burst 1.2s ease-out both;
+  }
+  .sparkles i:nth-child(1) { left: 6%; top: 70%; }
+  .sparkles i:nth-child(2) { left: 14%; top: 55%; background-color: #d9a404; animation-delay: 0.1s; }
+  .sparkles i:nth-child(3) { left: 24%; top: 75%; background-color: #2a6fc4; animation-delay: 0.05s; }
+  .sparkles i:nth-child(4) { left: 33%; top: 60%; animation-delay: 0.2s; }
+  .sparkles i:nth-child(5) { left: 42%; top: 80%; background-color: #d9a404; animation-delay: 0.15s; }
+  .sparkles i:nth-child(6) { left: 51%; top: 58%; background-color: #2a6fc4; animation-delay: 0.25s; }
+  .sparkles i:nth-child(7) { left: 60%; top: 72%; animation-delay: 0.08s; }
+  .sparkles i:nth-child(8) { left: 68%; top: 52%; background-color: #d9a404; animation-delay: 0.3s; }
+  .sparkles i:nth-child(9) { left: 76%; top: 78%; background-color: #2a6fc4; animation-delay: 0.12s; }
+  .sparkles i:nth-child(10) { left: 84%; top: 60%; animation-delay: 0.22s; }
+  .sparkles i:nth-child(11) { left: 90%; top: 74%; background-color: #d9a404; animation-delay: 0.18s; }
+  .sparkles i:nth-child(12) { left: 96%; top: 56%; background-color: #2a6fc4; animation-delay: 0.28s; }
+
+  /* A new achievement pops in after the count */
+  .badge-new {
+    animation: pop 0.5s ease-out 1.1s backwards;
   }
 
-  /* Results: the table rows appear one after another */
-  .results tbody tr {
-    animation: fade-up 0.4s ease-out backwards;
+  /* Final screen: the four numbers arrive one after another */
+  .stat {
+    animation: fade-up 0.5s ease-out backwards;
   }
-  .results tbody tr:nth-child(2) { animation-delay: 0.05s; }
-  .results tbody tr:nth-child(3) { animation-delay: 0.1s; }
-  .results tbody tr:nth-child(4) { animation-delay: 0.15s; }
-  .results tbody tr:nth-child(5) { animation-delay: 0.2s; }
-  .results tbody tr:nth-child(6) { animation-delay: 0.25s; }
-
-  /* Final screen: the final value pops in */
-  .final-value strong {
-    animation: pop 0.6s ease-out backwards;
-    animation-delay: 0.2s;
-  }
+  .stat:nth-child(2) { animation-delay: 0.08s; }
+  .stat:nth-child(3) { animation-delay: 0.16s; }
+  .stat:nth-child(4) { animation-delay: 0.24s; }
 }

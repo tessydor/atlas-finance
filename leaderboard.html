@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leaderboard - Atlas Finance</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 
@@ -26,10 +26,10 @@
       <p class="page-eyebrow">IMA Show competition</p>
       <h2>Leaderboard</h2>
       <p class="board-intro">
+        Every game plays the same five real years, 1998 to 2002, so all scores here are comparable.
         Each mode has its own board, because the help and the fees are different.
-        Every game draws one of three fictional stories at random; they were balanced to be similarly hard.
-        Players are ranked by their final portfolio value in today's money, and only each name's best game counts.
-        This is a fictional game with pretend money.
+        Players are ranked by their final portfolio value in dollars, and only each name's best game counts.
+        Pretend money only.
       </p>
       <p id="board-status" class="hint" role="status">Loading the leaderboard...</p>
 
@@ -48,12 +48,32 @@
         </div>
       </div>
 
+      <details class="old-boards">
+        <summary>Earlier fictional runs (not part of the prize)</summary>
+        <p class="hint">The first version of the game used invented news and returns. Those scores cannot be compared with the real years, so they are kept here separately and no new scores are added.</p>
+        <p id="old-status" class="hint" role="status">Loading...</p>
+        <div class="boards">
+          <div class="board">
+            <h3>Learn and play</h3>
+            <ol id="old-learn" class="board-list"></ol>
+          </div>
+          <div class="board">
+            <h3>Just play</h3>
+            <ol id="old-play" class="board-list"></ol>
+          </div>
+          <div class="board">
+            <h3>Expert challenge</h3>
+            <ol id="old-expert" class="board-list"></ol>
+          </div>
+        </div>
+      </details>
+
       <a href="play.html" class="button">Play and join the board</a>
     </section>
   </main>
 
   <!-- leaderboard.js loads the scores from the online database -->
-  <script src="leaderboard.js?v=3"></script>
+  <script src="leaderboard.js?v=4"></script>
 
 </body>
 </html>

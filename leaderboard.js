@@ -1,6 +1,6 @@
 // Atlas Finance - the IMA Show leaderboard
 // Scores are kept in a free Firebase Realtime Database and read and written with fetch.
-// play.html uses saveScore() at the end of a game. leaderboard.html shows the three boards.
+// play.html uses saveScore() at the end of a game. leaderboard.html shows the boards.
 
 // The database address from the Firebase console, for example
 // "https://atlas-finance-show-default-rtdb.firebaseio.com"
@@ -12,6 +12,13 @@ const boardNames = { learn: "Learn and play", play: "Just play", expert: "Expert
 
 // How many names each board shows
 const boardSize = 10;
+
+// The database has two folders of scores:
+//   "history": games of the real years 1998 to 2002. These are the IMA Show prize boards.
+//   "scores": games of the earlier fictional version. Kept so players can still see them,
+//             but closed, because those scores came from different returns and cannot be compared.
+const prizeFolder = "history";
+const oldFolder = "scores";
 
 // ---------- Names ----------
 
@@ -55,17 +62,18 @@ function rememberedName() {
 
 // ---------- Reading and writing the database ----------
 
-function boardAddress(mode) {
-  return leaderboardUrl + "/scores/" + mode + ".json";
+function boardAddress(folder, mode) {
+  return leaderboardUrl + "/" + folder + "/" + mode + ".json";
 }
 
+// New scores are only ever saved in the prize folder
 function playerAddress(mode, name) {
-  return leaderboardUrl + "/scores/" + mode + "/" + encodeURIComponent(nameKey(name)) + ".json";
+  return leaderboardUrl + "/" + prizeFolder + "/" + mode + "/" + encodeURIComponent(nameKey(name)) + ".json";
 }
 
 // Loads one board and returns it sorted from the highest final value down
-async function loadBoard(mode) {
-  const response = await fetch(boardAddress(mode));
+async function loadBoard(folder, mode) {
+  const response = await fetch(boardAddress(folder, mode));
   if (!response.ok) {
     throw new Error("The leaderboard answered " + response.status);
   }
@@ -106,7 +114,7 @@ async function saveScore(name, mode, value) {
     saved = true;
   }
 
-  const rows = await loadBoard(mode);
+  const rows = await loadBoard(prizeFolder, mode);
   const key = nameKey(name);
   let rank = 0;
   let best = value;
@@ -128,12 +136,17 @@ function money(value) {
 }
 
 // Draws one board: rank, name, final value and the change from $100,000
-function drawBoard(mode, rows) {
-  const list = document.getElementById("board-" + mode);
+function drawBoard(listId, rows) {
+  const list = document.getElementById(listId);
   const myKey = nameKey(rememberedName());
 
   if (rows.length === 0) {
-    list.innerHTML = `<li class="board-empty">No scores yet. Be the first.</li>`;
+    // The earlier fictional boards are closed, so nobody can be the first there
+    if (listId.startsWith("old-")) {
+      list.innerHTML = `<li class="board-empty">No scores in this mode.</li>`;
+    } else {
+      list.innerHTML = `<li class="board-empty">No scores yet. Be the first.</li>`;
+    }
     return;
   }
 
@@ -165,7 +178,7 @@ function drawBoard(mode, rows) {
   list.innerHTML = html;
 }
 
-// Loads all three boards, and again every 15 seconds so a screen at the booth stays up to date
+// Loads the three prize boards, and again every 15 seconds so a screen at the booth stays up to date
 async function refreshBoards() {
   const status = document.getElementById("board-status");
 
@@ -176,7 +189,7 @@ async function refreshBoards() {
 
   try {
     for (const mode in boardNames) {
-      drawBoard(mode, await loadBoard(mode));
+      drawBoard("board-" + mode, await loadBoard(prizeFolder, mode));
     }
     status.textContent = "Updated at " + new Date().toLocaleTimeString() + ". Refreshes every 15 seconds.";
   } catch (error) {
@@ -184,7 +197,23 @@ async function refreshBoards() {
   }
 }
 
-if (boardsBox !== null) {
+// Loads the closed boards of the earlier fictional game once. They no longer change.
+async function loadOldBoards() {
+  const status = document.getElementById("old-status");
+  try {
+    for (const mode in boardNames) {
+      drawBoard("old-" + mode, await loadBoard(oldFolder, mode));
+    }
+    status.textContent = "";
+  } catch (error) {
+    status.textContent = "Could not load the earlier boards.";
+  }
+}
+
+if (boardsBox !== null && leaderboardUrl !== "") {
   refreshBoards();
   setInterval(refreshBoards, 15000);
+  loadOldBoards();
+} else if (boardsBox !== null) {
+  refreshBoards();
 }

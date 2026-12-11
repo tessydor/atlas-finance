@@ -2,6 +2,47 @@
 
 Real changes to Atlas Finance, newest first.
 
+## Real history: the dot-com years (2026-12-11)
+
+**The setting**
+- The five rounds are now the real years 1998 to 2002, the rise and fall of the dot-com bubble. The three fictional scenarios (`scenario.js`) were removed, and so was Chart.js (`chart.umd.min.js`), which only drew the pie chart. The new data file is `history.js`.
+- Six investments, each with a pixel icon, a one-line explanation, what it tracks and a source: S&P 500 fund, Tech stocks (the Nasdaq-100, replacing Bitcoin, which did not exist until 2009), Government bonds, Gold, Savings (T-bills, replacing Bank deposit) and Cash.
+- Returns are now the real yearly returns in dollars, before inflation, so Cash earns 0%. Each year's inflation is shown beside the results, and the "Kept up with prices" achievement asks the player to finish above $112,149, what $100,000 needed to keep its buying power. Before this, every amount was after inflation.
+- Each year opens with "The Atlas Market Bulletin", dated the first trading day of January, with four stories that were known that morning and the market numbers at the previous year's close. Every story has a Source tap, and the bulletin lists the sources of its numbers. The year's real returns appear only after the player locks in.
+- `SOURCES.md` lists where every number comes from and how it was checked.
+
+**The first year, for someone new**
+- One decision and one main button per screen: name, mode, goal, the bulletin, "Where will you put your $100,000?", "Which note guided you?" (Learn and play only) and the results.
+- Each investment card has a slider and a number box, with the dollar amount beside them ("= $20,000"). A bar pinned to the bottom says how much is placed and how much is left to place, and "Put the rest here" fills the remainder. Year 1 starts empty, with an optional example mix. A "What is this?" tap holds the longer explanation.
+
+**From the news to the decision**
+- "Keep this story" in the bulletin. Kept stories appear at the top of the investment screen and next to the investment they are about, with an optional "How could this matter?" hint (not in the Expert challenge). The hint connects the story to a choice without giving away the result.
+- After the year, one kept story comes back beside the player's choice and what actually happened: the note the player said guided them in Learn and play, otherwise the kept story about the investment that moved their money most. "The full story" tap shows every story, the year's dated events and a returns table.
+
+**Results that feel like a game**
+- A late-1990s financial-website look on the game page only: a market ticker under the header (with a Pause button), pixel icons drawn in `icons.js`, result boxes that look like old program windows, block bars and a newspaper-style bulletin.
+- The portfolio counts from its starting to its ending value, and a "biggest mover" box names the investment that changed it most, with every investment's dollar change under it. A gain gets a pop and pixel confetti. A loss gets a card that explains where it came from and gives a reason to keep playing.
+- Seven achievements, most of them not about profit: Spread it out, Shock absorber, Rode the wave, Safe harbor, Kept up with prices, Bounce back and Grew it.
+- These replace the yearly "How was this calculated?" box, the hold-versus-rebalance comparison and the pie chart.
+- With reduced motion the ticker stands still, the count shows the end value at once and there is no confetti.
+
+**The ending**
+- The final screen shows the final balance, the worst year, the largest drop from a year-end high (the $100,000 start counts as a high), the goal result, a pixel chart, a five-year recap of each year's mix and result, the achievements and four other paths through the same years.
+
+**Leaderboard**
+- New scores go to a new database folder, `history`. The earlier fictional runs stay in `scores` and appear on the Leaderboard page in a closed section, "Earlier fictional runs (not part of the prize)", so prize scores stay comparable.
+- `firebase-rules.json` now accepts new scores only in `history`, raises the limit to $580,000 (the best possible game ends at $578,750.13) and makes `scores` read-only. Published in the Firebase console on 2026-12-11, together with this version of the site. Before publishing, the console's Rules Playground simulated 22 requests against them, and each was allowed or refused as intended (only "lower than your best score" could not be simulated, because the new folder was still empty).
+
+**Other pages**
+- Home: new text, the facts are now 5 real years, 6 investments and 20 news stories, and the example card is "January 1998 example mix" with Tech stocks instead of Bitcoin.
+- How to play: eight rules, "The six investments" (built from `history.js`) and "What is a mix?".
+- File links now carry `?v=4`.
+
+**Checks (automated only, no user testing yet)**
+- A script compared every number and date in `history.js` with downloaded copies of the sources: 263 checks, 0 mismatches after three fixes (Treasury closing yields instead of Damodaran's, the S&P 500 close at the end of 2001, and gold's 1974 return).
+- A script played four full games in a browser (desktop with motion, Expert with reduced motion, a 390px phone, and an all-cash game) and ran 68 checks, including the first-year tasks: finding a clue, opening an explanation, reading the dollars placed and the explanation of the result. The last run caught the money counter showing $99,607.28 for one frame at the start of a gain year: the browser can time the first frame a few milliseconds before the animation starts. The counter now always stays between the start and end values. Every value on screen matched a separate Python calculation (95 values). The phone recap was also checked at 360px.
+- The leaderboard was tested against a local stand-in that follows the new rules, so no test scores reached the real database.
+
 ## Three scenarios (2026-12-07)
 
 - The game now has three fictional five-year stories, and each game draws one at random: the original "Growth, inflation and recovery", plus two new ones, "Tech boom and bust" and "Energy shock". Each new story has its own five years of returns, inflation and deposit rates, five news stories per year (three that matter and two noise, as before) and a lesson with a check question every year, so there are now 75 news stories in total. All companies and events are invented.
